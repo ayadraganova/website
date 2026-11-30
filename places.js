@@ -736,83 +736,145 @@ const places = [
     ]
   },
   {
-    "name": "Dubrovnik",
-    "country": "Croatia",
-    "lat": 42.6507,
-    "lng": 18.0944,
+    "name": "Balkan Road Trip",
+    "country": "Romania, Hungary, Croatia, Bosnia & Serbia",
+    "type": "roadtrip",
+    "marker": "car",
+    "loop": true,
+    "lat": 43.6,
+    "lng": 17.4,
     "date": "2025",
-    "title": "Postcards from Dubrovnik",
-    "text": "I celebrated my birthday in Dubrovnik at the end of an amazing road trip: Budapest, Croatia and Bosnia. Another year older, seeing life with wonder, laughter and just the right amount of glitter.\n\nDon't worry, I've still got my pink glasses on.",
+    "title": "My Balkan road trip",
+    "seoTitle": "My Balkan Road Trip: Cluj to Dubrovnik and Back – Aya Draganova",
+    "text": "One car, five countries and a big loop that started and ended in Cluj-Napoca. Budapest stole my heart first, then came Croatia: Zagreb, the waterfalls of Plitvice, Split and Dubrovnik, where I celebrated my birthday. From there I drove into Bosnia and Herzegovina for Sarajevo, on to Belgrade and finally back home to Cluj.\n\nThree countries in, my passport was blushing. By the end it was five, and the car had earned a very long nap.",
     "recommend": [
-      "Walk the city walls early in the morning or late afternoon",
-      "Take a boat to the island of Lokrum",
-      "Ride the cable car up to Mount Srđ for the view at sunset"
-    ],
-    "foods": [
-      { "name": "Black risotto", "note": "Made with squid ink, Dalmatian style" },
-      { "name": "Fresh seafood", "note": "Grilled, by the Adriatic" },
-      { "name": "Rožata", "note": "Dubrovnik's custard pudding" }
+      "Sort out tolls before you go: Hungary and Romania use e-vignettes, Croatia and Serbia have toll booths",
+      "Check that your car insurance covers Bosnia and Herzegovina and Serbia (green card)",
+      "Plan extra time at the non-EU borders",
+      "Take the Croatian coast slowly, the views are worth every stop"
     ],
     "image": "",
-    "instagram": [
+    // Reise mit dem Auto: wie die Kreuzfahrt, aber mit Straße und Auto. loop: true = die Route
+    // führt am Ende zurück zum ersten Stopp. story: optional, Slug einer eigenen Story zum Ort (Link).
+    // icon: flag, bridge, heart, waterfall, column, tower, cezve, fortress (und alle der Kreuzfahrt)
+    "stops": [
       {
-        "url": "https://www.instagram.com/p/DJrub_jMyy3/",
-        "place": "Dubrovnik",
-        "year": 2025
-      }
-    ]
-  },
-  {
-    "name": "Sarajevo",
-    "country": "Bosnia and Herzegovina",
-    "lat": 43.8563,
-    "lng": 18.4131,
-    "date": "2025",
-    "title": "Postcards from Sarajevo",
-    "text": "After Budapest stole my heart, I rolled my way into Croatia, where the Adriatic sparkled, the seafood sizzled and I somehow convinced myself that burek counts as a cultural experience.\n\nFrom there I dove into Bosnia and Herzegovina, where the coffee is strong, the ćevapi stronger and the history so rich it should be paying taxes. Three countries in and my passport is blushing.",
-    "recommend": [
-      "Wander through Baščaršija, Sarajevo's old bazaar",
-      "Drink Bosnian coffee the traditional way",
-      "Learn about the city's history, it's moving and important"
-    ],
-    "foods": [
-      { "name": "Ćevapi", "note": "Grilled meat in somun bread with onions" },
-      { "name": "Burek", "note": "Flaky meat pie, a cultural experience" },
-      { "name": "Bosnian coffee", "note": "Strong, served with a sugar cube and lokum" }
-    ],
-    "image": "",
-    "instagram": [
+        name: "Cluj-Napoca", country: "Romania",
+        lat: 46.7712, lng: 23.6236,
+        year: 2025, icon: "flag",
+        text: "Start and finish line. I packed the car in Cluj-Napoca, pointed it west, and eight stops and five countries later the road brought me right back here."
+      },
       {
-        "url": "https://www.instagram.com/p/DJHqueNMnn6/",
-        "place": "Sarajevo",
-        "year": 2025
-      }
-    ]
-  },
-  {
-    "name": "Budapest",
-    "country": "Hungary",
-    "lat": 47.4979,
-    "lng": 19.0402,
-    "date": "2025",
-    "title": "Postcards from Budapest",
-    "text": "I kicked off my grand Balkan adventure in the vibrant heart of Budapest, where the food is so good you'll consider applying for citizenship after one goulash.\n\nI spent my days wandering between stunning sights and my nights in a passionate love affair with lángos and paprika everything.",
-    "recommend": [
-      "Relax in one of the thermal baths, like Széchenyi",
-      "Walk along the Danube at night, when the Parliament is lit up",
-      "Visit the ruin bars in the Jewish Quarter"
-    ],
-    "foods": [
-      { "name": "Goulash", "note": "The reason to apply for citizenship" },
-      { "name": "Lángos", "note": "Fried dough with sour cream and cheese" },
-      { "name": "Chimney cake", "note": "Kürtőskalács, sweet and warm" }
-    ],
-    "image": "",
-    "instagram": [
+        name: "Budapest", country: "Hungary",
+        lat: 47.4979, lng: 19.0402,
+        year: 2025, icon: "bridge",
+        text: "I kicked off my grand Balkan adventure in the vibrant heart of Budapest, where the food is so good you'll consider applying for citizenship after one goulash.\n\nI spent my days wandering between stunning sights and my nights in a passionate love affair with lángos and paprika everything.",
+        recommend: [
+          "Relax in one of the thermal baths, like Széchenyi",
+          "Walk along the Danube at night, when the Parliament is lit up",
+          "Visit the ruin bars in the Jewish Quarter"
+        ],
+        foods: [
+          { name: "Goulash", note: "The reason to apply for citizenship" },
+          { name: "Lángos", note: "Fried dough with sour cream and cheese" },
+          { name: "Chimney cake", note: "Kürtőskalács, sweet and warm" }
+        ],
+        instagram: ["https://www.instagram.com/p/DI9X5s6s5yK/"]
+      },
       {
-        "url": "https://www.instagram.com/p/DI9X5s6s5yK/",
-        "place": "Budapest",
-        "year": 2025
+        name: "Zagreb", country: "Croatia",
+        lat: 45.815, lng: 15.9819,
+        year: 2025, icon: "heart",
+        text: "First stop in Croatia: Zagreb, an easy-going capital with a pretty Upper Town, red licitar hearts in every souvenir shop and a coffee culture that is taken very seriously.",
+        recommend: [
+          "Ride the tiny funicular up to the Upper Town",
+          "Look for the tiled roof of St. Mark's Church",
+          "Browse Dolac market in the morning"
+        ],
+        foods: [
+          { name: "Štrukli", note: "Dough filled with cottage cheese, baked or boiled" },
+          { name: "Zagreb schnitzel", note: "Filled with ham and cheese, very generous" },
+          { name: "Kremšnita", note: "Custard cream slice, a classic dessert" }
+        ]
+      },
+      {
+        name: "Plitvice Lakes", country: "Croatia",
+        lat: 44.8654, lng: 15.582,
+        year: 2025, icon: "waterfall",
+        text: "Plitvice looks like someone turned up the saturation: turquoise lakes stepping down into each other, connected by waterfalls and wooden boardwalks right above the water.",
+        recommend: [
+          "Arrive at opening time, the boardwalks get busy later",
+          "Walk to Veliki slap, the biggest waterfall",
+          "Wear proper shoes, the paths can be wet"
+        ],
+        foods: [
+          { name: "Grilled trout", note: "Fresh from the region" },
+          { name: "Spit-roasted lamb", note: "A roadside classic on the way to the coast" }
+        ]
+      },
+      {
+        name: "Split", country: "Croatia",
+        lat: 43.5081, lng: 16.4402,
+        year: 2025, icon: "column",
+        text: "Split is a city living inside a Roman emperor's palace: cafés, shops and homes squeezed between ancient walls, and the Riva promenade right on the sea.",
+        recommend: [
+          "Get lost in the alleys of Diocletian's Palace",
+          "Climb the bell tower of St. Domnius for the view",
+          "Walk up Marjan hill for sunset"
+        ],
+        foods: [
+          { name: "Pašticada", note: "Slow-cooked Dalmatian beef stew" },
+          { name: "Soparnik", note: "Thin pie filled with Swiss chard" },
+          { name: "Grilled fish", note: "Simple, with olive oil and blitva" }
+        ]
+      },
+      {
+        name: "Dubrovnik", country: "Croatia",
+        lat: 42.6507, lng: 18.0944,
+        year: 2025, icon: "tower",
+        text: "I celebrated my birthday in Dubrovnik in the middle of this road trip. Another year older, seeing life with wonder, laughter and just the right amount of glitter.\n\nDon't worry, I've still got my pink glasses on.",
+        recommend: [
+          "Walk the city walls early in the morning or late afternoon",
+          "Take a boat to the island of Lokrum",
+          "Ride the cable car up to Mount Srđ for the view at sunset"
+        ],
+        foods: [
+          { name: "Black risotto", note: "Made with squid ink, Dalmatian style" },
+          { name: "Fresh seafood", note: "Grilled, by the Adriatic" },
+          { name: "Rožata", note: "Dubrovnik's custard pudding" }
+        ],
+        instagram: ["https://www.instagram.com/p/DJrub_jMyy3/"]
+      },
+      {
+        name: "Sarajevo", country: "Bosnia and Herzegovina",
+        lat: 43.8563, lng: 18.4131,
+        year: 2025, icon: "cezve",
+        text: "After Budapest stole my heart, I rolled my way into Croatia, where the Adriatic sparkled, the seafood sizzled and I somehow convinced myself that burek counts as a cultural experience.\n\nFrom there I dove into Bosnia and Herzegovina, where the coffee is strong, the ćevapi stronger and the history so rich it should be paying taxes. Three countries in and my passport is blushing.",
+        recommend: [
+          "Wander through Baščaršija, Sarajevo's old bazaar",
+          "Drink Bosnian coffee the traditional way",
+          "Learn about the city's history, it's moving and important"
+        ],
+        foods: [
+          { name: "Ćevapi", note: "Grilled meat in somun bread with onions" },
+          { name: "Burek", note: "Flaky meat pie, a cultural experience" },
+          { name: "Bosnian coffee", note: "Strong, served with a sugar cube and lokum" }
+        ],
+        instagram: ["https://www.instagram.com/p/DJHqueNMnn6/"]
+      },
+      {
+        name: "Belgrade", country: "Serbia",
+        lat: 44.7866, lng: 20.4489,
+        year: 2025, icon: "fortress", story: "belgrade",
+        text: "The last big stop before heading home, and a reunion: back in Belgrade, where the Sava flows into the Danube right below Kalemegdan fortress.",
+        recommend: [
+          "Walk around Kalemegdan Fortress at sunset",
+          "Stroll down Knez Mihailova Street"
+        ],
+        foods: [
+          { name: "Pljeskavica", note: "The Serbian burger" },
+          { name: "Kajmak", note: "Creamy, salty and on everything" }
+        ]
       }
     ]
   },

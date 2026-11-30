@@ -5,7 +5,7 @@
     <link>https://ayadraganova.pink/</link>
     <description>Travel stories, tips and food picks, one place at a time.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 18:41:02 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 19:05:46 GMT</lastBuildDate>
     <atom:link href="https://ayadraganova.pink/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Postcards from the Baltics</title>
@@ -120,25 +120,11 @@
       <category>France</category>
     </item>
     <item>
-      <title>Postcards from Dubrovnik</title>
-      <link>https://ayadraganova.pink/stories/dubrovnik/</link>
-      <guid isPermaLink="true">https://ayadraganova.pink/stories/dubrovnik/</guid>
-      <description>I celebrated my birthday in Dubrovnik at the end of an amazing road trip: Budapest, Croatia and Bosnia. Another year older, seeing life with wonder, laughter…</description>
-      <category>Croatia</category>
-    </item>
-    <item>
-      <title>Postcards from Sarajevo</title>
-      <link>https://ayadraganova.pink/stories/sarajevo/</link>
-      <guid isPermaLink="true">https://ayadraganova.pink/stories/sarajevo/</guid>
-      <description>After Budapest stole my heart, I rolled my way into Croatia, where the Adriatic sparkled, the seafood sizzled and I somehow convinced myself that burek…</description>
-      <category>Bosnia and Herzegovina</category>
-    </item>
-    <item>
-      <title>Postcards from Budapest</title>
-      <link>https://ayadraganova.pink/stories/budapest/</link>
-      <guid isPermaLink="true">https://ayadraganova.pink/stories/budapest/</guid>
-      <description>I kicked off my grand Balkan adventure in the vibrant heart of Budapest, where the food is so good you&#39;ll consider applying for citizenship after one goulash.</description>
-      <category>Hungary</category>
+      <title>My Balkan road trip</title>
+      <link>https://ayadraganova.pink/stories/balkan-road-trip/</link>
+      <guid isPermaLink="true">https://ayadraganova.pink/stories/balkan-road-trip/</guid>
+      <description>One car, five countries and a big loop that started and ended in Cluj-Napoca. Budapest stole my heart first, then came Croatia: Zagreb, the waterfalls of…</description>
+      <category>Romania, Hungary, Croatia, Bosnia &amp; Serbia</category>
     </item>
     <item>
       <title>Postcards from South Africa</title>
