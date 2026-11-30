@@ -3,63 +3,140 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aya Draganova – Reiseblog</title>
-  <meta name="description" content="Mein Reiseblog: Weltkarte mit allen Orten, an denen ich schon war, und meine Geschichten dazu.">
-  <meta name="theme-color" content="#ec4899">
-  <meta property="og:title" content="Aya Draganova – Reiseblog">
-  <meta property="og:description" content="Weltkarte mit allen Orten, an denen ich schon war, und meine Reisegeschichten.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <title>Aya Draganova – Reisejournal</title>
+  <meta name="description" content="Das Reisejournal von Aya Draganova: eine Weltkarte mit allen Orten, an denen ich war, und die Geschichten dazu.">
+  <meta name="theme-color" content="#fdf3f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#170a11" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aya Draganova – Reisejournal">
+  <meta property="og:description" content="Eine Weltkarte mit allen Orten, an denen ich war, und die Geschichten dazu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8175f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <header class="hero">
-    <h1>Hallo, ich bin Aya ✈️</h1>
-    <p class="tagline">Willkommen auf meinem Reiseblog</p>
-    <nav>
-      <a href="#reisen">Meine Reisen</a>
-      <a href="#about">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="#top">Aya Draganova</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menü</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+        <a href="#karte">Karte</a>
+        <a href="#journal">Journal</a>
+        <a href="#about">Über mich</a>
+        <a class="button button-small" href="#kontakt">Schreib mir</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section id="reisen">
-      <h2>Wo ich schon war</h2>
-      <p class="hint">Bisher <strong id="count">0</strong> Orte. Klick auf einen Pin auf der Karte, um den Reisebericht zu lesen.</p>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">Ein Reisejournal</p>
+        <h1 id="hero-title">Die Welt, <em>ein Ort</em> nach dem anderen.</h1>
+        <p class="lead">Hier sammle ich die Orte, die mich geprägt haben, mit Geschichten, Bildern und Tipps. Wähle einen Stempel oder einen Pin auf der Karte und lies, was ich dort erlebt habe.</p>
+        <div class="hero-actions">
+          <a class="button" href="#karte">Zur Karte</a>
+          <a class="text-link" href="#journal">Alle Reiseberichte <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="stats">
+          <div><dt>Orte</dt><dd id="stat-places">–</dd></div>
+          <div><dt>Länder</dt><dd id="stat-countries">–</dd></div>
+        </dl>
+      </div>
 
-      <div id="map" aria-label="Weltkarte mit besuchten Orten"></div>
-      <div id="chips" class="chips"></div>
-
-      <article id="post" class="post">
-        <p class="placeholder">👆 Wähle einen Ort auf der Karte aus.</p>
-      </article>
+      <div class="hero-stamps" data-reveal>
+        <p class="visually-hidden">Passstempel meiner Reisen. Jeder öffnet den Reisebericht.</p>
+        <ul class="stamps" id="stamps"></ul>
+      </div>
     </section>
 
-    <section id="about">
-      <h2>Über mich</h2>
-      <p>Hier kannst du ein paar Sätze über dich schreiben: Wer du bist, was du liebst und warum du reist.</p>
+    <!-- Karte -->
+    <section class="atlas" id="karte" aria-labelledby="atlas-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Die Karte</p>
+        <h2 id="atlas-title">Wo ich schon war</h2>
+        <p class="section-sub">Jeder Pin ist eine Geschichte. Pinke Länder habe ich bereist.</p>
+      </div>
+
+      <div class="atlas-frame" data-reveal>
+        <div class="map-wrap">
+          <div id="map" class="map" role="group" aria-label="Weltkarte mit besuchten Orten"></div>
+          <div class="map-controls" role="group" aria-label="Kartenzoom">
+            <button type="button" data-zoom="in" aria-label="Hineinzoomen">+</button>
+            <button type="button" data-zoom="out" aria-label="Herauszoomen">−</button>
+            <button type="button" data-zoom="reset" aria-label="Ganze Welt anzeigen">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </button>
+          </div>
+          <p class="map-hint">Ziehen zum Verschieben · <kbd>Strg</kbd>/<kbd>⌘</kbd> + Scrollen zum Zoomen</p>
+        </div>
+
+        <article class="panel" id="panel" aria-live="polite" tabindex="-1"></article>
+      </div>
     </section>
 
-    <section id="kontakt">
-      <h2>Finde mich hier</h2>
-      <ul class="socials">
-        <li><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://www.instagram.com/DEIN-HANDLE" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://github.com/ayadraganova" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="mailto:ayadraganova@gmail.com">E-Mail</a></li>
-      </ul>
+    <!-- Journal -->
+    <section class="journal" id="journal" aria-labelledby="journal-title">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Das Journal</p>
+        <h2 id="journal-title">Alle Reiseberichte</h2>
+      </div>
+      <ol class="entries" id="entries"></ol>
+    </section>
+
+    <!-- Über mich -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-grid" data-reveal>
+        <div>
+          <p class="eyebrow">Über mich</p>
+          <h2 id="about-title">Hallo, ich bin Aya.</h2>
+        </div>
+        <div class="about-body">
+          <p class="about-statement">Hier steht bald ein Satz, der zeigt, wer du bist und warum du reist.</p>
+          <p>Und hier ein paar Zeilen mehr: was du machst, was dich auf Reisen begeistert und worauf sich Leserinnen und Leser in deinem Journal freuen können.</p>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Aya Draganova</p>
+  <!-- Kontakt + Footer -->
+  <footer class="site-footer" id="kontakt" aria-labelledby="contact-title">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <p class="eyebrow">Kontakt</p>
+          <h2 id="contact-title">Lass uns über Reisen reden.</h2>
+          <p class="footer-lead">Fragen zu einem Ort, Tipps oder einfach Hallo sagen: Ich freue mich über jede Nachricht.</p>
+        </div>
+        <div class="footer-contact">
+          <a class="mail-link" href="mailto:ayadraganova@gmail.com">ayadraganova@gmail.com</a>
+          <ul class="socials" id="socials"></ul>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <p>© <span id="year">2026</span> Aya Draganova</p>
+        <p>Kartendaten: <a href="https://www.naturalearthdata.com/">Natural Earth</a></p>
+        <a class="to-top" href="#top">Nach oben <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="data/world.js"></script>
+  <script src="profile.js"></script>
   <script src="places.js"></script>
   <script src="script.js"></script>
 </body>
