@@ -49,15 +49,19 @@ const places = [
     ]
   },
   {
-    "name": "Camogli",
+    "name": "Italy",
     "country": "Italy",
-    "lat": 44.35,
-    "lng": 9.15,
-    "date": "2026",
-    "title": "Postcards from Camogli",
-    "text": "Camogli, 2026. This is the moment I shared on Instagram.",
+    "lat": 42.8,
+    "lng": 12.6,
+    "date": "2016 · 2017 · 2024 · 2026",
+    "title": "Postcards from Italy",
+    "text": "Moments from Italy: Venice (2016), Pisa (2017), Florence (2017), Palermo (2024), Camogli (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/BG96Zu2Jr6f/",
+      "https://www.instagram.com/p/BT1pxYeDVTk/",
+      "https://www.instagram.com/p/BTSM__Jjl40/",
+      "https://www.instagram.com/p/C63notBs62h/",
       "https://www.instagram.com/p/DffJNl5DUJ-/"
     ]
   },
@@ -75,41 +79,30 @@ const places = [
     ]
   },
   {
-    "name": "Cliffs of Moher & Galway",
+    "name": "Ireland",
     "country": "Ireland",
-    "lat": 52.9715,
-    "lng": -9.4309,
+    "lat": 53.1,
+    "lng": -8.0,
     "date": "2026",
-    "title": "Postcards from Cliffs of Moher & Galway",
-    "text": "Cliffs of Moher & Galway, 2026. This is the moment I shared on Instagram.",
+    "title": "Postcards from Ireland",
+    "text": "Moments from Ireland: Cliffs of Moher & Galway (2026), Dublin (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DewvAlAjYfm/"
-    ]
-  },
-  {
-    "name": "Dublin",
-    "country": "Ireland",
-    "lat": 53.3498,
-    "lng": -6.2603,
-    "date": "2026",
-    "title": "Postcards from Dublin",
-    "text": "Dublin, 2026. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
+      "https://www.instagram.com/p/DewvAlAjYfm/",
       "https://www.instagram.com/p/DetemBJDeBw/"
     ]
   },
   {
-    "name": "Barcelona",
+    "name": "Spain",
     "country": "Spain",
-    "lat": 41.3874,
-    "lng": 2.1686,
-    "date": "2026",
-    "title": "Postcards from Barcelona",
-    "text": "Barcelona, 2026. This is the moment I shared on Instagram.",
+    "lat": 40.4168,
+    "lng": -3.7038,
+    "date": "2023 · 2026",
+    "title": "Postcards from Spain",
+    "text": "Moments from Spain: Mallorca (2023), Barcelona (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/CxEYM3JtZLR/",
       "https://www.instagram.com/p/DcjqV1VjbSx/"
     ]
   },
@@ -146,7 +139,7 @@ const places = [
     "lng": 24.9668,
     "date": "2025 · 2026",
     "title": "Postcards from Romania",
-    "text": "I've been to Romania more than once (2025, 2026). These are the moments I shared on Instagram, oldest first.",
+    "text": "Moments from Romania (2025, 2026), shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
       "https://www.instagram.com/p/DEuZZeWMgBO/",
@@ -154,15 +147,18 @@ const places = [
     ]
   },
   {
-    "name": "Balchik",
+    "name": "Bulgaria",
     "country": "Bulgaria",
-    "lat": 43.4258,
-    "lng": 28.1667,
-    "date": "2026",
-    "title": "Postcards from Balchik",
-    "text": "Balchik, 2026. This is the moment I shared on Instagram.",
+    "lat": 42.7339,
+    "lng": 25.4858,
+    "date": "2020 · 2024 · 2025 · 2026",
+    "title": "Postcards from Bulgaria",
+    "text": "Moments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/CGF1c1ZljZO/",
+      "https://www.instagram.com/p/C2aWWXDsCQt/",
+      "https://www.instagram.com/p/DFbA21lswSZ/",
       "https://www.instagram.com/p/DX6-pTgDe7R/"
     ]
   },
@@ -310,81 +306,53 @@ const places = [
     ]
   },
   {
-    "name": "Munich",
-    "country": "Germany",
-    "lat": 48.1351,
-    "lng": 11.582,
-    "date": "2025",
-    "title": "Postcards from Munich",
-    "text": "Munich, 2025. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/DPF5cklCe63/"
-    ]
-  },
-  {
     "name": "Germany",
     "country": "Germany",
     "lat": 51.1657,
     "lng": 10.4515,
-    "date": "2025",
+    "date": "2016 · 2025",
     "title": "Postcards from Germany",
-    "text": "Germany, 2025. This is the moment I shared on Instagram.",
+    "text": "Moments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/BNzvwMMBJY-/",
+      "https://www.instagram.com/p/DPF5cklCe63/",
       "https://www.instagram.com/p/DM8YKUmsSFm/"
     ]
   },
   {
-    "name": "Qingdao",
+    "name": "China",
     "country": "China",
-    "lat": 36.0671,
-    "lng": 120.3826,
+    "lat": 35.8617,
+    "lng": 104.1954,
     "date": "2024 · 2025",
-    "title": "Postcards from Qingdao",
-    "text": "I've been to Qingdao more than once (2024, 2025). These are the moments I shared on Instagram, oldest first.",
+    "title": "Postcards from China",
+    "text": "Moments from China: Qingdao (2024, 2025), Wuxi (2024), Chongqing (2024), Chengdu (2024), Xi'an (2025), Beijing (2025). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
       "https://www.instagram.com/p/DB3woJDNsaG/",
-      "https://www.instagram.com/p/DMtClxmsNfm/"
-    ]
-  },
-  {
-    "name": "Xi'an",
-    "country": "China",
-    "lat": 34.3416,
-    "lng": 108.9398,
-    "date": "2025",
-    "title": "Postcards from Xi'an",
-    "text": "Xi'an, 2025. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/DK4yryQNtUm/"
-    ]
-  },
-  {
-    "name": "Beijing",
-    "country": "China",
-    "lat": 39.9042,
-    "lng": 116.4074,
-    "date": "2025",
-    "title": "Postcards from Beijing",
-    "text": "Beijing, 2025. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
+      "https://www.instagram.com/p/DBRfQjwtrJg/",
+      "https://www.instagram.com/p/DBD-VMgtRls/",
+      "https://www.instagram.com/p/DA5WhqqtCL5/",
+      "https://www.instagram.com/p/DMtClxmsNfm/",
+      "https://www.instagram.com/p/DK4yryQNtUm/",
       "https://www.instagram.com/p/DK0Ccc8TNEM/"
     ]
   },
   {
-    "name": "Paris",
+    "name": "France",
     "country": "France",
-    "lat": 48.8566,
-    "lng": 2.3522,
+    "lat": 46.6034,
+    "lng": 2.5,
     "date": "2015 · 2016 · 2023 · 2025",
-    "title": "Postcards from Paris",
-    "text": "I've been to Paris more than once (2015, 2016, 2023, 2025). These are the moments I shared on Instagram, oldest first.",
+    "title": "Postcards from France",
+    "text": "Moments from France: Paris (2015, 2016, 2023, 2025), Arles (2015), Pont du Gard (2015), Lyon (2015), Provence (2015). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/7ph0S-Jr6G/",
+      "https://www.instagram.com/p/54lk_xpr2R/",
+      "https://www.instagram.com/p/5l5uztpr-H/",
+      "https://www.instagram.com/p/5EoSdNpr2C/",
       "https://www.instagram.com/p/zupNMdpr0n/",
       "https://www.instagram.com/p/BCIaJxQJr8o/",
       "https://www.instagram.com/p/C1Zj98Tt1mI/",
@@ -431,82 +399,17 @@ const places = [
     ]
   },
   {
-    "name": "Varna",
-    "country": "Bulgaria",
-    "lat": 43.2141,
-    "lng": 27.9147,
-    "date": "2024 · 2025",
-    "title": "Postcards from Varna",
-    "text": "I've been to Varna more than once (2024, 2025). These are the moments I shared on Instagram, oldest first.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/C2aWWXDsCQt/",
-      "https://www.instagram.com/p/DFbA21lswSZ/"
-    ]
-  },
-  {
-    "name": "Garden Route",
+    "name": "South Africa",
     "country": "South Africa",
-    "lat": -34.0,
-    "lng": 22.8,
+    "lat": -30.5595,
+    "lng": 22.9375,
     "date": "2024",
-    "title": "Postcards from Garden Route",
-    "text": "Garden Route, 2024. This is the moment I shared on Instagram.",
+    "title": "Postcards from South Africa",
+    "text": "Moments from South Africa: Garden Route (2024), Cape Town (2024). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DDmFG3AtVrf/"
-    ]
-  },
-  {
-    "name": "Cape Town",
-    "country": "South Africa",
-    "lat": -33.9249,
-    "lng": 18.4241,
-    "date": "2024",
-    "title": "Postcards from Cape Town",
-    "text": "Cape Town, 2024. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
+      "https://www.instagram.com/p/DDmFG3AtVrf/",
       "https://www.instagram.com/p/DDiHcPtOv_d/"
-    ]
-  },
-  {
-    "name": "Wuxi",
-    "country": "China",
-    "lat": 31.4912,
-    "lng": 120.3119,
-    "date": "2024",
-    "title": "Postcards from Wuxi",
-    "text": "Wuxi, 2024. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/DBRfQjwtrJg/"
-    ]
-  },
-  {
-    "name": "Chongqing",
-    "country": "China",
-    "lat": 29.563,
-    "lng": 106.5516,
-    "date": "2024",
-    "title": "Postcards from Chongqing",
-    "text": "Chongqing, 2024. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/DBD-VMgtRls/"
-    ]
-  },
-  {
-    "name": "Chengdu",
-    "country": "China",
-    "lat": 30.5728,
-    "lng": 104.0668,
-    "date": "2024",
-    "title": "Postcards from Chengdu",
-    "text": "Chengdu, 2024. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/DA5WhqqtCL5/"
     ]
   },
   {
@@ -536,19 +439,6 @@ const places = [
     ]
   },
   {
-    "name": "Palermo",
-    "country": "Italy",
-    "lat": 38.1157,
-    "lng": 13.3615,
-    "date": "2024",
-    "title": "Postcards from Palermo",
-    "text": "Palermo, 2024. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/C63notBs62h/"
-    ]
-  },
-  {
     "name": "Tunisia",
     "country": "Tunisia",
     "lat": 33.8869,
@@ -575,19 +465,6 @@ const places = [
     ]
   },
   {
-    "name": "Mallorca",
-    "country": "Spain",
-    "lat": 39.6953,
-    "lng": 3.0176,
-    "date": "2023",
-    "title": "Postcards from Mallorca",
-    "text": "Mallorca, 2023. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/CxEYM3JtZLR/"
-    ]
-  },
-  {
     "name": "Egypt",
     "country": "Egypt",
     "lat": 26.8206,
@@ -601,41 +478,16 @@ const places = [
     ]
   },
   {
-    "name": "Bulgaria",
-    "country": "Bulgaria",
-    "lat": 42.7339,
-    "lng": 25.4858,
-    "date": "2020",
-    "title": "Postcards from Bulgaria",
-    "text": "Bulgaria, 2020. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/CGF1c1ZljZO/"
-    ]
-  },
-  {
-    "name": "Dubai",
-    "country": "United Arab Emirates",
-    "lat": 25.1124,
-    "lng": 55.139,
-    "date": "2018",
-    "title": "Postcards from Dubai",
-    "text": "Dubai, 2018. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BoJdVEnHAZO/"
-    ]
-  },
-  {
-    "name": "Abu Dhabi",
+    "name": "United Arab Emirates",
     "country": "United Arab Emirates",
     "lat": 24.4539,
     "lng": 54.3773,
     "date": "2018",
-    "title": "Postcards from Abu Dhabi",
-    "text": "Abu Dhabi, 2018. This is the moment I shared on Instagram.",
+    "title": "Postcards from the United Arab Emirates",
+    "text": "Moments from the United Arab Emirates: Dubai (2018), Abu Dhabi (2018). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
+      "https://www.instagram.com/p/BoJdVEnHAZO/",
       "https://www.instagram.com/p/BiW6pEYAhyn/"
     ]
   },
@@ -679,94 +531,32 @@ const places = [
     ]
   },
   {
-    "name": "Zermatt",
+    "name": "Switzerland",
     "country": "Switzerland",
-    "lat": 46.0207,
-    "lng": 7.7491,
-    "date": "2017",
-    "title": "Postcards from Zermatt",
-    "text": "Zermatt, 2017. This is the moment I shared on Instagram.",
+    "lat": 46.8182,
+    "lng": 8.2275,
+    "date": "2016 · 2017",
+    "title": "Postcards from Switzerland",
+    "text": "Moments from Switzerland: Arosa (2016), Zermatt (2017), Rhine Falls (2017). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BVrsdODjfjb/"
-    ]
-  },
-  {
-    "name": "Pisa",
-    "country": "Italy",
-    "lat": 43.7228,
-    "lng": 10.4017,
-    "date": "2017",
-    "title": "Postcards from Pisa",
-    "text": "Pisa, 2017. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BT1pxYeDVTk/"
-    ]
-  },
-  {
-    "name": "Florence",
-    "country": "Italy",
-    "lat": 43.7696,
-    "lng": 11.2558,
-    "date": "2017",
-    "title": "Postcards from Florence",
-    "text": "Florence, 2017. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BTSM__Jjl40/"
-    ]
-  },
-  {
-    "name": "Rhine Falls",
-    "country": "Switzerland",
-    "lat": 47.6779,
-    "lng": 8.615,
-    "date": "2017",
-    "title": "Postcards from Rhine Falls",
-    "text": "Rhine Falls, 2017. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
+      "https://www.instagram.com/p/BCkwaOiJrwr/",
+      "https://www.instagram.com/p/BVrsdODjfjb/",
       "https://www.instagram.com/p/BSyo0WtDbFi/"
     ]
   },
   {
-    "name": "Istanbul",
+    "name": "Turkey",
     "country": "Turkey",
-    "lat": 41.0082,
-    "lng": 28.9784,
+    "lat": 39.0,
+    "lng": 35.2,
     "date": "2017",
-    "title": "Postcards from Istanbul",
-    "text": "Istanbul, 2017. This is the moment I shared on Instagram.",
+    "title": "Postcards from Turkey",
+    "text": "Moments from Turkey: Istanbul (2017), Ephesus (2017). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BPKeI60h5bC/"
-    ]
-  },
-  {
-    "name": "Ephesus",
-    "country": "Turkey",
-    "lat": 37.9495,
-    "lng": 27.3639,
-    "date": "2017",
-    "title": "Postcards from Ephesus",
-    "text": "Ephesus, 2017. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
+      "https://www.instagram.com/p/BPKeI60h5bC/",
       "https://www.instagram.com/p/BO2Lm6KhtLI/"
-    ]
-  },
-  {
-    "name": "Garching",
-    "country": "Germany",
-    "lat": 48.249,
-    "lng": 11.651,
-    "date": "2016",
-    "title": "Postcards from Garching",
-    "text": "Garching, 2016. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BNzvwMMBJY-/"
     ]
   },
   {
@@ -793,84 +583,6 @@ const places = [
     "image": "",
     "instagram": [
       "https://www.instagram.com/p/BI82lFthNx_/"
-    ]
-  },
-  {
-    "name": "Venice",
-    "country": "Italy",
-    "lat": 45.4408,
-    "lng": 12.3155,
-    "date": "2016",
-    "title": "Postcards from Venice",
-    "text": "Venice, 2016. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BG96Zu2Jr6f/"
-    ]
-  },
-  {
-    "name": "Arosa",
-    "country": "Switzerland",
-    "lat": 46.7822,
-    "lng": 9.6773,
-    "date": "2016",
-    "title": "Postcards from Arosa",
-    "text": "Arosa, 2016. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/BCkwaOiJrwr/"
-    ]
-  },
-  {
-    "name": "Arles",
-    "country": "France",
-    "lat": 43.6767,
-    "lng": 4.6278,
-    "date": "2015",
-    "title": "Postcards from Arles",
-    "text": "Arles, 2015. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/7ph0S-Jr6G/"
-    ]
-  },
-  {
-    "name": "Pont du Gard",
-    "country": "France",
-    "lat": 43.9475,
-    "lng": 4.5354,
-    "date": "2015",
-    "title": "Postcards from Pont du Gard",
-    "text": "Pont du Gard, 2015. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/54lk_xpr2R/"
-    ]
-  },
-  {
-    "name": "Lyon",
-    "country": "France",
-    "lat": 45.764,
-    "lng": 4.8357,
-    "date": "2015",
-    "title": "Postcards from Lyon",
-    "text": "Lyon, 2015. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/5l5uztpr-H/"
-    ]
-  },
-  {
-    "name": "Provence",
-    "country": "France",
-    "lat": 43.9,
-    "lng": 5.5,
-    "date": "2015",
-    "title": "Postcards from Provence",
-    "text": "Provence, 2015. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      "https://www.instagram.com/p/5EoSdNpr2C/"
     ]
   }
 ];
