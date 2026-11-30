@@ -5,7 +5,7 @@
    ========================================================= */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --paper: #fbf8f9;
   --surface: #ffffff;
@@ -43,8 +43,34 @@
   --shadow-lg: 0 1px 1px rgba(26, 16, 21, .04), 0 8px 16px -6px rgba(26, 16, 21, .10), 0 28px 56px -18px rgba(26, 16, 21, .22);
 }
 
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0e0a0c;
+  --surface: #18111a;
+  --ink: #f6eef2;          /* 17.3:1 */
+  --muted: #b8a3ae;        /* 8.3:1 */
+  --line: #261c22;
+  --line-strong: #3a2c33;
+  --accent: #ff5fa2;
+  --accent-text: #ff8fbd;  /* 9.3:1 */
+  --button: #f6eef2;
+  --on-button: #0e0a0c;
+
+  --land: #211a1e;
+  --land-hover: #2c2228;
+  --land-stroke: #0e0a0c;
+  --visited: #5e1d3c;
+  --visited-active: #9a2c5f;
+  --pin-ring: #0e0a0c;
+
+  --night: #080506;
+  --shadow-lg: 0 1px 1px rgba(0, 0, 0, .3), 0 12px 24px -8px rgba(0, 0, 0, .5), 0 32px 64px -20px rgba(0, 0, 0, .7);
+}
+/* Ohne JavaScript folgt die Seite dem System */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
+    color-scheme: dark;
     --paper: #0e0a0c;
     --surface: #18111a;
     --ink: #f6eef2;          /* 17.3:1 */
@@ -66,7 +92,13 @@
     --night: #080506;
     --shadow-lg: 0 1px 1px rgba(0, 0, 0, .3), 0 12px 24px -8px rgba(0, 0, 0, .5), 0 32px 64px -20px rgba(0, 0, 0, .7);
   }
+  :root:not([data-theme]) .theme-light-only { display: none; }
+  :root:not([data-theme]) .theme-dark-only { display: revert; }
 }
+
+.theme-dark-only { display: none; }
+:root[data-theme="dark"] .theme-light-only { display: none; }
+:root[data-theme="dark"] .theme-dark-only { display: revert; }
 
 /* ---------- Basis ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -187,7 +219,8 @@ kbd {
 }
 .wordmark-logo { width: auto; height: 2.2rem; }
 
-.site-nav { display: flex; align-items: center; gap: .25rem; }
+.site-nav { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.theme-toggle { flex: none; margin-left: .5rem; }
 .site-nav a:not(.button) {
   position: relative;
   display: inline-flex; align-items: center;
@@ -626,6 +659,8 @@ kbd {
 @media (max-width: 720px) {
   :root { --header-h: 3.75rem; }
   .menu-toggle { display: grid; place-items: center; }
+  .site-nav { margin-left: 0; }
+  .theme-toggle { margin-left: auto; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;

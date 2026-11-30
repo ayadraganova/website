@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found – Aya Draganova</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#fbf8f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf8f9">
+  <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0e0a0c":"#fbf8f9")})();</script>
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="wordmark" href="/"><picture><source srcset="/images/logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img class="wordmark-logo" src="/images/logo-mark.png" alt="" width="64" height="35"></picture>Aya Draganova</a>
+      <a class="wordmark" href="/"><img class="wordmark-logo theme-light-only" src="/images/logo-mark.png" alt="" width="64" height="35"><img class="wordmark-logo theme-dark-only" src="/images/logo-mark-dark.png" alt="" width="64" height="35">Aya Draganova</a>
     </div>
   </header>
 

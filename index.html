@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aya Draganova – Travel Journal</title>
   <meta name="description" content="Aya Draganova's travel journal: a world map of every place I've been, and the stories behind them.">
-  <meta name="theme-color" content="#fbf8f9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0a0c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fbf8f9">
+  <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#0e0a0c":"#fbf8f9")})();</script>
   <link rel="canonical" href="https://ayadraganova.pink/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
@@ -37,7 +37,7 @@
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="wordmark" href="#top" aria-label="Aya Draganova, back to top">
-        <picture><source srcset="images/logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img class="wordmark-logo" src="images/logo-mark.png" alt="" width="64" height="35"></picture>Aya Draganova
+        <img class="wordmark-logo theme-light-only" src="images/logo-mark.png" alt="" width="64" height="35"><img class="wordmark-logo theme-dark-only" src="images/logo-mark-dark.png" alt="" width="64" height="35">Aya Draganova
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -51,6 +51,7 @@
         <a href="#about">About</a>
         <a class="button button-small" href="#contact">Contact</a>
       </nav>
+      <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode"></button>
     </div>
   </header>
 
