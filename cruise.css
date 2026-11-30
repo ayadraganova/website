@@ -316,19 +316,13 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
    ========================================================= */
 :root {
   --mtn: #d9a9c8; --hill: #9fd09a; --tree: #4f8f5b; --road: #4a4048; --verge: #7dbb78; --road-line: #fff4c2;
-  --car-body: #e9479f; --car-glass: #23405e; --car-trim: #ffffff; --car-dark: #1a1015; --car-rim: #e8e2e6;
-  --bag1: #ffb703; --bag2: #3fa9c2; --beam: 0;
 }
 :root[data-theme="dark"] {
   --mtn: #2f2856; --hill: #1d3b3f; --tree: #12302a; --road: #1c1820; --verge: #173229; --road-line: #d8cf9a;
-  --car-body: #ff5fa2; --car-glass: #ffd98a; --car-trim: #f6eef2; --car-dark: #0e0a0c; --car-rim: #b9b1b6;
-  --bag1: #e9a300; --bag2: #2c7f96; --beam: .3;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --mtn: #2f2856; --hill: #1d3b3f; --tree: #12302a; --road: #1c1820; --verge: #173229; --road-line: #d8cf9a;
-    --car-body: #ff5fa2; --car-glass: #ffd98a; --car-trim: #f6eef2; --car-dark: #0e0a0c; --car-rim: #b9b1b6;
-    --bag1: #e9a300; --bag2: #2c7f96; --beam: .3;
   }
 }
 .voyage-hero.is-road { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, var(--sky-low) 75%); }
@@ -348,24 +342,10 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
   animation: road-dash .55s linear infinite;
 }
 @keyframes road-dash { to { background-position: -7rem 0; } }
-.voyage-car-wrap { position: absolute; left: 50%; bottom: 11%; width: clamp(12rem, 30vw, 25rem); animation: car-drift 18s ease-in-out infinite alternate; }
+.voyage-car-wrap { position: absolute; left: 50%; bottom: 9%; width: clamp(13rem, 32vw, 27rem); animation: car-drift 18s ease-in-out infinite alternate; }
 @keyframes car-drift { from { transform: translateX(-60%); } to { transform: translateX(-40%); } }
-.voyage-car { display: block; width: 100%; height: auto; overflow: visible; animation: car-bounce .45s ease-in-out infinite alternate; filter: drop-shadow(0 8px 10px rgba(20, 10, 30, .3)); }
+.voyage-car { display: block; width: 100%; height: auto; overflow: visible; animation: car-bounce .45s ease-in-out infinite alternate; }
 @keyframes car-bounce { to { transform: translateY(-2px); } }
-.car-body { fill: var(--car-body); }
-.car-glass { fill: var(--car-glass); }
-.car-trim { fill: none; stroke: var(--car-trim); stroke-width: 5; stroke-linecap: round; opacity: .85; }
-.car-head { fill: #ffe9a6; }
-.car-tail { fill: #ff3b3b; }
-.car-bumper, .car-rack, .car-tyre { fill: var(--car-dark); }
-.car-rim { fill: var(--car-rim); }
-.car-spokes { fill: none; stroke: var(--car-dark); stroke-width: 4; transform-box: fill-box; transform-origin: center; animation: spin .5s linear infinite; }
-.car-bag { fill: var(--bag1); } .car-bag2 { fill: var(--bag2); }
-.car-strap { stroke: var(--car-dark); stroke-width: 3; opacity: .5; }
-.car-beam { fill: #ffe9a6; opacity: var(--beam); }
-.car-puffs circle { fill: var(--cloud); transform-box: fill-box; transform-origin: center; animation: puff 1.8s ease-out infinite; }
-.car-puffs circle:nth-child(2) { animation-delay: -.6s; } .car-puffs circle:nth-child(3) { animation-delay: -1.2s; }
-@keyframes puff { from { transform: translate(0, 0) scale(.5); opacity: .8; } to { transform: translate(-70px, -14px) scale(2.2); opacity: 0; } }
 
 /* Fortschritt: Straße statt Meer */
 .is-road .voyage-progress { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--road) 18%, transparent)); }
@@ -384,3 +364,82 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .voyage-car-wrap { transform: translateX(-50%); }
 }
+
+/* =========================================================
+   Nordische Szene (scene: "nordic"): kühler Herbsthimmel, Altstadt,
+   Kiefernwald, Herbstlaub, fallende Blätter; nachts Polarlichter
+   ========================================================= */
+.is-nordic {
+  --sky-top: #bcd9ea; --sky-mid: #dde8ee; --sky-low: #f2e5d2;
+  --sun: #fff9ec; --sun-glow: rgba(255, 236, 200, .55);
+  --city: #9cb2c2; --pine: #3f6e62; --road: #3a3f46; --verge: #6d8f62; --road-line: #f3efe2;
+  --leaf0: #e8893a; --leaf1: #d0532c; --leaf2: #f1b43c; --leaf3: #b9472f; --trunk: #6b4a3a;
+  --aurora: 0;
+}
+:root[data-theme="dark"] .is-nordic {
+  --sky-top: #040d22; --sky-mid: #0d1f3c; --sky-low: #1c3051;
+  --sun: #e9f1ff; --sun-glow: rgba(200, 225, 255, .25);
+  --city: #0a1326; --pine: #0f2a2a; --road: #15171c; --verge: #12261f; --road-line: #cfc9a8;
+  --leaf0: #8a4a22; --leaf1: #7a2e1c; --leaf2: #93701f; --leaf3: #6a2618; --trunk: #2b1d17;
+  --aurora: 1; --stars: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .is-nordic {
+    --sky-top: #040d22; --sky-mid: #0d1f3c; --sky-low: #1c3051;
+    --sun: #e9f1ff; --sun-glow: rgba(200, 225, 255, .25);
+    --city: #0a1326; --pine: #0f2a2a; --road: #15171c; --verge: #12261f; --road-line: #cfc9a8;
+    --leaf0: #8a4a22; --leaf1: #7a2e1c; --leaf2: #93701f; --leaf3: #6a2618; --trunk: #2b1d17;
+    --aurora: 1; --stars: 1;
+  }
+}
+.voyage-hero.is-nordic { background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 80%); }
+.is-nordic .sky-sun { width: clamp(3.5rem, 7vw, 5.5rem); top: 22%; right: 18%; }
+.is-nordic .sky-gulls { display: none; }
+.land-layer.n1 { bottom: 34%; height: 72%; animation-duration: 140s; }
+.land-layer.n1 path { fill: var(--city); }
+.land-layer.n2 { bottom: 24%; height: 50%; animation-duration: 60s; }
+.land-layer.n2 path { fill: var(--pine); }
+.land-layer.n3 { bottom: 23%; height: 30%; animation-duration: 20s; }
+.leaf-c0 circle { fill: var(--leaf0); } .leaf-c1 circle { fill: var(--leaf1); }
+.leaf-c2 circle { fill: var(--leaf2); } .leaf-c3 circle { fill: var(--leaf3); }
+.trunks rect { fill: var(--trunk); }
+
+/* Polarlicht: drei weiche Bänder, die langsam wabern (nur nachts sichtbar) */
+.aurora { position: absolute; inset: 0 0 40% 0; opacity: var(--aurora); mix-blend-mode: screen; pointer-events: none; }
+.aurora i {
+  position: absolute; left: -10%; width: 120%; height: 38%; border-radius: 50%; filter: blur(28px);
+  background: linear-gradient(90deg, transparent, rgba(80, 255, 180, .55), rgba(60, 200, 255, .45), rgba(190, 110, 255, .4), transparent);
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+.aurora i:nth-child(1) { top: 6%; transform: rotate(-6deg); }
+.aurora i:nth-child(2) { top: 20%; transform: rotate(4deg); animation-duration: 18s; animation-delay: -5s; opacity: .7; }
+.aurora i:nth-child(3) { top: 32%; transform: rotate(-2deg); animation-duration: 22s; animation-delay: -9s; opacity: .5; }
+@keyframes aurora { 0% { translate: -6% 0; scale: 1 .8; } 50% { translate: 4% -6%; scale: 1.1 1.15; } 100% { translate: 8% 3%; scale: .95 .9; } }
+
+/* Fallende Herbstblätter */
+.leaves { position: absolute; left: 0; right: 0; top: -110%; bottom: 20%; overflow: hidden; pointer-events: none; }
+.leaves i {
+  position: absolute; top: -5%; left: var(--x); width: .7rem; height: .45rem; border-radius: 100% 0;
+  background: var(--leaf0); opacity: .9; animation: leaf-fall var(--d) linear var(--t) infinite;
+}
+.leaves i[style*="--c:1"] { background: var(--leaf1); } .leaves i[style*="--c:2"] { background: var(--leaf2); } .leaves i[style*="--c:3"] { background: var(--leaf3); }
+@keyframes leaf-fall {
+  0% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-2.5rem, 25vh) rotate(120deg); }
+  50% { transform: translate(1.5rem, 50vh) rotate(220deg); }
+  75% { transform: translate(-1.5rem, 75vh) rotate(320deg); }
+  100% { transform: translate(1rem, 100vh) rotate(420deg); opacity: 0; }
+}
+.is-nordic .voyage-progress::before { background-color: var(--road); }
+@media (prefers-reduced-motion: reduce) { .aurora i, .leaves i { animation: none; } .leaves { display: none; } }
+
+/* Fähr-Etappen (by: "ferry"): blaue Seeroute, Schiff statt Bus */
+.route-leg.is-ferry { stroke: #2f8fd6; }
+.route-leg-bg.is-ferry { stroke: #2f8fd6; stroke-dasharray: 1 6; }
+.route-ship .rs-ferry { display: none; }
+.route-ship.on-ferry .rs-ferry { display: inline; }
+.route-ship.on-ferry .rs-road { display: none; }
+.port-by { display: inline-flex; margin: 0 0 .5rem; padding: .2rem .6rem; border-radius: 999px; font-size: .72rem; background: color-mix(in srgb, #2f8fd6 14%, var(--surface)); color: color-mix(in srgb, #2f8fd6 70%, var(--ink)); }
+.vp-ferry { display: none; width: 4.2rem; margin-left: -2.1rem; }
+.voyage-progress.on-ferry .vp-ferry { display: block; }
+.voyage-progress.on-ferry .vp-car { display: none; }
