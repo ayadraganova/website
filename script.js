@@ -680,22 +680,51 @@
   /* ---------------- Journal ---------------- */
   // Startseite: angeheftete Orte (pinned) + die neuesten 5. Alle anderen stehen auf journal.html.
   const LATEST = 5;
-  const pinned = places.filter((p) => p.pinned);
-  const featured = [...pinned, ...places.filter((p) => !p.pinned).slice(0, LATEST)];
-  $("#entries").innerHTML = featured
+  const highlights = places.filter((p) => p.highlight);
+  const pinned = places.filter((p) => p.pinned && !p.highlight);
+  const featured = [...pinned, ...places.filter((p) => !p.pinned && !p.highlight).slice(0, LATEST)];
+  const PIN_LABEL = { home: "My home", heart: "My home country", ship: "Highlight" };
+  // Highlight-Karte: Mini-Ozean mit Schiff (Wellen laufen nahtlos über 2880 Einheiten)
+  const wave = (period, amp, base, h) => {
+    let d = `M0 ${base}`;
+    for (let x = 0; x < 2880; x += period) d += ` Q${x + period / 4} ${base - amp} ${x + period / 2} ${base} T${x + period} ${base}`;
+    return `${d} V${h} H0Z`;
+  };
+  const highlightCard = (p) => {
+    const countries = new Set(p.stops.map((s) => s.country)).size;
+    const meta = [p.stops.length ? `${p.stops.length} ports` : "", countries ? `${countries} countries` : "", p.date].filter(Boolean).join(" · ");
+    return `
+      <li class="highlight-item" data-reveal><a class="highlight" href="stories/${p.slug}/">
+        <span class="highlight-sea" aria-hidden="true">
+          <span class="highlight-sun"></span>
+          <svg class="hl-wave w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(480, 8, 30, 100)}"/></svg>
+          <svg class="hl-ship" viewBox="0 0 640 200"><path class="hs-funnel" d="M236 64 244 30h40l-4 34z"/><rect class="hs-deck" x="150" y="60" width="290" height="22" rx="6"/><rect class="hs-deck" x="110" y="80" width="392" height="24" rx="6"/><rect class="hs-deck" x="80" y="102" width="462" height="26" rx="6"/><path class="hs-win" d="M170 71h255M126 92h362M98 115h428"/><path class="hs-hull" d="M28 126h586l-42 60q-4 6-12 6H86q-12 0-20-10z"/><path class="hs-stripe" d="M35 137h571l-6 8H41z"/><path class="hs-keel" d="M52 170h536l-16 16q-4 6-12 6H86q-12 0-20-10z"/></svg>
+          <svg class="hl-wave w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(360, 10, 46, 100)}"/></svg>
+          <svg class="hl-wave w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(288, 8, 64, 100)}"/></svg>
+        </span>
+        <span class="highlight-text">
+          <span class="highlight-badge mono">${markerIcon(p.marker)} Highlight</span>
+          <span class="highlight-title">${escapeHtml(p.title)}</span>
+          <span class="highlight-meta mono">${escapeHtml(meta)}</span>
+          ${p.excerpt ? `<span class="highlight-excerpt">${escapeHtml(p.excerpt)}</span>` : ""}
+          <span class="button highlight-cta">${p.type === "cruise" ? "Set sail" : "Read the story"} ${icon("arrow")}</span>
+        </span>
+      </a></li>`;
+  };
+  $("#entries").innerHTML = highlights.map(highlightCard).join("") + featured
     .map((p) => `
       <li><a class="entry" href="stories/${p.slug}/" data-place="${p.index}">
         <span class="entry-thumb" aria-hidden="true">${p.thumb
           ? `<img src="${escapeHtml(p.thumb)}" alt="" width="150" height="150" loading="lazy" decoding="async">`
           : `<span>${escapeHtml((p.country || p.name).charAt(0))}</span>`}</span>
-        <span class="entry-title">${p.pinned && MARKERS[p.marker] ? `<span class="entry-pin" role="img" aria-label="${p.marker === "home" ? "My home" : "My home country"}">${markerIcon(p.marker)}</span>` : ""}${escapeHtml(p.title)}</span>
+        <span class="entry-title">${p.pinned && MARKERS[p.marker] ? `<span class="entry-pin" role="img" aria-label="${PIN_LABEL[p.marker] || ""}">${markerIcon(p.marker)}</span>` : ""}${escapeHtml(p.title)}</span>
         <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
         <span class="entry-date mono">${escapeHtml(p.date)}</span>
         <span class="entry-arrow" aria-hidden="true">${icon("arrow")}</span>
       </a></li>`)
     .join("");
   const allBtn = $("#all-stories");
-  if (places.length > featured.length) allBtn.innerHTML = `All ${places.length} stories ${icon("arrow")}`;
+  if (places.length > featured.length + highlights.length) allBtn.innerHTML = `All ${places.length} stories ${icon("arrow")}`;
   else allBtn.hidden = true;
 
   // Echte Links (für Suchmaschinen und "In neuem Tab öffnen"); ein normaler Klick öffnet den Bericht hier

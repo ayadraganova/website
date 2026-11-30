@@ -187,7 +187,7 @@ export function cruisePageFactory(h) {
   <link rel="alternate" type="application/rss+xml" title="Aya Draganova – Travel Journal" href="${SITE}/feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261201">
+  <link rel="stylesheet" href="/style.css?v=20261202">
   <link rel="stylesheet" href="/cruise.css?v=${V}">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -288,7 +288,7 @@ ${header()}
   </div>
 ${footer}
 
-  <script src="/site.js?v=20261201" defer></script>
+  <script src="/site.js?v=20261202" defer></script>
   <script src="/cruise.js?v=${V}" defer></script>
 </body>
 </html>

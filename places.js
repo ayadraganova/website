@@ -9,6 +9,7 @@
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, besonderer Pin auf der Karte: "heart" (Heimatland) oder "home" (Zuhause)
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
+// highlight: optional, true = große Highlight-Karte ganz oben im Journal der Startseite
 // recommend: optional, Liste mit Tipps: ["Walk the old town at sunrise", "…"]
 // foods:     optional, deine Top 3: [{ name: "Banitsa", note: "Flaky cheese pastry for breakfast" }, …]
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
@@ -360,6 +361,8 @@ const places = [
     "country": "Caribbean & Central America",
     "type": "cruise",
     "marker": "ship",
+    "pinned": true,
+    "highlight": true,
     "lat": 15.2,
     "lng": -80.6,
     "date": "2025 · 2026",
