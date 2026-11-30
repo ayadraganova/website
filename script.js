@@ -454,15 +454,22 @@
   reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
 
   /* ---------------- Journal ---------------- */
-  $("#entries").innerHTML = places
+  // Startseite: angeheftete Orte (pinned) + die neuesten 5. Alle anderen stehen auf journal.html.
+  const LATEST = 5;
+  const pinned = places.filter((p) => p.pinned);
+  const featured = [...pinned, ...places.filter((p) => !p.pinned).slice(0, LATEST)];
+  $("#entries").innerHTML = featured
     .map((p) => `
       <li><button type="button" class="entry" data-place="${p.index}" aria-haspopup="dialog">
-        <span class="entry-title">${escapeHtml(p.title)}</span>
+        <span class="entry-title">${p.pinned ? '<span class="entry-pin" role="img" aria-label="Pinned">\u{1F4CC}</span> ' : ""}${escapeHtml(p.title)}</span>
         <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
         <span class="entry-date mono">${escapeHtml(p.date)}</span>
         <span class="entry-arrow" aria-hidden="true">${icon("arrow")}</span>
       </button></li>`)
     .join("");
+  const allBtn = $("#all-stories");
+  if (places.length > featured.length) allBtn.innerHTML = `All ${places.length} stories ${icon("arrow")}`;
+  else allBtn.hidden = true;
 
   document.querySelectorAll("[data-place]").forEach((el) =>
     el.addEventListener("click", () => {

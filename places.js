@@ -6,6 +6,7 @@
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, ein Emoji, das statt des normalen Pins auf der Karte erscheint, z.B. marker: "❤️"
+// pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 
@@ -246,7 +247,8 @@ const places = [
         "year": 2026
       }
     ],
-    "marker": "❤️"
+    "marker": "❤️",
+    "pinned": true
   },
   {
     "name": "Dominican Republic",
@@ -461,7 +463,8 @@ const places = [
         "year": 2025
       }
     ],
-    "marker": "🏡"
+    "marker": "🏡",
+    "pinned": true
   },
   {
     "name": "China",

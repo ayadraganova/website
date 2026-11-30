@@ -1,0 +1,76 @@
+// Seite "All stories": eine Kachel pro Bericht. Ein Klick öffnet den Bericht auf der Karte (index.html#ort).
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const escapeHtml = (s = "") =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const slugify = (s) =>
+    s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const hueOf = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return 318 + (h % 40); }; // Rosa-Töne
+
+  const list = [...places.filter((p) => p.pinned), ...places.filter((p) => !p.pinned)];
+  const countries = new Set(places.map((p) => p.country)).size;
+  $("#journal-count").textContent = `${places.length} stories from ${countries} countries and territories.`;
+
+  const tile = (p) => {
+    const n = (p.instagram || []).length;
+    const slug = slugify(p.name);
+    return `
+      <li class="tile-item" data-search="${escapeHtml((p.name + " " + p.country + " " + p.date).toLowerCase())}">
+        <a class="tile${p.image ? " has-image" : ""}" href="index.html#${slug}" style="--h:${hueOf(p.name)}">
+          ${p.image ? `<img class="tile-img" src="${escapeHtml(p.image)}" alt="" loading="lazy">` : ""}
+          <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${p.marker ? `<span class="tile-marker" aria-hidden="true">${escapeHtml(p.marker)}</span>` : p.pinned ? '<span aria-hidden="true">\u{1F4CC}</span>' : ""}</span>
+          <span class="tile-bottom">
+            <span class="tile-name">${escapeHtml(p.name)}</span>
+            <span class="tile-meta">${escapeHtml(p.country)}${n ? ` · ${n} ${n === 1 ? "post" : "posts"}` : ""}</span>
+          </span>
+        </a>
+      </li>`;
+  };
+  $("#tiles").innerHTML = list.map(tile).join("");
+
+  const search = $("#tile-search");
+  const items = [...document.querySelectorAll(".tile-item")];
+  search.addEventListener("input", () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((li) => { const ok = !q || li.dataset.search.includes(q); li.hidden = !ok; if (ok) shown++; });
+    $("#tiles-empty").hidden = shown > 0;
+  });
+  $("#year").textContent = new Date().getFullYear();
+
+  /* Hell / Dunkel */
+  const themeBtn = $(".theme-toggle");
+  const root = document.documentElement;
+  const ICON = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+    moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>'
+  };
+  const getTheme = () => root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0e0a0c" : "#fbf8f9");
+    themeBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${t === "dark" ? ICON.sun : ICON.moon}</svg>`;
+    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  }
+  applyTheme(getTheme());
+  themeBtn.addEventListener("click", () => {
+    const t = getTheme() === "dark" ? "light" : "dark";
+    applyTheme(t);
+    try { localStorage.setItem("theme", t); } catch (e) { /* ignorieren */ }
+  });
+
+  /* Header & Menü */
+  const header = $(".site-header");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  const toggle = $(".menu-toggle");
+  const nav = $("#site-nav");
+  const setMenu = (open) => { toggle.setAttribute("aria-expanded", String(open)); nav.classList.toggle("is-open", open); };
+  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
+  });
+})();
