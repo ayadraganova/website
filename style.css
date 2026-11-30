@@ -739,9 +739,9 @@ kbd {
   :root { --header-h: 3.75rem; }
   .wordmark { font-size: 1.2rem; gap: .5rem; white-space: nowrap; min-width: 0; }
   .wordmark-logo { height: 1.75rem; }
-  .menu-toggle { display: grid; place-items: center; }
+  .menu-toggle { display: grid; place-items: center; order: 1; margin-right: -.6rem; }
   .site-nav { margin-left: 0; }
-  .theme-toggle { margin-left: auto; }
+  .theme-toggle { margin-left: auto; margin-right: -.25rem; }
   .site-nav {
     position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 0;
