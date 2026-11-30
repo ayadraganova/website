@@ -285,7 +285,7 @@ kbd {
   border-radius: clamp(0rem, 1.5vw, 1.75rem);
   overflow: hidden;
   background: #f7a3c8 url("images/hero.jpg") center / cover no-repeat;
-  background-image: image-set(url("images/hero.webp") type("image/webp"), url("images/hero.jpg") type("image/jpeg"));
+  background-image: image-set(url("images/hero.webp?v=2") type("image/webp"), url("images/hero.jpg") type("image/jpeg"));
   color: #1a1015;
 }
 .hero-banner { position: relative; isolation: isolate; }
@@ -751,7 +751,7 @@ kbd {
   .intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .hero-banner {
     background-image: url("images/hero-900.jpg");
-    background-image: image-set(url("images/hero-900.webp") type("image/webp"), url("images/hero-900.jpg") type("image/jpeg"));
+    background-image: image-set(url("images/hero-900.webp?v=2") type("image/webp"), url("images/hero-900.jpg") type("image/jpeg"));
     background-position: 20% center;
   }
   .lead { max-width: 34rem; }
@@ -1168,3 +1168,6 @@ kbd {
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .highlight.is-nordic { --hl-sky: linear-gradient(180deg, #06122a 0%, #10223f 60%, #1d3150 100%); --hl-road-hill: #0f2a2a; --hl-road: #15171c; --hl-line: #cfc9a8; --hl-sun: #e9f1ff; } }
 .highlight.is-nordic .hl-wave.hills { bottom: 26%; height: 40%; animation-duration: 26s; }
 .highlight.is-nordic .highlight-sun { width: 2rem; top: 16%; right: 22%; }
+
+/* Kleines Flugzeug im Banner: folgt dem großen, schwebt leicht versetzt */
+.plane-float-small { animation-delay: 7.2s; animation-duration: 3.1s; }
