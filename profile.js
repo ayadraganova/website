@@ -23,9 +23,9 @@ const profile = {
 
   // Steckbrief – leere Werte werden ausgeblendet
   facts: [
-    { label: "Home", value: "" },
+    { label: "Home", value: "Munich, Germany" },
     { label: "Work", value: "" },
-    { label: "Languages", value: "" },
+    { label: "Languages", value: "Bulgarian, German, English, some Chinese" },
     { label: "Favourite place", value: "" },
     { label: "Next destination", value: "" }
   ],
@@ -36,7 +36,7 @@ const profile = {
     { network: "instagram", label: "Instagram", handle: "@_ayaa22_", url: "https://www.instagram.com/_ayaa22_/" },
     { network: "facebook",  label: "Facebook",  handle: "", url: "" },
     { network: "tiktok",    label: "TikTok",    handle: "", url: "" },
-    { network: "linkedin",  label: "LinkedIn",  handle: "", url: "" },
+    { network: "linkedin",  label: "LinkedIn",  handle: "Aya Draganova", url: "https://www.linkedin.com/in/aya-draganova" },
     { network: "github",    label: "GitHub",    handle: "@ayadraganova", url: "https://github.com/ayadraganova" }
   ]
 };
