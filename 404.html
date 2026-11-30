@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seite nicht gefunden – Aya Draganova</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fdf3f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#170a11" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8175f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='32' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap">
+  <!-- absolute Pfade, weil diese Seite unter jeder falschen Adresse erscheint -->
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .lost {
+      max-width: var(--max); margin: 0 auto;
+      min-height: calc(100svh - 4.5rem);
+      padding: clamp(3rem, 8vw, 6rem) var(--gutter);
+      display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center; gap: clamp(2rem, 6vw, 5rem);
+    }
+    .lost h1 { font-size: clamp(2.6rem, 6.5vw, 5.5rem); margin-bottom: 1.5rem; }
+    .lost .lead { margin-bottom: 2.25rem; }
+    .lost .stamp { width: clamp(11rem, 22vw, 15rem); --r: -9deg; cursor: default; justify-self: center; }
+    .lost .stamp:hover { transform: rotate(var(--r)); background: transparent; }
+    .lost .stamp-name { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+    @media (max-width: 720px) {
+      .lost { grid-template-columns: minmax(0, 1fr); align-content: start; }
+      .lost .stamp { order: -1; justify-self: start; width: 9.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/">Aya Draganova</a>
+    </div>
+  </header>
+
+  <main class="lost">
+    <div>
+      <p class="eyebrow">Fehler 404</p>
+      <h1>Diesen Ort gibt es <em>nicht</em> auf meiner Karte.</h1>
+      <p class="lead">Vielleicht hat sich ein Tippfehler in die Adresse geschlichen, oder die Seite ist umgezogen. Auf der Startseite findest du alle Reisen.</p>
+      <div class="hero-actions">
+        <a class="button" href="/">Zur Startseite</a>
+        <a class="text-link" href="/#karte">Zur Karte <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="stamp" aria-hidden="true">
+      <span class="stamp-country">Unbekannt</span>
+      <span class="stamp-name">404</span>
+      <span class="stamp-date">Nicht gefunden</span>
+    </div>
+  </main>
+</body>
+</html>
