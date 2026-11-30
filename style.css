@@ -416,6 +416,15 @@ kbd {
 .reader-body p { font-size: 1.125rem; line-height: 1.75; }
 .reader-body p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 3.9rem; line-height: .82; padding: .3rem .12em 0 0; color: var(--accent-text); }
 
+.reader-insta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.reader-insta .instagram-media {
+  margin: 0 auto 1.25rem !important; min-width: 0 !important; max-width: 540px !important; width: 100% !important;
+  border: 1px solid var(--line) !important; border-radius: 1rem !important; box-shadow: none !important; background: var(--surface) !important;
+}
+.reader-insta blockquote.instagram-media { padding: 1.25rem; }
+.reader-insta blockquote.instagram-media a { font-weight: 500; }
+.reader-insta iframe.instagram-media { border-radius: 1rem !important; }
+
 .reader-nav {
   display: grid; grid-template-columns: 1fr 1fr;
   border-top: 1px solid var(--line);

@@ -5,6 +5,8 @@
 // date:      frei formulierbar, z.B. "Spring 2024"
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
+// instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
+//            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 
 const places = [
   {
@@ -15,7 +17,8 @@ const places = [
     date: "Spring 2024",
     title: "Croissants by the Seine",
     text: "This is sample text. Tell the story of what you experienced, what you loved most, and the tips you'd pass on to others.\n\nAnd here's a second paragraph.",
-    image: ""
+    image: "",
+    instagram: []
   },
   {
     name: "Tokyo",

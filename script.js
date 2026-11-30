@@ -337,6 +337,7 @@
         <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
+        ${instaBlock(p)}
       </article>
       ${places.length > 1 ? `
       <nav class="reader-nav" aria-label="More stories">
@@ -344,6 +345,7 @@
         <button type="button" data-go="${next.index}"><span class="mono">Next →</span><span>${escapeHtml(next.name)}</span></button>
       </nav>` : ""}`;
 
+    loadInstagram();
     readerInner.querySelector("[data-close]").addEventListener("click", () => reader.close());
     readerInner.querySelectorAll("[data-go]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -356,6 +358,37 @@
         animate(svg).call(zoom.transform, targetFor(target));
       })
     );
+  }
+
+  /* ---------------- Instagram-Posts und Reels im Bericht ---------------- */
+  // Nur öffentliche Links zu /p/, /reel/ oder /tv/ werden eingebettet. Das Instagram-Skript
+  // lädt erst, wenn ein Bericht mit Posts geöffnet wird.
+  const instaUrl = (u) => {
+    const m = String(u).match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/i);
+    return m ? `https://www.instagram.com/${m[1].toLowerCase() === "reels" ? "reel" : m[1].toLowerCase()}/${m[2]}/` : null;
+  };
+  function instaBlock(p) {
+    const urls = (p.instagram || []).map(instaUrl).filter(Boolean);
+    if (!urls.length) return "";
+    return `
+      <section class="reader-insta" aria-label="On Instagram">
+        <p class="eyebrow">On Instagram</p>
+        ${urls.map((u) => `
+          <blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(u)}?utm_source=ig_embed" data-instgrm-version="14">
+            <a href="${escapeHtml(u)}" target="_blank" rel="noopener">View this post on Instagram ↗</a>
+          </blockquote>`).join("")}
+      </section>`;
+  }
+  let instaScript = null;
+  function loadInstagram() {
+    if (!readerInner.querySelector(".instagram-media")) return;
+    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
+    if (instaScript) return;
+    instaScript = document.createElement("script");
+    instaScript.async = true;
+    instaScript.src = "https://www.instagram.com/embed.js";
+    instaScript.onload = () => window.instgrm && window.instgrm.Embeds.process();
+    document.body.appendChild(instaScript);
   }
 
   function openReader(p) {
