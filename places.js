@@ -1,5 +1,6 @@
 // Hier trägst du alle Orte ein, an denen du schon warst (Texte auf Englisch).
-// Die Einträge unten sind nur BEISPIELE – ersetze sie durch deine echten Reisen.
+// Danach im Terminal `node _tools/build.mjs` ausführen: das erzeugt die Seiten unter stories/,
+// sitemap.xml und feed.xml neu. Diese Dateien mit committen.
 //
 // lat / lng: Koordinaten (z.B. bei Google Maps Rechtsklick auf den Ort -> Zahlen anklicken)
 // date:      frei formulierbar, z.B. "Spring 2024"
@@ -15,12 +16,12 @@
 
 const places = [
   {
-    "name": "Baltikum",
+    "name": "The Baltics",
     "country": "Lithuania, Latvia & Estonia",
     "lat": 56.9496,
     "lng": 24.1052,
     "date": "2026",
-    "title": "Postcards from the Baltikum",
+    "title": "Postcards from the Baltics",
     "text": "A Baltic road trip, three capitals in a row. First stop Vilnius, then Riga, where the old town turned me into a fairytale character, and finally Tallinn: absolutely cold and absolutely pink.\n\nTallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess. Autumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger.",
     "recommend": [
       "Drive it as a road trip: the distances between the three capitals are short and the countryside is lovely",

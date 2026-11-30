@@ -1,4 +1,5 @@
-// Seite "All stories": eine Kachel pro Bericht. Ein Klick öffnet den Bericht auf der Karte (index.html#ort).
+// Seite "All stories": eine Kachel pro Bericht. Ein Klick öffnet die Seite des Berichts (stories/<ort>/).
+// Hell/Dunkel, Menü und Jahr kommen aus site.js.
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s);
@@ -13,14 +14,14 @@
   const hueOf = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return 318 + (h % 40); }; // Rosa-Töne
 
   const list = [...places.filter((p) => p.pinned), ...places.filter((p) => !p.pinned)];
-  $("#journal-count").textContent = `${places.length} stories, newest first. Tap a tile to read it on the map.`;
+  $("#journal-count").textContent = `${places.length} stories, newest first. Tap a tile to read the story.`;
 
   const tile = (p) => {
     const n = (p.instagram || []).length;
     const slug = slugify(p.name);
     return `
       <li class="tile-item" data-search="${escapeHtml((p.name + " " + p.country + " " + p.date).toLowerCase())}">
-        <a class="tile${p.image ? " has-image" : ""}" href="index.html#${slug}" style="--h:${hueOf(p.name)}">
+        <a class="tile${p.image ? " has-image" : ""}" href="stories/${slug}/" style="--h:${hueOf(p.name)}">
           ${p.image ? `<img class="tile-img" src="${escapeHtml(p.image)}" alt="" loading="lazy">` : ""}
           <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${MARKERS[p.marker] ? `<span class="tile-marker"><svg class="marker-icon" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[p.marker]}</svg></span>` : ""}</span>
           <span class="tile-bottom">
@@ -42,41 +43,5 @@
     let shown = 0;
     items.forEach((li) => { const ok = !q || li.dataset.search.includes(q); li.hidden = !ok; if (ok) shown++; });
     $("#tiles-empty").hidden = shown > 0;
-  });
-  $("#year").textContent = new Date().getFullYear();
-
-  /* Hell / Dunkel */
-  const themeBtn = $(".theme-toggle");
-  const root = document.documentElement;
-  const ICON = {
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
-    moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>'
-  };
-  const getTheme = () => root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  function applyTheme(t) {
-    root.setAttribute("data-theme", t);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0e0a0c" : "#fbf8f9");
-    themeBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${t === "dark" ? ICON.sun : ICON.moon}</svg>`;
-    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
-  }
-  applyTheme(getTheme());
-  themeBtn.addEventListener("click", () => {
-    const t = getTheme() === "dark" ? "light" : "dark";
-    applyTheme(t);
-    try { localStorage.setItem("theme", t); } catch (e) { /* ignorieren */ }
-  });
-
-  /* Header & Menü */
-  const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  const toggle = $(".menu-toggle");
-  const nav = $("#site-nav");
-  const setMenu = (open) => { toggle.setAttribute("aria-expanded", String(open)); nav.classList.toggle("is-open", open); };
-  toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
   });
 })();

@@ -13,18 +13,18 @@ const profile = {
   photo: "images/aya.jpg",
 
   // Kurzer Einstiegssatz, groß dargestellt. *Wort* wird rosa hervorgehoben.
-  intro: "CEO of *pink* things.",
+  intro: "Bulgarian at heart, based in *Munich*.",
 
   // Ein paar Absätze über dich
   bio: [
-    "Placeholder: tell people what you do, where you live, and how you got into travelling.",
-    "Placeholder: what do you look for in a new place? What do you bring home with you? What can readers expect from your journal?"
+    "I grew up in Bulgaria and have called Germany home since 2015. These days I live in Munich and work as a consultant, and most of my free time goes into planning the next trip.",
+    "This journal is my map of every place I've been so far: the beaches, the food and the small moments that made each one stick. Every story ends with what I'd tell a friend: what to do, and the three things you have to eat."
   ],
 
   // Steckbrief – leere Werte werden ausgeblendet
   facts: [
     { label: "Home", value: "Munich, Germany" },
-    { label: "Work", value: "" },
+    { label: "Work", value: "Consultant" },
     { label: "Languages", value: "Bulgarian, German, English, some Chinese" },
     { label: "Favourite place", value: "" },
     { label: "Next destination", value: "" }
