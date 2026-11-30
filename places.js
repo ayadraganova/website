@@ -5,6 +5,7 @@
 // date:      frei formulierbar, z.B. "Spring 2024"
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
+// marker:    optional, ein Emoji, das statt des normalen Pins auf der Karte erscheint, z.B. marker: "❤️"
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 
@@ -220,8 +221,8 @@ const places = [
     "lat": 42.7339,
     "lng": 25.4858,
     "date": "2020 · 2024 · 2025 · 2026",
-    "title": "Postcards from Bulgaria",
-    "text": "Moments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
+    "title": "Postcards from my home country",
+    "text": "Bulgaria is my home country, where I'm from.\n\nMoments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
       {
@@ -244,7 +245,8 @@ const places = [
         "place": "Balchik",
         "year": 2026
       }
-    ]
+    ],
+    "marker": "❤️"
   },
   {
     "name": "Dominican Republic",
@@ -439,8 +441,8 @@ const places = [
     "lat": 51.1657,
     "lng": 10.4515,
     "date": "2016 · 2025",
-    "title": "Postcards from Germany",
-    "text": "Moments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
+    "title": "Postcards from my home in Germany",
+    "text": "Germany has been my home since 2015. This is where I live.\n\nMoments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
       {
@@ -458,7 +460,8 @@ const places = [
         "place": "Other moments",
         "year": 2025
       }
-    ]
+    ],
+    "marker": "🏡"
   },
   {
     "name": "China",

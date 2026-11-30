@@ -335,6 +335,11 @@ kbd {
 .pin-hit { fill: transparent; }
 .pin-halo { fill: var(--accent); opacity: .18; transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease), opacity .35s; }
 .pin-dot { fill: var(--accent); stroke: var(--pin-ring); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease); }
+.has-marker .pin-dot { display: none; }
+.has-marker .pin-halo { opacity: .28; }
+.pin-emoji { font-size: 20px; text-anchor: middle; dominant-baseline: central; pointer-events: none; transform-box: fill-box; transform-origin: center; transition: transform .3s var(--ease); }
+.pin:hover .pin-emoji, .pin:focus-visible .pin-emoji { transform: scale(1.15); }
+.pin.is-selected .pin-emoji { transform: scale(1.3); }
 .pin-label {
   font: 500 11.5px var(--font-body); letter-spacing: .01em;
   fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round;

@@ -164,6 +164,10 @@
   pins.append("circle").attr("class", "pin-hit").attr("r", 22);
   pins.append("circle").attr("class", "pin-halo").attr("r", 7);
   pins.append("circle").attr("class", "pin-dot").attr("r", 5.5);
+  // Besondere Orte (Feld "marker" in places.js) bekommen ein Emoji statt des Punkts
+  const marked = pins.filter((d) => d.marker).classed("has-marker", true);
+  marked.select(".pin-halo").attr("r", 15);
+  marked.append("text").attr("class", "pin-emoji").attr("aria-hidden", "true").text((d) => d.marker);
   pins.append("text").attr("class", "pin-label").attr("y", -16).text((d) => d.name);
 
   const placePins = () =>
@@ -334,7 +338,7 @@
         <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
       </div>
       <article class="reader-article">
-        <p class="eyebrow">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
+        <p class="eyebrow">${p.marker ? escapeHtml(p.marker) + " " : ""}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
         <h3 id="reader-title">${escapeHtml(p.title)}</h3>
         <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
