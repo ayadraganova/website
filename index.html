@@ -3,38 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aya Draganova</title>
+  <title>Aya Draganova – Reiseblog</title>
+  <meta name="description" content="Mein Reiseblog: Weltkarte mit allen Orten, an denen ich schon war, und meine Geschichten dazu.">
+  <meta name="theme-color" content="#ec4899">
+  <meta property="og:title" content="Aya Draganova – Reiseblog">
+  <meta property="og:description" content="Weltkarte mit allen Orten, an denen ich schon war, und meine Reisegeschichten.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Hallo, ich bin Aya 👋</h1>
-    <p class="tagline">Schön, dass du da bist!</p>
+  <header class="hero">
+    <h1>Hallo, ich bin Aya ✈️</h1>
+    <p class="tagline">Willkommen auf meinem Reiseblog</p>
+    <nav>
+      <a href="#reisen">Meine Reisen</a>
+      <a href="#about">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
   </header>
 
   <main>
-    <section>
+    <section id="reisen">
+      <h2>Wo ich schon war</h2>
+      <p class="hint">Bisher <strong id="count">0</strong> Orte. Klick auf einen Pin auf der Karte, um den Reisebericht zu lesen.</p>
+
+      <div id="map" aria-label="Weltkarte mit besuchten Orten"></div>
+      <div id="chips" class="chips"></div>
+
+      <article id="post" class="post">
+        <p class="placeholder">👆 Wähle einen Ort auf der Karte aus.</p>
+      </article>
+    </section>
+
+    <section id="about">
       <h2>Über mich</h2>
-      <p>Hier kannst du ein paar Sätze über dich schreiben: Wer du bist, was du machst und was dich interessiert.</p>
+      <p>Hier kannst du ein paar Sätze über dich schreiben: Wer du bist, was du liebst und warum du reist.</p>
     </section>
 
-    <section>
-      <h2>Was ich mache</h2>
-      <ul>
-        <li>Erstes Thema oder Projekt</li>
-        <li>Zweites Thema oder Projekt</li>
-        <li>Drittes Thema oder Projekt</li>
+    <section id="kontakt">
+      <h2>Finde mich hier</h2>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/in/DEIN-PROFIL" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/DEIN-HANDLE" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://github.com/ayadraganova" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="mailto:ayadraganova@gmail.com">E-Mail</a></li>
       </ul>
-    </section>
-
-    <section>
-      <h2>Kontakt</h2>
-      <p>Schreib mir: <a href="mailto:ayadraganova@gmail.com">ayadraganova@gmail.com</a></p>
     </section>
   </main>
 
   <footer>
     <p>© 2026 Aya Draganova</p>
   </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="places.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
