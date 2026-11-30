@@ -41,7 +41,36 @@
     MARKERS[name] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[name]}</svg>` : "";
 
   /* ---------------- Daten ---------------- */
-  const world = topojson.feature(WORLD_TOPO, WORLD_TOPO.objects.countries);
+  // Kleiner TopoJSON-Decoder (ersetzt topojson-client, der nur dafür geladen wurde)
+  const topoFeatures = (topo, object) => {
+    const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate;
+    const arcs = topo.arcs.map((arc) => {
+      let x = 0, y = 0;
+      return arc.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; });
+    });
+    const ring = (ids) => {
+      const pts = [];
+      ids.forEach((i, n) => {
+        const a = i < 0 ? arcs[~i].slice().reverse() : arcs[i];
+        pts.push(...(n ? a.slice(1) : a));
+      });
+      return pts;
+    };
+    return {
+      type: "FeatureCollection",
+      features: object.geometries.map((g) => ({
+        type: "Feature",
+        id: g.id,
+        properties: g.properties || {},
+        geometry: g.type === "Polygon"
+          ? { type: "Polygon", coordinates: g.arcs.map(ring) }
+          : g.type === "MultiPolygon"
+            ? { type: "MultiPolygon", coordinates: g.arcs.map((poly) => poly.map(ring)) }
+            : null
+      }))
+    };
+  };
+  const world = topoFeatures(WORLD_TOPO, WORLD_TOPO.objects.countries);
   world.features = world.features.filter((f) => f.id !== "010"); // ohne Antarktis
 
   // Land zu jedem Ort automatisch finden (auch knapp an der Küste)
@@ -101,13 +130,25 @@
   $("#stat-pct").textContent = pct > 0 && pct < 1 ? "<1" : Math.round(pct);
   $("#progress-bar").setAttribute("aria-valuenow", visitedCount);
   $("#progress-bar").setAttribute("aria-valuetext", `${visitedCount} of ${TOTAL_COUNTRIES} countries`);
+  // Textliste aller besuchten Länder (Barrierefreiheit: die Karte zeigt das nur über Farbe)
+  const PRETTY = {
+    "bosnia and herz.": "Bosnia and Herzegovina", "dominican rep.": "Dominican Republic", "cayman is.": "Cayman Islands",
+    "macedonia": "North Macedonia", "united states of america": "United States", "czechia": "Czechia",
+    "vatican": "Vatican City", "central african rep.": "Central African Republic", "dem. rep. congo": "DR Congo"
+  };
+  const visitedNames = world.features
+    .filter((f) => visitedIds.has(f.id))
+    .map((f) => PRETTY[norm(f.properties.name)] || f.properties.name)
+    .sort((a, b) => a.localeCompare(b, "en"));
+  $("#visited-count").textContent = visitedNames.length;
+  $("#visited-countries").innerHTML = visitedNames.map((n) => `<li>${escapeHtml(n)}</li>`).join("");
   requestAnimationFrame(() => { $("#progress-fill").style.width = `${Math.max(pct, visitedCount ? 1.5 : 0)}%`; });
   $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- Über mich ---------------- */
   const portrait = $("#portrait");
   portrait.innerHTML = profile.photo
-    ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
+    ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="1000" height="1000" loading="lazy">`
     : `<div class="portrait-monogram"><img class="theme-light-only" src="images/logo.png" alt="Aya Draganova logo" width="1024" height="700" loading="lazy"><img class="theme-dark-only" src="images/logo-dark.png" alt="" width="1024" height="700" loading="lazy"></div>`;
   portrait.classList.toggle("has-photo", Boolean(profile.photo));
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
@@ -159,6 +200,7 @@
     .data(world.features)
     .join("path")
     .attr("class", (d) => "country" + (visitedIds.has(d.id) ? " is-visited" : ""));
+  countries.filter((d) => visitedIds.has(d.id)).raise(); // Rand besuchter Länder liegt oben
 
   const pins = layer.append("g")
     .selectAll("g")
@@ -180,11 +222,61 @@
   badge.append("g").attr("class", "pin-glyph").attr("transform", "translate(-6.6 -25.1) scale(.55)").html((d) => MARKERS[d.marker]);
   pins.append("text").attr("class", "pin-label").attr("y", (d) => (MARKERS[d.marker] ? -38 : -16)).text((d) => d.name);
 
-  const placePins = () =>
+  // Auf dem Handy liegen die Pins über Europa übereinander. Dort werden nahe Pins zu
+  // einer Zahl zusammengefasst; ein Tipp darauf zoomt hinein.
+  const clusterLayer = layer.append("g").attr("class", "clusters");
+  const CLUSTER_PX = 30;
+  function updateClusters() {
+    const sel = active || readerPlace;
+    let groups = [];
+    if (mobileQuery.matches) {
+      const pts = places.map((d) => ({ d, xy: projection([d.lng, d.lat]) }));
+      const free = pts.filter((p) => !MARKERS[p.d.marker] && p.d !== sel);
+      const used = new Set();
+      free.forEach((p) => {
+        if (used.has(p)) return;
+        const near = free.filter((q) => !used.has(q) && Math.hypot((q.xy[0] - p.xy[0]) * k, (q.xy[1] - p.xy[1]) * k) < CLUSTER_PX);
+        if (near.length < 2) return;
+        near.forEach((q) => used.add(q));
+        groups.push({
+          members: near.map((q) => q.d),
+          x: near.reduce((a, q) => a + q.xy[0], 0) / near.length,
+          y: near.reduce((a, q) => a + q.xy[1], 0) / near.length
+        });
+      });
+    }
+    const clustered = new Set(groups.flatMap((g) => g.members));
+    pins.classed("is-clustered", (d) => clustered.has(d)).attr("tabindex", (d) => (clustered.has(d) ? -1 : 0));
+    clusterLayer.selectAll("g.cluster")
+      .data(groups)
+      .join((enter) => {
+        const g = enter.append("g").attr("class", "cluster").attr("tabindex", 0).attr("role", "button");
+        g.append("circle").attr("class", "cluster-hit").attr("r", 22);
+        g.append("circle").attr("class", "cluster-dot").attr("r", 13);
+        g.append("text").attr("class", "cluster-count").attr("dy", ".35em");
+        g.on("click", (e, c) => { e.stopPropagation(); zoomToCluster(c); })
+          .on("keydown", (e, c) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoomToCluster(c); } });
+        return g;
+      })
+      .attr("transform", (c) => `translate(${c.x},${c.y}) scale(${1 / k})`)
+      .attr("aria-label", (c) => `${c.members.length} stories: ${c.members.map((m) => m.name).join(", ")}. Zoom in`)
+      .select("text").text((c) => c.members.length);
+  }
+  function zoomToCluster(c) {
+    const xs = c.members.map((m) => projection([m.lng, m.lat]));
+    const [x0, x1] = d3.extent(xs, (p) => p[0]), [y0, y1] = d3.extent(xs, (p) => p[1]);
+    const span = Math.max(x1 - x0, y1 - y0, 1);
+    const scale = Math.min(24, Math.max(k * 2, (Math.min(W, H) * 0.6) / span));
+    animate(svg, 650).call(zoom.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(scale).translate(-(x0 + x1) / 2, -(y0 + y1) / 2));
+  }
+
+  const placePins = () => {
     pins.attr("transform", (d) => {
       const [x, y] = projection([d.lng, d.lat]);
       return `translate(${x},${y}) scale(${1 / k})`;
     });
+    updateClusters();
+  };
 
   const zoom = d3.zoom()
     .scaleExtent([1, 24])
@@ -289,6 +381,7 @@
     pins.classed("is-selected", (d) => d === sel);
     if (sel) pins.filter((d) => d === sel).raise();
     countries.classed("is-active", (d) => !!(sel && sel.feature && d.id === sel.feature.id));
+    updateClusters();
   }
 
   function openPopup(p, { focus = false } = {}) {
@@ -345,16 +438,20 @@
     readerInner.innerHTML = `
       <div class="reader-bar">
         <span class="mono">${String(p.index + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")}</span>
-        <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
+        <span class="reader-bar-actions">
+          <a class="reader-permalink mono" href="stories/${p.slug}/">Open as page ↗</a>
+          <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
+        </span>
       </div>
       <article class="reader-article">
         <p class="eyebrow">${markerIcon(p.marker, "marker-icon eyebrow-marker")}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
-        <h3 id="reader-title">${escapeHtml(p.title)}</h3>
+        <h2 id="reader-title">${escapeHtml(p.title)}</h2>
         <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
         ${tipsBlock(p)}
         ${instaBlock(p)}
+        ${ctaBlock(p)}
       </article>
       ${places.length > 1 ? `
       <nav class="reader-nav" aria-label="More stories">
@@ -362,8 +459,7 @@
         <button type="button" data-go="${next.index}"><span class="mono">Next →</span><span>${escapeHtml(next.name)}</span></button>
       </nav>` : ""}`;
 
-    loadInstagram();
-    wireInstaFilter(p);
+    wireInsta(p);
     readerInner.querySelector("[data-close]").addEventListener("click", () => reader.close());
     readerInner.querySelectorAll("[data-go]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -372,6 +468,7 @@
         readerInner.scrollTop = 0;
         readerInner.querySelector("[data-close]").focus({ preventScroll: true });
         history.replaceState(null, "", `#${target.slug}`);
+        document.title = `${target.title} – Aya Draganova`;
         markSelection();
         animate(svg).call(zoom.transform, targetFor(target));
       })
@@ -394,6 +491,21 @@
         <p class="eyebrow" id="foods-title">My top ${foods.length} foods</p>
         <ol class="foods">${foods.map((f, n) => `<li><span class="food-rank">${n + 1}</span><span><strong>${escapeHtml(f.name)}</strong>${f.note ? `<span>${escapeHtml(f.note)}</span>` : ""}</span></li>`).join("")}</ol>
       </section>` : ""}`;
+  }
+
+  /* ---------------- Karte am Ende jedes Berichts ---------------- */
+  const insta = (profile.socials || []).find((s) => s.network === "instagram" && s.url);
+  function ctaBlock(p) {
+    const mail = `mailto:${profile.email}?subject=${encodeURIComponent(`Tip for ${p.name}`)}`;
+    return `
+      <aside class="story-cta" aria-label="Stay in touch">
+        <p class="story-cta-title">Liked this postcard?</p>
+        <p>New trips show up on Instagram first. Been to ${escapeHtml(p.name)} yourself? Send me your best tip.</p>
+        <div class="story-cta-actions">
+          ${insta ? `<a class="button" href="${escapeHtml(insta.url)}" target="_blank" rel="noopener">${icon("instagram")} Follow ${escapeHtml(insta.handle || "on Instagram")}</a>` : ""}
+          <a class="button button-ghost" href="${escapeHtml(mail)}">${icon("mail")} Email me a tip</a>
+        </div>
+      </aside>`;
   }
 
   /* ---------------- Instagram-Posts und Reels im Bericht ---------------- */
@@ -422,9 +534,23 @@
         </div>
         <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
       </figure>`).join("");
+  // Datenschutz: Posts laden erst nach einem Klick (dann gilt das für den Rest des Besuchs).
+  let instaOK = false;
+  try { instaOK = sessionStorage.getItem("insta-ok") === "1"; } catch (e) { /* ignorieren */ }
   function instaBlock(p) {
     const items = instaItems(p);
     if (!items.length) return "";
+    if (!instaOK) return `
+      <section class="reader-insta" aria-label="On Instagram">
+        <p class="eyebrow">On Instagram</p>
+        <div class="insta-consent">
+          <p>${items.length === 1 ? "There is an Instagram post" : `There are ${items.length} Instagram posts`} for this story. They load from Instagram, which shares your IP address with Meta. <a href="privacy.html">Privacy</a></p>
+          <div class="insta-consent-actions">
+            <button type="button" class="button" data-insta-load>Show ${items.length === 1 ? "post" : `${items.length} posts`}</button>
+            <a class="insta-open mono" href="${escapeHtml(items[0].url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
+          </div>
+        </div>
+      </section>`;
     const places = [...new Set(items.map((i) => i.place).filter(Boolean))];
     const filter = places.length > 1 ? `
         <div class="insta-filter" role="group" aria-label="Choose a place">
@@ -437,6 +563,24 @@
         ${filter}
         <div class="insta-list">${instaPosts(items)}</div>
       </section>`;
+  }
+  function wireInsta(p) {
+    const btn = readerInner.querySelector("[data-insta-load]");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        instaOK = true;
+        try { sessionStorage.setItem("insta-ok", "1"); } catch (e) { /* ignorieren */ }
+        const section = btn.closest(".reader-insta");
+        section.insertAdjacentHTML("afterend", instaBlock(p));
+        section.remove();
+        wireInsta(p);
+        const first = readerInner.querySelector(".insta-chip, .insta-open");
+        if (first) first.focus({ preventScroll: true });
+      });
+      return;
+    }
+    loadInstagram();
+    wireInstaFilter(p);
   }
   function wireInstaFilter(p) {
     const box = readerInner.querySelector(".insta-filter");
@@ -488,11 +632,14 @@
     readerInner.scrollTop = 0;
     readerInner.querySelector("[data-close]").focus({ preventScroll: true });
     history.replaceState(null, "", `#${p.slug}`);
+    document.title = `${p.title} – Aya Draganova`;
   }
 
+  const baseTitle = document.title;
   reader.addEventListener("close", () => {
     readerPlace = null;
     markSelection();
+    document.title = baseTitle;
     history.replaceState(null, "", location.pathname + location.search);
   });
   // Klick auf den abgedunkelten Hintergrund schließt
@@ -505,7 +652,7 @@
   const featured = [...pinned, ...places.filter((p) => !p.pinned).slice(0, LATEST)];
   $("#entries").innerHTML = featured
     .map((p) => `
-      <li><button type="button" class="entry" data-place="${p.index}" aria-haspopup="dialog">
+      <li><a class="entry" href="stories/${p.slug}/" data-place="${p.index}">
         <span class="entry-thumb" aria-hidden="true">${p.thumb
           ? `<img src="${escapeHtml(p.thumb)}" alt="" width="150" height="150" loading="lazy" decoding="async">`
           : `<span>${escapeHtml((p.country || p.name).charAt(0))}</span>`}</span>
@@ -513,14 +660,17 @@
         <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
         <span class="entry-date mono">${escapeHtml(p.date)}</span>
         <span class="entry-arrow" aria-hidden="true">${icon("arrow")}</span>
-      </button></li>`)
+      </a></li>`)
     .join("");
   const allBtn = $("#all-stories");
   if (places.length > featured.length) allBtn.innerHTML = `All ${places.length} stories ${icon("arrow")}`;
   else allBtn.hidden = true;
 
+  // Echte Links (für Suchmaschinen und "In neuem Tab öffnen"); ein normaler Klick öffnet den Bericht hier
   document.querySelectorAll("[data-place]").forEach((el) =>
-    el.addEventListener("click", () => {
+    el.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button > 0) return;
+      e.preventDefault();
       const p = places[Number(el.dataset.place)];
       svg.call(zoom.transform, targetFor(p));
       openReader(p);
@@ -534,6 +684,11 @@
     svg.call(zoom.transform, targetFor(fromHash));
     openReader(fromHash);
   }
+  // Auch ein #ort-Link auf derselben Seite öffnet den Bericht
+  window.addEventListener("hashchange", () => {
+    const p = places.find((q) => `#${q.slug}` === location.hash);
+    if (p && p !== readerPlace) { svg.call(zoom.transform, targetFor(p)); openReader(p); }
+  });
 
   /* ---------------- Hell / Dunkel ---------------- */
   const themeBtn = $(".theme-toggle");
