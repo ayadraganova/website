@@ -13,7 +13,7 @@ const profile = {
   photo: "",
 
   // Kurzer Einstiegssatz, groß dargestellt
-  intro: "Placeholder: one sentence about who you are and why you travel.",
+  intro: "CEO of pink things.",
 
   // Ein paar Absätze über dich
   bio: [
@@ -33,7 +33,7 @@ const profile = {
   // Social Media – network bestimmt das Icon:
   // instagram, facebook, tiktok, linkedin, github, youtube, x, pinterest
   socials: [
-    { network: "instagram", label: "Instagram", handle: "", url: "" },
+    { network: "instagram", label: "Instagram", handle: "@_ayaa22_", url: "https://www.instagram.com/_ayaa22_/" },
     { network: "facebook",  label: "Facebook",  handle: "", url: "" },
     { network: "tiktok",    label: "TikTok",    handle: "", url: "" },
     { network: "linkedin",  label: "LinkedIn",  handle: "", url: "" },
