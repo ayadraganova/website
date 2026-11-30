@@ -48,3 +48,8 @@ const places = [
     image: ""
   }
 ];
+
+// Länder, in denen du warst, aber (noch) ohne Bericht. Sie werden auf der Karte pink
+// und zählen zum Fortschritt. Englische Namen, z.B. "Italy", "Spain", "Greece", "USA".
+const visitedCountries = [
+];

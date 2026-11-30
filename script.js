@@ -54,10 +54,45 @@
     p.excerpt = first.length > 140 ? first.slice(0, first.lastIndexOf(" ", 136)) + " …" : first;
   });
 
-  const visitedIds = new Set(places.map((p) => p.feature && p.feature.id).filter(Boolean));
+  // Länder ohne Bericht (aus places.js) über ihren Namen finden
+  const ALIASES = {
+    "usa": "united states of america", "us": "united states of america", "united states": "united states of america", "america": "united states of america",
+    "uk": "united kingdom", "england": "united kingdom", "scotland": "united kingdom", "wales": "united kingdom", "great britain": "united kingdom", "britain": "united kingdom",
+    "czech republic": "czechia", "bosnia and herzegovina": "bosnia and herz.", "bosnia": "bosnia and herz.",
+    "dominican republic": "dominican rep.", "north macedonia": "macedonia", "eswatini": "eswatini", "swaziland": "eswatini",
+    "ivory coast": "côte d'ivoire", "cote d'ivoire": "côte d'ivoire", "turkiye": "turkey", "türkiye": "turkey",
+    "holland": "netherlands", "the netherlands": "netherlands", "burma": "myanmar", "vatican city": "vatican", "holy see": "vatican",
+    "uae": "united arab emirates", "korea": "south korea", "republic of korea": "south korea",
+    "central african republic": "central african rep.", "south sudan": "s. sudan", "equatorial guinea": "eq. guinea",
+    "solomon islands": "solomon is.", "democratic republic of the congo": "dem. rep. congo", "dr congo": "dem. rep. congo",
+    "republic of the congo": "congo", "east timor": "timor-leste", "cabo verde": "cape verde"
+  };
+  const norm = (s) => s.toLowerCase().trim();
+  const byName = new Map(world.features.map((f) => [norm(f.properties.name), f]));
+  const extraNames = typeof visitedCountries !== "undefined" ? visitedCountries : [];
+  const extraFeatures = extraNames
+    .map((n) => {
+      const f = byName.get(ALIASES[norm(n)] || norm(n));
+      if (!f) console.warn(`visitedCountries: "${n}" wurde auf der Karte nicht gefunden.`);
+      return f;
+    })
+    .filter(Boolean);
 
+  const visitedIds = new Set([
+    ...places.map((p) => p.feature && p.feature.id),
+    ...extraFeatures.map((f) => f.id)
+  ].filter(Boolean));
+
+  // Fortschritt wie bei Been: besuchte Länder von 195 (193 UN-Mitglieder + Vatikan + Palästina)
+  const TOTAL_COUNTRIES = 195;
+  const visitedCount = visitedIds.size;
+  const pct = (visitedCount / TOTAL_COUNTRIES) * 100;
   $("#stat-places").textContent = places.length;
-  $("#stat-countries").textContent = new Set(places.map((p) => p.country)).size;
+  $("#stat-countries").textContent = visitedCount;
+  $("#stat-pct").textContent = pct > 0 && pct < 1 ? "<1" : Math.round(pct);
+  $("#progress-bar").setAttribute("aria-valuenow", visitedCount);
+  $("#progress-bar").setAttribute("aria-valuetext", `${visitedCount} of ${TOTAL_COUNTRIES} countries`);
+  requestAnimationFrame(() => { $("#progress-fill").style.width = `${Math.max(pct, visitedCount ? 1.5 : 0)}%`; });
   $("#year").textContent = new Date().getFullYear();
 
   /* ---------------- Über mich ---------------- */
@@ -102,13 +137,11 @@
   let active = null;       // Ort mit offener Vorschau
   let readerPlace = null;  // Ort im offenen Bericht
 
-  const projection = d3.geoEqualEarth();
+  const projection = d3.geoMercator();
   const path = d3.geoPath(projection);
   const svg = d3.select(mapEl).append("svg");
   const layer = svg.append("g");
 
-  const sphere = layer.append("path").datum({ type: "Sphere" }).attr("class", "sphere");
-  const graticule = layer.append("path").datum(d3.geoGraticule10()).attr("class", "graticule");
 
   const countries = layer.append("g")
     .selectAll("path")
@@ -158,11 +191,10 @@
   const layout = () => {
     W = Math.max(280, mapEl.clientWidth);
     H = Math.max(240, mapEl.clientHeight);
-    const pad = Math.min(W, H) * 0.05;
-    projection.fitExtent([[pad, pad], [W - pad, H - pad]], world);
+    const pad = Math.min(W, H) * 0.03;
+    // Rechteck von 58° S bis 80° N füllen (wie bei Been); die äußerste Arktis wird abgeschnitten
+    projection.fitExtent([[pad, pad], [W - pad, H - pad]], { type: "MultiPoint", coordinates: [[-180, -58], [180, 80]] });
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
-    sphere.attr("d", path);
-    graticule.attr("d", path);
     countries.attr("d", path);
     zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
     placePins();
@@ -183,7 +215,7 @@
   // Startansicht: auf breiten Bildschirmen die ganze Welt. Auf schmalen (Handy)
   // wird so weit gezoomt, dass die Karte die Höhe füllt – zentriert auf die Orte.
   const home = () => {
-    const [[x0, y0], [x1, y1]] = path.bounds(world);
+    const [[x0, y0], [x1, y1]] = [projection([-180, 80]), projection([180, -58])];
     const xs = places.map((p) => projection([p.lng, p.lat])[0]);
     const span = xs.length > 1 ? Math.max(...xs) - Math.min(...xs) : 0;
     const fitHeight = (H * 0.82) / (y1 - y0);

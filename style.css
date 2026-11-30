@@ -260,10 +260,18 @@ kbd {
 
 .lead { font-size: 1.125rem; color: var(--muted); max-width: 26rem; margin-bottom: 2rem; }
 
+.progress { max-width: 26rem; }
+.progress-head { display: flex; align-items: baseline; gap: .9rem; margin: 0 0 .9rem; }
+.progress-value { font-family: var(--font-display); font-size: 4.5rem; line-height: .85; letter-spacing: -0.02em; }
+.progress-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.progress-bar { position: relative; height: .5rem; border-radius: 999px; background: rgba(26, 16, 21, .14); overflow: hidden; margin-bottom: 1.75rem; }
+.progress-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: #1a1015; transition: width 1.6s var(--ease) .4s; }
+.stats dd small { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; opacity: .7; }
+
 .stats { display: flex; gap: 3rem; margin: 0; }
 .stats div { display: flex; flex-direction: column-reverse; gap: .25rem; }
 .stats dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.stats dd { margin: 0; font-family: var(--font-display); font-size: 3.5rem; line-height: .9; }
+.stats dd { margin: 0; font-family: var(--font-display); font-size: 2.5rem; line-height: .9; }
 
 /* ---------- Karte ---------- */
 .atlas {

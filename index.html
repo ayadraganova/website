@@ -64,10 +64,14 @@
       </div>
       <div class="intro-side" data-reveal>
         <p class="lead">Every pin on this map is a place that shaped me. Click one, take a peek, and read the whole story.</p>
-        <dl class="stats">
-          <div><dt>Places</dt><dd id="stat-places">–</dd></div>
-          <div><dt>Countries</dt><dd id="stat-countries">–</dd></div>
-        </dl>
+        <div class="progress">
+          <p class="progress-head"><span class="progress-value"><span id="stat-pct">0</span>%</span><span class="progress-label">of the world explored</span></p>
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Countries visited" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
+          <dl class="stats">
+            <div><dt>Countries</dt><dd><span id="stat-countries">–</span><small> / 195</small></dd></div>
+            <div><dt>Stories</dt><dd id="stat-places">–</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
     </div>
