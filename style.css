@@ -472,13 +472,38 @@ kbd {
 .insta-post { margin: 0 0 1.5rem; }
 .insta-post figcaption { color: var(--muted); margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
 .reader-insta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-.reader-insta .instagram-media {
-  margin: 0 auto 1.25rem !important; min-width: 0 !important; max-width: 540px !important; width: 100% !important;
-  border: 1px solid var(--line) !important; border-radius: 1rem !important; box-shadow: none !important; background: var(--surface) !important;
+.insta-post { max-width: 540px; }
+.insta-frame {
+  position: relative; height: 34rem; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
+  transition: height .4s var(--ease);
 }
-.reader-insta blockquote.instagram-media { padding: 1.25rem; }
-.reader-insta blockquote.instagram-media a { font-weight: 500; }
-.reader-insta iframe.instagram-media { border-radius: 1rem !important; }
+.insta-frame iframe { display: block; width: 100%; height: 100%; border: 0; transition: opacity .4s; }
+.insta-frame.is-loading iframe { opacity: 0; }
+.insta-frame.is-slow { height: 40rem; }
+.insta-loader {
+  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;
+  color: var(--muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--accent) 10%, transparent) 50%, transparent 70%) 0 0 / 250% 100%, var(--surface);
+  animation: insta-shimmer 1.6s linear infinite;
+}
+.insta-frame.is-loading .insta-loader { display: flex; }
+.insta-spinner { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--accent) 22%, transparent); border-top-color: var(--accent); animation: insta-spin .8s linear infinite; }
+@keyframes insta-spin { to { transform: rotate(360deg); } }
+@keyframes insta-shimmer { from { background-position: 150% 0, 0 0; } to { background-position: -100% 0, 0 0; } }
+.insta-open { display: inline-block; margin-top: .6rem; color: var(--muted); font-size: .75rem; text-decoration: none; }
+.insta-open:hover { color: var(--accent-text); }
+
+.reader-section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.recs { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.recs li { position: relative; padding-left: 1.6rem; font-size: 1.0625rem; line-height: 1.6; }
+.recs li::before { content: ""; position: absolute; left: .2rem; top: .62em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.foods { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.foods li { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.foods strong { display: block; font-weight: 600; }
+.foods li > span:last-child > span { display: block; color: var(--muted); font-size: .9375rem; margin-top: .15rem; }
+.food-rank { flex: none; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-text); color: #fff; font-family: var(--font-display); font-size: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { .insta-spinner, .insta-loader { animation-duration: 3s; } }
 
 .reader-nav {
   display: grid; grid-template-columns: 1fr 1fr;

@@ -8,6 +8,8 @@
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, besonderer Pin auf der Karte: "heart" (Heimatland) oder "home" (Zuhause)
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
+// recommend: optional, Liste mit Tipps: ["Walk the old town at sunrise", "…"]
+// foods:     optional, deine Top 3: [{ name: "Banitsa", note: "Flaky cheese pastry for breakfast" }, …]
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 
@@ -19,7 +21,18 @@ const places = [
     "lng": 24.1052,
     "date": "2026",
     "title": "Postcards from the Baltikum",
-    "text": "Three capitals, one trip: Vilnius, Riga and Tallinn (2026). All shared on Instagram, in the order I travelled.",
+    "text": "A Baltic road trip, three capitals in a row. First stop Vilnius, then Riga, where the old town turned me into a fairytale character, and finally Tallinn: absolutely cold and absolutely pink.\n\nTallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess. Autumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger.",
+    "recommend": [
+      "Drive it as a road trip: the distances between the three capitals are short and the countryside is lovely",
+      "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal",
+      "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints",
+      "Pack a proper warm jacket if you go in autumn"
+    ],
+    "foods": [
+      { "name": "Cepelinai", "note": "Lithuania's potato dumplings, heavy and perfect after a cold day" },
+      { "name": "Rye bread", "note": "Dark, sweet and served with everything in all three countries" },
+      { "name": "Kama dessert", "note": "An Estonian grain-and-yoghurt treat I'd never heard of before" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -46,7 +59,18 @@ const places = [
     "lng": 12.6,
     "date": "2016 · 2017 · 2024 · 2026",
     "title": "Postcards from Italy",
-    "text": "Moments from Italy: Venice (2016), Pisa (2017), Florence (2017), Palermo (2024), Camogli (2026). All shared on Instagram, oldest first.",
+    "text": "Italy is the country I keep coming back to: Venice in 2016, Pisa and Florence in 2017 (mostly trying to tan), Palermo with my family in 2024, and Camogli in 2026.\n\nSicily surprised us, Palermo charmed us, and gelato conquered us. Family holidays in Palermo are like pasta: always better when shared. Camogli, with its colourful houses on the sea, left me ready for the next adventure.",
+    "recommend": [
+      "Eat your way through a Palermo street market",
+      "Take the boat from Camogli to San Fruttuoso",
+      "See Florence early in the morning before the crowds",
+      "Get lost in Venice on purpose, away from San Marco"
+    ],
+    "foods": [
+      { "name": "Gelato", "note": "Daily, non-negotiable, ideally in a brioche in Sicily" },
+      { "name": "Arancine", "note": "Palermo's fried rice balls, the best street food" },
+      { "name": "Focaccia di Recco", "note": "Thin, cheesy and from right next to Camogli" }
+    ],
     "image": "",
     "thumb": "images/journal/italy.jpg",
     "instagram": [
@@ -84,7 +108,17 @@ const places = [
     "lng": 24.8093,
     "date": "2026",
     "title": "Postcards from Crete",
-    "text": "Crete, 2026. This is the moment I shared on Instagram.",
+    "text": "Crete made me happier than a seagull with a French fry. Beach days, cats everywhere and food I'm still thinking about.\n\nIt's the kind of place where the days slow down by themselves: sea in the morning, a long lunch in a taverna, sunset with a view.",
+    "recommend": [
+      "Spend at least one day at a wild beach like Balos or Elafonissi",
+      "Stroll through Chania's old Venetian harbour in the evening",
+      "Eat at small family tavernas, the further from the main street the better"
+    ],
+    "foods": [
+      { "name": "Dakos", "note": "Barley rusk with tomato, feta and olive oil" },
+      { "name": "Gyros", "note": "Classic, cheap and always a good idea" },
+      { "name": "Bougatsa", "note": "Sweet custard pastry for breakfast" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -101,7 +135,18 @@ const places = [
     "lng": -8.0,
     "date": "2026",
     "title": "Postcards from Ireland",
-    "text": "Moments from Ireland: Cliffs of Moher & Galway (2026), Dublin (2026). All shared on Instagram, oldest first.",
+    "text": "An Ireland road trip diary: castles, sheep, endless rain and a questionable amount of cider. I drove through half of Ireland, got rained on approximately 400 times, met more sheep than people and somehow always ended up in a pub.\n\nAt the Cliffs of Moher and in Galway I learned to love road trips even more. I didn't end up exactly where I thought I would, but maybe I ended up right where I was meant to be.",
+    "recommend": [
+      "Rent a car and drive the west coast at your own pace",
+      "See the Cliffs of Moher early or late in the day",
+      "Spend an evening in a Galway pub with live music",
+      "Always pack a rain jacket, no matter what the forecast says"
+    ],
+    "foods": [
+      { "name": "Irish stew", "note": "Warm, hearty and exactly what you need after the rain" },
+      { "name": "Seafood chowder", "note": "Creamy and served with brown bread on the west coast" },
+      { "name": "A full Irish breakfast", "note": "The best way to start a long driving day" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -123,7 +168,17 @@ const places = [
     "lng": -3.7038,
     "date": "2023 · 2026",
     "title": "Postcards from Spain",
-    "text": "Moments from Spain: Mallorca (2023), Barcelona (2026). All shared on Instagram, oldest first.",
+    "text": "Spain is my vitamin sea. Mallorca in 2023 was all about turquoise water and doing nothing, and Barcelona in 2026 hit different: colours, architecture and city walks that never get boring.",
+    "recommend": [
+      "Walk around Barcelona's Gothic Quarter and El Born",
+      "Book the Sagrada Família in advance",
+      "In Mallorca, rent a car and find the small coves (calas)"
+    ],
+    "foods": [
+      { "name": "Tapas", "note": "Order lots of small plates and share everything" },
+      { "name": "Paella", "note": "Best by the sea with a view" },
+      { "name": "Ensaïmada", "note": "Mallorca's fluffy spiral pastry" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -145,7 +200,17 @@ const places = [
     "lng": 18.0686,
     "date": "2026",
     "title": "Postcards from Stockholm",
-    "text": "Stockholm, 2026. This is the moment I shared on Instagram.",
+    "text": "We have nothing to lose and a world to see. Stockholm is built on islands, and every walk ends at the water.\n\nGamla Stan's colourful houses, quiet cafés and the Scandinavian calm made it a city I'd love to come back to.",
+    "recommend": [
+      "Wander through Gamla Stan, the old town",
+      "Take a ferry to Djurgården",
+      "Do fika: coffee and something sweet, at least once a day"
+    ],
+    "foods": [
+      { "name": "Kanelbulle", "note": "The cinnamon bun, the heart of every fika" },
+      { "name": "Swedish meatballs", "note": "With lingonberries and mashed potatoes" },
+      { "name": "Smörgås", "note": "Open sandwiches, often with shrimp" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -162,7 +227,17 @@ const places = [
     "lng": 12.5683,
     "date": "2026",
     "title": "Postcards from Copenhagen",
-    "text": "Copenhagen, 2026. This is the moment I shared on Instagram.",
+    "text": "Copen-hanging in winter. Nyhavn's colourful houses look even cosier when it's cold, and the whole city feels like one big hygge moment.",
+    "recommend": [
+      "Walk along Nyhavn and take a canal boat tour",
+      "Rent a bike, it's the Copenhagen way",
+      "Visit Tivoli if you're there around Christmas"
+    ],
+    "foods": [
+      { "name": "Smørrebrød", "note": "Danish open sandwiches, a little piece of art" },
+      { "name": "Danish pastries", "note": "Cinnamon snails from a proper bakery" },
+      { "name": "Hot dog from a pølsevogn", "note": "A classic street snack" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -179,7 +254,17 @@ const places = [
     "lng": 24.9668,
     "date": "2025 · 2026",
     "title": "Postcards from Romania",
-    "text": "Moments from Romania (2025, 2026), shared on Instagram, oldest first.",
+    "text": "My last days of 2024 were spent in Romania, perfecting my \"I'm not lost, just exploring\" and trying not to get hypnotised by Dracula's cousin who runs a gift shop.\n\nIn 2026 I came back for a Romanian wedding, which isn't just a party, it's a whole universe of dancing, traditions, endless food and people who somehow still have energy at 6 AM. I held hands in a giant hora circle with strangers who now call me family.",
+    "recommend": [
+      "Visit the castles and mountains of Transylvania",
+      "If you're ever invited to a Romanian wedding, say yes and bring comfortable shoes",
+      "Explore old towns like Brașov and Sibiu"
+    ],
+    "foods": [
+      { "name": "Sarmale", "note": "Cabbage rolls, a must at every celebration" },
+      { "name": "Mici", "note": "Grilled minced-meat rolls with mustard" },
+      { "name": "Papanași", "note": "Fried doughnuts with sour cream and jam" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -201,7 +286,18 @@ const places = [
     "lng": 27.9147,
     "date": "2020 · 2024 · 2025 · 2026",
     "title": "Postcards from my home country",
-    "text": "Bulgaria is my home country, where I'm from.\n\nMoments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
+    "text": "Bulgaria is my home country, where I'm from.\n\nFor me, Bulgaria means the Black Sea: calm water in Varna, fresh air, friends who won't judge me for eating too much, and summers in Balchik. September by the sea is my favourite time, warm, quiet and a little bit magic.",
+    "recommend": [
+      "Spend a summer evening on Varna's Sea Garden promenade",
+      "Visit the Balchik Palace and its botanical garden",
+      "Go to the seaside in September, when it's warm and calm",
+      "Visit a mehana (traditional tavern) with live folk music"
+    ],
+    "foods": [
+      { "name": "Banitsa", "note": "Flaky cheese pastry, best with ayran for breakfast" },
+      { "name": "Shopska salad", "note": "Tomatoes, cucumbers and lots of sirene cheese" },
+      { "name": "Fresh fish by the sea", "note": "Fried tsatsa or mussels in Varna" }
+    ],
     "image": "",
     "thumb": "images/journal/bulgaria.jpg",
     "instagram": [
@@ -236,7 +332,17 @@ const places = [
     "lng": -70.1627,
     "date": "2026",
     "title": "Postcards from Dominican Republic",
-    "text": "Dominican Republic, 2026. This is the moment I shared on Instagram.",
+    "text": "My passport had fun, now it's my laptop's turn. The Dominican Republic was turquoise water, palm trees and that slow Caribbean rhythm that's hard to leave behind.",
+    "recommend": [
+      "Spend a day on a beach away from the resorts",
+      "Explore Santo Domingo's colonial zone",
+      "Try dancing merengue or bachata at least once"
+    ],
+    "foods": [
+      { "name": "La bandera", "note": "Rice, beans and meat, the national lunch" },
+      { "name": "Mangú", "note": "Mashed plantains for breakfast" },
+      { "name": "Fresh coconut", "note": "Straight from the beach" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -253,7 +359,17 @@ const places = [
     "lng": -75.4794,
     "date": "2026",
     "title": "Postcards from Cartagena",
-    "text": "Cartagena, 2026. This is the moment I shared on Instagram.",
+    "text": "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
+    "recommend": [
+      "Walk the old city walls at sunset",
+      "Explore the colourful streets of Getsemaní",
+      "Drink Colombian coffee as often as possible"
+    ],
+    "foods": [
+      { "name": "Arepa de huevo", "note": "Fried corn arepa with an egg inside" },
+      { "name": "Colombian coffee", "note": "Sweet, strong and everywhere" },
+      { "name": "Fresh tropical fruit", "note": "From the palenqueras in the old town" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -270,7 +386,17 @@ const places = [
     "lng": -79.5199,
     "date": "2026",
     "title": "Postcards from Panama City",
-    "text": "Panama City, 2026. This is the moment I shared on Instagram.",
+    "text": "From the Atlantic to the Pacific. I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
+    "recommend": [
+      "Watch the ships at the Miraflores Locks of the Panama Canal",
+      "Walk around Casco Viejo",
+      "Take a stroll along the Cinta Costera at sunset"
+    ],
+    "foods": [
+      { "name": "Ceviche", "note": "Fresh from the fish market" },
+      { "name": "Patacones", "note": "Crispy fried plantains" },
+      { "name": "Sancocho", "note": "Panama's chicken soup" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -287,7 +413,17 @@ const places = [
     "lng": -83.036,
     "date": "2026",
     "title": "Postcards from Puerto Limón",
-    "text": "Puerto Limón, 2026. This is the moment I shared on Instagram.",
+    "text": "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
+    "recommend": [
+      "Do a rainforest tour and look for sloths",
+      "Learn about the Bribri culture and its cocoa traditions",
+      "Take it slow, Pura Vida is a lifestyle"
+    ],
+    "foods": [
+      { "name": "Rice and beans", "note": "The Caribbean version with coconut milk" },
+      { "name": "Gallo pinto", "note": "Costa Rica's breakfast" },
+      { "name": "Fresh cocoa", "note": "Tasted where it grows" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -304,7 +440,17 @@ const places = [
     "lng": -86.53,
     "date": "2026",
     "title": "Postcards from Roatán",
-    "text": "Roatán, 2026. This is the moment I shared on Instagram.",
+    "text": "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
+    "recommend": [
+      "Visit an animal sanctuary to meet sloths, monkeys and parrots",
+      "Go snorkelling, the reef around Roatán is beautiful",
+      "Spend an afternoon at West Bay Beach"
+    ],
+    "foods": [
+      { "name": "Baleadas", "note": "Flour tortillas with beans, cheese and cream" },
+      { "name": "Coconut bread", "note": "A Caribbean classic" },
+      { "name": "Fresh seafood", "note": "Grilled fish right by the beach" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -321,7 +467,17 @@ const places = [
     "lng": -88.1962,
     "date": "2025",
     "title": "Postcards from Belize City",
-    "text": "Belize City, 2025. This is the moment I shared on Instagram.",
+    "text": "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
+    "recommend": [
+      "Do a river safari to spot crocodiles and birds",
+      "Visit a Maya site like Altun Ha",
+      "Go snorkelling or diving on the barrier reef"
+    ],
+    "foods": [
+      { "name": "Rice and beans with stew chicken", "note": "The Belizean classic" },
+      { "name": "Fry jacks", "note": "Fried dough for breakfast" },
+      { "name": "Fresh conch or fish", "note": "Caribbean style" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -338,7 +494,17 @@ const places = [
     "lng": -88.5678,
     "date": "2025",
     "title": "Postcards from Chichén Itzá",
-    "text": "Chichén Itzá, 2025. This is the moment I shared on Instagram.",
+    "text": "Chichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me.\n\nThe pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.",
+    "recommend": [
+      "Get to Chichén Itzá early to beat the heat and the crowds",
+      "Swim in a cenote nearby",
+      "Bring water, a hat and sunscreen"
+    ],
+    "foods": [
+      { "name": "Tacos", "note": "10/10, every single time" },
+      { "name": "Cochinita pibil", "note": "Slow-roasted pork, the Yucatán speciality" },
+      { "name": "Fresh guacamole", "note": "Simple and perfect" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -355,7 +521,17 @@ const places = [
     "lng": -81.2546,
     "date": "2025",
     "title": "Postcards from Grand Cayman",
-    "text": "Grand Cayman, 2025. This is the moment I shared on Instagram.",
+    "text": "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.",
+    "recommend": [
+      "Spend a day on Seven Mile Beach",
+      "Visit Stingray City to swim with the stingrays",
+      "Go snorkelling, the water is crystal clear"
+    ],
+    "foods": [
+      { "name": "Fresh conch", "note": "Fritters or ceviche" },
+      { "name": "Fish tacos", "note": "Caribbean style by the beach" },
+      { "name": "Ice cream", "note": "Because it's 30 degrees at Christmas" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -372,7 +548,17 @@ const places = [
     "lng": -77.2975,
     "date": "2025",
     "title": "Postcards from Jamaica",
-    "text": "Jamaica, 2025. This is the moment I shared on Instagram.",
+    "text": "Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
+    "recommend": [
+      "Climb Dunn's River Falls",
+      "Listen to live reggae",
+      "Take it easy, Jamaica runs on island time"
+    ],
+    "foods": [
+      { "name": "Jerk chicken", "note": "Smoky and spicy, from a roadside stand" },
+      { "name": "Ackee and saltfish", "note": "The national dish" },
+      { "name": "Beef patty", "note": "Perfect as a snack" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -389,7 +575,17 @@ const places = [
     "lng": -0.1278,
     "date": "2025",
     "title": "Postcards from London",
-    "text": "London, 2025. This is the moment I shared on Instagram.",
+    "text": "50,000 steps under London's Christmas lights, and dinner in a church. Ho ho holy, should I confess?\n\nLondon at Christmas is pure magic: lights everywhere, markets, red buses and the London Eye glowing at night.",
+    "recommend": [
+      "Walk around Covent Garden, Oxford Street and Regent Street to see the Christmas lights",
+      "Visit a Christmas market like Winter Wonderland in Hyde Park",
+      "Wear comfortable shoes, you'll walk a lot"
+    ],
+    "foods": [
+      { "name": "Fish and chips", "note": "A classic, preferably from a pub" },
+      { "name": "Sunday roast", "note": "With Yorkshire pudding and lots of gravy" },
+      { "name": "Mince pies", "note": "A must at Christmas time" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -406,7 +602,17 @@ const places = [
     "lng": 57.5522,
     "date": "2025",
     "title": "Postcards from Mauritius",
-    "text": "Mauritius, 2025. This is the moment I shared on Instagram.",
+    "text": "Me and the island crew living our best life. One of them was slower than my WiFi: the giant tortoises.\n\nMauritius is turquoise lagoons, sugar cane fields and the most relaxed rhythm imaginable.",
+    "recommend": [
+      "Meet the giant tortoises",
+      "Take a catamaran trip to the islands",
+      "Visit the Seven Coloured Earth in Chamarel"
+    ],
+    "foods": [
+      { "name": "Dholl puri", "note": "Flatbread with curry, the best street food" },
+      { "name": "Fish vindaye", "note": "Mauritian fish curry" },
+      { "name": "Fresh tropical fruit", "note": "With chilli and salt" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -423,7 +629,17 @@ const places = [
     "lng": 11.5755,
     "date": "2016 · 2025",
     "title": "Postcards from my home in Germany",
-    "text": "Germany has been my home since 2015. This is where I live.\n\nMoments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
+    "text": "Germany has been my home since 2015. This is where I live, in Munich.\n\nMunich during Oktoberfest is something else: this is not a hangover, this is culture. If found, please return me to the beer tent.",
+    "recommend": [
+      "Go to the Oktoberfest at least once, ideally on a weekday",
+      "Have a summer evening in a Munich beer garden",
+      "Take a day trip to the lakes and the Alps"
+    ],
+    "foods": [
+      { "name": "Brezn", "note": "A fresh Bavarian pretzel with butter" },
+      { "name": "Weisswurst", "note": "Bavarian breakfast with sweet mustard, before noon" },
+      { "name": "Kaiserschmarrn", "note": "Fluffy shredded pancake with apple sauce" }
+    ],
     "image": "",
     "thumb": "images/journal/germany.jpg",
     "instagram": [
@@ -453,7 +669,18 @@ const places = [
     "lng": 104.1954,
     "date": "2024 · 2025",
     "title": "Postcards from China",
-    "text": "Moments from China: Qingdao (2024, 2025), Wuxi (2024), Chongqing (2024), Chengdu (2024), Xi'an (2025), Beijing (2025). All shared on Instagram, oldest first.",
+    "text": "I'm back in China for the fourth time, so clearly I'm obsessed. I've fallen in love with the culture, the language and the people, and I'm learning Chinese, step by step.\n\nIn Chengdu I came for the pandas and stayed for the food. In Chongqing the hotpot was hotter than your spicy love life. In Wuxi a photographer surprised me with a Chinese poem just for me. In Qingdao I celebrated a wedding, in Xi'an my dad's dream came true at the Terracotta Army, and climbing the Great Wall in Beijing was more than a bucket-list moment: it was my dad's dream too. China feels less like a destination now and more like a part of me.",
+    "recommend": [
+      "See the pandas in Chengdu, go early in the morning",
+      "Visit the Terracotta Army in Xi'an",
+      "Climb the Great Wall at a quieter section like Mutianyu",
+      "Learn a few words of Chinese, people really appreciate it"
+    ],
+    "foods": [
+      { "name": "Chongqing hotpot", "note": "Spicy, numbing and unforgettable" },
+      { "name": "Ròujiāmó", "note": "Xi'an's 'Chinese burger', 10/10" },
+      { "name": "Dumplings", "note": "Everywhere, always, without flying them off the chopsticks" }
+    ],
     "image": "",
     "thumb": "images/journal/china.jpg",
     "instagram": [
@@ -501,7 +728,18 @@ const places = [
     "lng": 2.5,
     "date": "2015 · 2016 · 2023 · 2025",
     "title": "Postcards from France",
-    "text": "Moments from France: Paris (2015, 2016, 2023, 2025), Arles (2015), Pont du Gard (2015), Lyon (2015), Provence (2015). All shared on Instagram, oldest first.",
+    "text": "France and I go way back. In 2015 I travelled through the south: Arles, the Roman aqueduct at Pont du Gard, Lyon and Provence. Paris has been calling me again and again ever since: 2015, 2016, 2023 and 2025.\n\nIf not now, when? Pardon my French, Paris is calling and I must go. La vie en rose.",
+    "recommend": [
+      "Walk along the Seine at sunset",
+      "See the Pont du Gard in Provence",
+      "Eat in Lyon, France's food capital",
+      "Skip the queues and explore quieter neighbourhoods like Le Marais"
+    ],
+    "foods": [
+      { "name": "Croissant", "note": "Fresh from a Paris bakery in the morning" },
+      { "name": "Cheese", "note": "Lots of it, with a good baguette" },
+      { "name": "Crêpes", "note": "Sweet or salty, from a street stand" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -553,7 +791,17 @@ const places = [
     "lng": 18.0944,
     "date": "2025",
     "title": "Postcards from Dubrovnik",
-    "text": "Dubrovnik, 2025. This is the moment I shared on Instagram.",
+    "text": "I celebrated my birthday in Dubrovnik at the end of an amazing road trip: Budapest, Croatia and Bosnia. Another year older, seeing life with wonder, laughter and just the right amount of glitter.\n\nDon't worry, I've still got my pink glasses on.",
+    "recommend": [
+      "Walk the city walls early in the morning or late afternoon",
+      "Take a boat to the island of Lokrum",
+      "Ride the cable car up to Mount Srđ for the view at sunset"
+    ],
+    "foods": [
+      { "name": "Black risotto", "note": "Made with squid ink, Dalmatian style" },
+      { "name": "Fresh seafood", "note": "Grilled, by the Adriatic" },
+      { "name": "Rožata", "note": "Dubrovnik's custard pudding" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -570,7 +818,17 @@ const places = [
     "lng": 18.4131,
     "date": "2025",
     "title": "Postcards from Sarajevo",
-    "text": "Sarajevo, 2025. This is the moment I shared on Instagram.",
+    "text": "After Budapest stole my heart, I rolled my way into Croatia, where the Adriatic sparkled, the seafood sizzled and I somehow convinced myself that burek counts as a cultural experience.\n\nFrom there I dove into Bosnia and Herzegovina, where the coffee is strong, the ćevapi stronger and the history so rich it should be paying taxes. Three countries in and my passport is blushing.",
+    "recommend": [
+      "Wander through Baščaršija, Sarajevo's old bazaar",
+      "Drink Bosnian coffee the traditional way",
+      "Learn about the city's history, it's moving and important"
+    ],
+    "foods": [
+      { "name": "Ćevapi", "note": "Grilled meat in somun bread with onions" },
+      { "name": "Burek", "note": "Flaky meat pie, a cultural experience" },
+      { "name": "Bosnian coffee", "note": "Strong, served with a sugar cube and lokum" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -587,7 +845,17 @@ const places = [
     "lng": 19.0402,
     "date": "2025",
     "title": "Postcards from Budapest",
-    "text": "Budapest, 2025. This is the moment I shared on Instagram.",
+    "text": "I kicked off my grand Balkan adventure in the vibrant heart of Budapest, where the food is so good you'll consider applying for citizenship after one goulash.\n\nI spent my days wandering between stunning sights and my nights in a passionate love affair with lángos and paprika everything.",
+    "recommend": [
+      "Relax in one of the thermal baths, like Széchenyi",
+      "Walk along the Danube at night, when the Parliament is lit up",
+      "Visit the ruin bars in the Jewish Quarter"
+    ],
+    "foods": [
+      { "name": "Goulash", "note": "The reason to apply for citizenship" },
+      { "name": "Lángos", "note": "Fried dough with sour cream and cheese" },
+      { "name": "Chimney cake", "note": "Kürtőskalács, sweet and warm" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -604,7 +872,18 @@ const places = [
     "lng": 22.9375,
     "date": "2024",
     "title": "Postcards from South Africa",
-    "text": "Moments from South Africa: Garden Route (2024), Cape Town (2024). All shared on Instagram, oldest first.",
+    "text": "South Africa is where the wildlife is wild, the people are friendly and the barbecues are legendary, even if the elephants sometimes forget to use deodorant.\n\nAt the southwest tip of Africa, the Cape of Good Hope rocks: penguins waddle, ostriches prance and monkeys play. It's not just a trip, it's an ostrich-sized adventure.",
+    "recommend": [
+      "Drive the Garden Route at your own pace",
+      "Visit the penguins at Boulders Beach",
+      "Go to the Cape of Good Hope and Cape Point",
+      "Join a braai, the South African barbecue"
+    ],
+    "foods": [
+      { "name": "Braai", "note": "Legendary barbecue with friends" },
+      { "name": "Bobotie", "note": "Spiced minced meat with an egg topping" },
+      { "name": "Biltong", "note": "Dried meat, perfect for road trips" }
+    ],
     "image": "",
     "thumb": "images/journal/south-africa.jpg",
     "instagram": [
@@ -627,7 +906,17 @@ const places = [
     "lng": 19.699,
     "date": "2024",
     "title": "Postcards from Slovakia",
-    "text": "Slovakia, 2024. This is the moment I shared on Instagram.",
+    "text": "I tried to waltz through Austria but ended up more like a lost tourist in Slovakia. Getting lost turned out to be the best part: cobblestone streets, castles and very relaxed vibes.",
+    "recommend": [
+      "Walk around Bratislava's old town",
+      "Go up to the castle for the view over the Danube",
+      "Combine it with Vienna, it's only an hour away"
+    ],
+    "foods": [
+      { "name": "Bryndzové halušky", "note": "Potato dumplings with sheep cheese" },
+      { "name": "Kofola", "note": "The Slovak cola" },
+      { "name": "Trdelník", "note": "Sweet rolled pastry" }
+    ],
     "image": "",
     "thumb": "images/journal/slovakia.jpg",
     "instagram": [
@@ -645,7 +934,17 @@ const places = [
     "lng": 14.4378,
     "date": "2024",
     "title": "Postcards from Prague",
-    "text": "Prague, 2024. This is the moment I shared on Instagram.",
+    "text": "I explored Prague one cobblestone at a time, and by \"exploring\" I mean eating my way through this fairytale city.\n\nThe old town, the castle and the bridges look like they're straight out of a storybook.",
+    "recommend": [
+      "Cross Charles Bridge early in the morning",
+      "Visit Prague Castle and the Lesser Town",
+      "Go to a traditional Czech pub"
+    ],
+    "foods": [
+      { "name": "Svíčková", "note": "Beef in a creamy sauce with dumplings" },
+      { "name": "Czech beer", "note": "Fresh from the tap" },
+      { "name": "Trdelník", "note": "Sweet pastry, ideally with ice cream" }
+    ],
     "image": "",
     "thumb": "images/journal/czechia.jpg",
     "instagram": [
@@ -663,7 +962,17 @@ const places = [
     "lng": 9.5375,
     "date": "2024",
     "title": "Postcards from Tunisia",
-    "text": "Tunisia, 2024. This is the moment I shared on Instagram.",
+    "text": "My motto that year was \"just do it\", and Tunisia was the perfect place for it. Sidi Bou Said's blue and white houses, the desert and the sweetest desserts.",
+    "recommend": [
+      "Walk through the blue and white streets of Sidi Bou Said",
+      "Visit the ruins of Carthage",
+      "Explore the medina in Tunis"
+    ],
+    "foods": [
+      { "name": "Brik", "note": "Crispy pastry with egg and tuna" },
+      { "name": "Couscous", "note": "Fluffy and served with lots of vegetables" },
+      { "name": "Mint tea with pine nuts", "note": "Sweet, in a café overlooking the sea" }
+    ],
     "image": "",
     "thumb": "images/journal/tunisia.jpg",
     "instagram": [
@@ -681,7 +990,17 @@ const places = [
     "lng": 78.9629,
     "date": "2023",
     "title": "Postcards from India",
-    "text": "India, 2023. This is the moment I shared on Instagram.",
+    "text": "Wherever you go becomes a part of you somehow. Be prepared for an adventure when coming here, and be willing to let go of what you believe to be \"right\" or \"normal\" and just accept India for what it is.\n\nThe Taj Mahal, the colours, the saris: India was an overwhelming and beautiful experience.",
+    "recommend": [
+      "See the Taj Mahal at sunrise",
+      "Go with an open mind and a lot of patience",
+      "Wear a sari at least once"
+    ],
+    "foods": [
+      { "name": "Butter chicken", "note": "Creamy and comforting" },
+      { "name": "Masala chai", "note": "Spiced tea, everywhere and all day" },
+      { "name": "Naan", "note": "Fresh from the tandoor" }
+    ],
     "image": "",
     "thumb": "images/journal/india.jpg",
     "instagram": [
@@ -699,7 +1018,17 @@ const places = [
     "lng": 30.8025,
     "date": "2023",
     "title": "Postcards from Egypt",
-    "text": "Egypt, 2023. This is the moment I shared on Instagram.",
+    "text": "Pyramids, camels and ancient treasures, just another day in Egypt! The pyramids are even more impressive in person, and a trip on the Nile feels like travelling back in time.",
+    "recommend": [
+      "See the pyramids of Giza, early in the morning",
+      "Take a cruise or felucca ride on the Nile",
+      "Visit the temples of Luxor and Karnak"
+    ],
+    "foods": [
+      { "name": "Koshari", "note": "Rice, lentils and pasta, the national dish" },
+      { "name": "Falafel (ta'meya)", "note": "Made with fava beans" },
+      { "name": "Fresh mango juice", "note": "So sweet and so good" }
+    ],
     "image": "",
     "thumb": "images/journal/egypt.jpg",
     "instagram": [
@@ -717,7 +1046,17 @@ const places = [
     "lng": 54.3773,
     "date": "2018",
     "title": "Postcards from the United Arab Emirates",
-    "text": "Moments from the United Arab Emirates: Dubai (2018), Abu Dhabi (2018). All shared on Instagram, oldest first.",
+    "text": "I celebrated my 22nd birthday in Dubai: sunshine, luxury and pure happiness. In Abu Dhabi we went on a desert safari: camels, sand dunes and the endless desert.",
+    "recommend": [
+      "Go on a desert safari with dune bashing",
+      "See the Sheikh Zayed Mosque in Abu Dhabi",
+      "Watch the sunset from a rooftop in Dubai"
+    ],
+    "foods": [
+      { "name": "Shawarma", "note": "Cheap, quick and perfect" },
+      { "name": "Dates", "note": "In every variation" },
+      { "name": "Luqaimat", "note": "Sweet dumplings with date syrup" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -739,7 +1078,17 @@ const places = [
     "lng": -9.1393,
     "date": "2018",
     "title": "Postcards from Lisbon",
-    "text": "Lisbon, 2018. This is the moment I shared on Instagram.",
+    "text": "Pink is my favourite colour, and Lisbon's Pink Street was my favourite place to be. I just loved it!\n\nLisbon is hills, trams, tiles and views over the river.",
+    "recommend": [
+      "Visit Pink Street (Rua Nova do Carvalho)",
+      "Ride the historic Tram 28",
+      "Watch the sunset from a miradouro (viewpoint)"
+    ],
+    "foods": [
+      { "name": "Pastel de nata", "note": "Ideally still warm, with cinnamon" },
+      { "name": "Grilled sardines", "note": "Especially in summer" },
+      { "name": "Bifana", "note": "Pork sandwich, a simple classic" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -756,7 +1105,17 @@ const places = [
     "lng": 20.4489,
     "date": "2018",
     "title": "Postcards from Belgrade",
-    "text": "Belgrade, 2018. This is the moment I shared on Instagram.",
+    "text": "It must be pink day! Belgrade was all about parties and good vibes, and I took my mom's shoes.",
+    "recommend": [
+      "Walk around Kalemegdan Fortress at sunset",
+      "Experience the nightlife on the river (splavovi)",
+      "Stroll down Knez Mihailova Street"
+    ],
+    "foods": [
+      { "name": "Pljeskavica", "note": "The Serbian burger" },
+      { "name": "Ćevapi", "note": "Grilled with onions and kajmak" },
+      { "name": "Burek", "note": "Best for breakfast with yoghurt" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -773,7 +1132,17 @@ const places = [
     "lng": 4.9041,
     "date": "2017",
     "title": "Postcards from Amsterdam",
-    "text": "Amsterdam, 2017. This is the moment I shared on Instagram.",
+    "text": "Family isn't an important thing, it's everything. Amsterdam with my family: canals, bikes, narrow houses and lots of smiles.",
+    "recommend": [
+      "Take a canal boat tour",
+      "Rent a bike, but watch out for the locals",
+      "Visit the Rijksmuseum or the Van Gogh Museum"
+    ],
+    "foods": [
+      { "name": "Stroopwafel", "note": "Fresh and warm from the market" },
+      { "name": "Poffertjes", "note": "Mini pancakes with powdered sugar" },
+      { "name": "Bitterballen", "note": "Fried snacks, best with a drink" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -790,7 +1159,17 @@ const places = [
     "lng": 8.2275,
     "date": "2016 · 2017",
     "title": "Postcards from Switzerland",
-    "text": "Moments from Switzerland: Arosa (2016), Zermatt (2017), Rhine Falls (2017). All shared on Instagram, oldest first.",
+    "text": "Switzerland is snow, mountains and lots of chocolate. Snowboarding in Arosa, chocolate (again) in Zermatt and the Rhine Falls in summer.",
+    "recommend": [
+      "Go snowboarding or skiing in the Alps",
+      "See the Matterhorn in Zermatt",
+      "Visit the Rhine Falls, the largest waterfall in Europe"
+    ],
+    "foods": [
+      { "name": "Swiss chocolate", "note": "Again and again" },
+      { "name": "Cheese fondue", "note": "Perfect after a day in the snow" },
+      { "name": "Rösti", "note": "Crispy grated potatoes" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -817,7 +1196,17 @@ const places = [
     "lng": 35.2,
     "date": "2017",
     "title": "Postcards from Turkey",
-    "text": "Moments from Turkey: Istanbul (2017), Ephesus (2017). All shared on Instagram, oldest first.",
+    "text": "Turkey with my family: Istanbul, where East meets West, and the ancient city of Ephesus, surrounded by green.",
+    "recommend": [
+      "Explore Istanbul's Grand Bazaar",
+      "Take a ferry across the Bosphorus",
+      "Visit the ruins of Ephesus"
+    ],
+    "foods": [
+      { "name": "Turkish breakfast", "note": "A huge spread with cheese, olives and tea" },
+      { "name": "Baklava", "note": "Sweet and full of pistachios" },
+      { "name": "Simit", "note": "Sesame bread ring from a street stand" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -839,7 +1228,17 @@ const places = [
     "lng": 115.1889,
     "date": "2016",
     "title": "Postcards from Bali",
-    "text": "Bali, 2016. This is the moment I shared on Instagram.",
+    "text": "Bali, back in 2016: rice terraces, temples, beaches and a lush green island that's impossible to forget.",
+    "recommend": [
+      "Visit the rice terraces of Tegallalang",
+      "See a temple at sunset, like Uluwatu",
+      "Spend some time in Ubud"
+    ],
+    "foods": [
+      { "name": "Nasi goreng", "note": "Indonesian fried rice" },
+      { "name": "Satay", "note": "Grilled skewers with peanut sauce" },
+      { "name": "Fresh smoothie bowls", "note": "Colourful and full of fruit" }
+    ],
     "image": "",
     "instagram": [
       {
@@ -856,7 +1255,17 @@ const places = [
     "lng": 114.1694,
     "date": "2016",
     "title": "Postcards from Hong Kong",
-    "text": "Hong Kong, 2016. This is the moment I shared on Instagram.",
+    "text": "Hong Kong, back in 2016: skyscrapers, neon lights and a city that never stops.",
+    "recommend": [
+      "Ride the Peak Tram up to Victoria Peak",
+      "Take the Star Ferry across the harbour",
+      "Watch the Symphony of Lights in the evening"
+    ],
+    "foods": [
+      { "name": "Dim sum", "note": "Ideally for brunch" },
+      { "name": "Egg tarts", "note": "Sweet and warm" },
+      { "name": "Pineapple bun", "note": "With a slice of butter" }
+    ],
     "image": "",
     "instagram": [
       {

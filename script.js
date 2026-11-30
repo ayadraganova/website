@@ -353,6 +353,7 @@
         <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
+        ${tipsBlock(p)}
         ${instaBlock(p)}
       </article>
       ${places.length > 1 ? `
@@ -377,6 +378,24 @@
     );
   }
 
+  /* ---------------- Tipps und Top 3 Essen im Bericht ---------------- */
+  // places.js: recommend: ["…", "…"], foods: [{ name: "…", note: "…" }, …] (oder nur Text)
+  function tipsBlock(p) {
+    const recs = (p.recommend || []).filter(Boolean);
+    const foods = (p.foods || []).map((f) => (typeof f === "string" ? { name: f } : f)).filter((f) => f && f.name).slice(0, 3);
+    return `
+      ${recs.length ? `
+      <section class="reader-section" aria-labelledby="recs-title">
+        <p class="eyebrow" id="recs-title">What I recommend</p>
+        <ul class="recs">${recs.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+      </section>` : ""}
+      ${foods.length ? `
+      <section class="reader-section" aria-labelledby="foods-title">
+        <p class="eyebrow" id="foods-title">My top ${foods.length} foods</p>
+        <ol class="foods">${foods.map((f, n) => `<li><span class="food-rank">${n + 1}</span><span><strong>${escapeHtml(f.name)}</strong>${f.note ? `<span>${escapeHtml(f.note)}</span>` : ""}</span></li>`).join("")}</ol>
+      </section>` : ""}`;
+  }
+
   /* ---------------- Instagram-Posts und Reels im Bericht ---------------- */
   // Nur öffentliche Links zu /p/, /reel/ oder /tv/ werden eingebettet. Das Instagram-Skript
   // lädt erst, wenn ein Bericht mit Posts geöffnet wird.
@@ -391,13 +410,17 @@
       .map((i) => (typeof i === "string" ? { url: i } : i))
       .map((i) => ({ ...i, url: instaUrl(i.url) }))
       .filter((i) => i.url);
+  // Eingebettet als iframe (ohne Instagram-Skript). Die Leiste unten mit Likes und Kommentaren
+  // wird abgeschnitten; bis der Post da ist, läuft ein Lade-Indikator.
   const instaPosts = (items) =>
     items.map((i) => `
       <figure class="insta-post">
         ${i.place ? `<figcaption class="mono">${escapeHtml(i.place)}${i.year ? ` · ${escapeHtml(String(i.year))}` : ""}</figcaption>` : ""}
-        <blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(i.url)}?utm_source=ig_embed" data-instgrm-version="14">
-          <a href="${escapeHtml(i.url)}" target="_blank" rel="noopener">View this post on Instagram ↗</a>
-        </blockquote>
+        <div class="insta-frame is-loading">
+          <div class="insta-loader" role="status"><span class="insta-spinner" aria-hidden="true"></span><span class="mono">Loading post</span></div>
+          <iframe src="${escapeHtml(i.url)}embed/" title="Instagram post${i.place ? ` from ${escapeHtml(i.place)}` : ""}" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+        </div>
+        <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
       </figure>`).join("");
   function instaBlock(p) {
     const items = instaItems(p);
@@ -433,16 +456,28 @@
       })
     );
   }
-  let instaScript = null;
+  // Instagram meldet die Höhe jedes eingebetteten Posts per postMessage ("MEASURE").
+  // Davon ziehen wir die Fußleiste (Mehr ansehen, Likes, Kommentieren) ab.
+  const INSTA_FOOTER = 155;
+  window.addEventListener("message", (e) => {
+    if (e.origin !== "https://www.instagram.com") return;
+    let d;
+    try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    if (!d || d.type !== "MEASURE" || !d.details || !d.details.height) return;
+    const frame = [...readerInner.querySelectorAll(".insta-frame iframe")].find((f) => f.contentWindow === e.source);
+    if (!frame) return;
+    const h = d.details.height;
+    frame.style.height = `${h}px`;
+    frame.parentElement.style.height = `${Math.max(160, h - INSTA_FOOTER)}px`;
+    frame.parentElement.classList.remove("is-loading", "is-slow");
+  });
   function loadInstagram() {
-    if (!readerInner.querySelector(".instagram-media")) return;
-    if (window.instgrm) { window.instgrm.Embeds.process(); return; }
-    if (instaScript) return;
-    instaScript = document.createElement("script");
-    instaScript.async = true;
-    instaScript.src = "https://www.instagram.com/embed.js";
-    instaScript.onload = () => window.instgrm && window.instgrm.Embeds.process();
-    document.body.appendChild(instaScript);
+    readerInner.querySelectorAll(".insta-frame.is-loading iframe").forEach((f) =>
+      f.addEventListener("load", () => {
+        // Kommt keine Höhe (z.B. blockiert), Post trotzdem zeigen statt ewig zu laden
+        setTimeout(() => { if (f.parentElement.classList.contains("is-loading")) f.parentElement.classList.replace("is-loading", "is-slow"); }, 5000);
+      }, { once: true })
+    );
   }
 
   function openReader(p) {
