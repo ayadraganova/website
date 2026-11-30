@@ -1,6 +1,6 @@
 // Hier trägst du alle Orte ein, an denen du schon warst (Texte auf Englisch).
 // Danach im Terminal `node _tools/build.mjs` ausführen: das erzeugt die Seiten unter stories/,
-// sitemap.xml und feed.xml neu. Diese Dateien mit committen.
+// und sitemap.xml neu. Diese Dateien mit committen.
 //
 // lat / lng: Koordinaten (z.B. bei Google Maps Rechtsklick auf den Ort -> Zahlen anklicken)
 // date:      frei formulierbar, z.B. "Spring 2024"
@@ -9,52 +9,95 @@
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, besonderer Pin auf der Karte: "heart" (Heimatland) oder "home" (Zuhause)
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
-// highlight: optional, true = große Highlight-Karte ganz oben im Journal der Startseite
+// highlight: optional, Zahl = Highlight-Karte oben im Journal der Startseite (1 zuerst, dann 2 …)
 // recommend: optional, Liste mit Tipps: ["Walk the old town at sunrise", "…"]
 // foods:     optional, deine Top 3: [{ name: "Banitsa", note: "Flaky cheese pastry for breakfast" }, …]
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 // type:      optional "cruise" = Reise mit mehreren Häfen (eigene animierte Seite mit Routenkarte).
 //            Dazu stops: [{ name, country, lat, lng, year, icon, text, recommend, foods, instagram }, …]
-//            in Reihenfolge der Reise. marker: "ship" zeigt ein Schiff als Pin. Beispiel: "Caribbean Cruise".
+//            in Reihenfolge der Reise. marker: "ship", "car" oder "bus" als Pin. Beispiel: "Caribbean Cruise".
+//            Bei "roadtrip": vehicle: "car" oder "bus" (Fahrzeug im Bild, siehe vehicles.js),
+//            scene: optional "nordic" = Altstadt, Herbstwald und Polarlichter statt Berge.
+//            Bei einem Stopp: by: "ferry" = die Etappe dorthin geht per Fähre (Schiff auf der Karte)
 
 const places = [
   {
     "name": "The Baltics",
-    "country": "Lithuania, Latvia & Estonia",
+    "country": "Lithuania, Latvia, Estonia & Finland",
+    "type": "roadtrip",
+    "vehicle": "bus",
+    "scene": "nordic",
+    "marker": "bus",
+    "pinned": true,
+    "highlight": 3,
     "lat": 56.9496,
     "lng": 24.1052,
     "date": "2026",
     "title": "Postcards from the Baltics",
-    "text": "A Baltic road trip, three capitals in a row. First stop Vilnius, then Riga, where the old town turned me into a fairytale character, and finally Tallinn: absolutely cold and absolutely pink.\n\nTallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess. Autumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger.",
+    "seoTitle": "Baltic Road Trip: Vilnius, Riga, Tallinn & Helsinki – Aya Draganova",
+    "text": "A Baltic road trip, four capitals in a row: first Vilnius, then Riga, Tallinn and finally Helsinki, absolutely cold and absolutely pink.\n\nAutumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger.",
     "recommend": [
-      "Drive it as a road trip: the distances between the three capitals are short and the countryside is lovely",
-      "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal",
-      "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints",
+      "Do it as a road trip: the distances between the capitals are short and the countryside is lovely",
       "Pack a proper warm jacket if you go in autumn"
-    ],
-    "foods": [
-      { "name": "Cepelinai", "note": "Lithuania's potato dumplings, heavy and perfect after a cold day" },
-      { "name": "Rye bread", "note": "Dark, sweet and served with everything in all three countries" },
-      { "name": "Kama dessert", "note": "An Estonian grain-and-yoghurt treat I'd never heard of before" }
     ],
     "image": "",
     "thumb": "images/journal/baltics.jpg",
-    "instagram": [
+    "stops": [
       {
-        "url": "https://www.instagram.com/p/DgDY6gXDXX6/",
-        "place": "Vilnius",
-        "year": 2026
+        name: "Vilnius", country: "Lithuania",
+        lat: 54.6872, lng: 25.2797,
+        year: 2026, icon: "tower",
+        text: "First stop: Vilnius, Lithuania's capital, with a baroque old town full of church towers, courtyards and cafés.",
+        recommend: [
+          "Walk through the Old Town and the Gate of Dawn",
+          "Climb Gediminas' Tower for the view over the roofs"
+        ],
+        foods: [
+          { name: "Cepelinai", note: "Lithuania's potato dumplings, heavy and perfect after a cold day" }
+        ],
+        instagram: ["https://www.instagram.com/p/DgDY6gXDXX6/"]
       },
       {
-        "url": "https://www.instagram.com/p/DgLHUZ_DTLe/",
-        "place": "Riga",
-        "year": 2026
+        name: "Riga", country: "Latvia",
+        lat: 56.9496, lng: 24.1052,
+        year: 2026, icon: "heart",
+        text: "In Riga the old town turned me into a fairytale character.",
+        recommend: [
+          "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal"
+        ],
+        foods: [
+          { name: "Rye bread", note: "Dark, sweet and served with everything in all three countries" }
+        ],
+        instagram: ["https://www.instagram.com/p/DgLHUZ_DTLe/"]
       },
       {
-        "url": "https://www.instagram.com/p/DgTRtG_DYbs/",
-        "place": "Tallinn",
-        "year": 2026
+        name: "Tallinn", country: "Estonia",
+        lat: 59.437, lng: 24.7536,
+        year: 2026, icon: "fortress",
+        text: "Tallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess.",
+        recommend: [
+          "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints"
+        ],
+        foods: [
+          { name: "Kama dessert", note: "An Estonian grain-and-yoghurt treat I'd never heard of before" }
+        ],
+        instagram: ["https://www.instagram.com/p/DgTRtG_DYbs/"]
+      },
+      {
+        name: "Helsinki", country: "Finland",
+        lat: 60.1699, lng: 24.9384,
+        year: 2026, icon: "dome", by: "ferry",
+        text: "Last stop, just across the Gulf of Finland from Tallinn: Helsinki, with its white cathedral above Senate Square, Nordic design everywhere and a sauna for every occasion.",
+        recommend: [
+          "Climb the steps to Helsinki Cathedral on Senate Square",
+          "Take the ferry to the sea fortress of Suomenlinna",
+          "Try a public sauna, with a dip in the sea afterwards if you dare"
+        ],
+        foods: [
+          { name: "Korvapuusti", note: "Finnish cinnamon bun, flattened and full of cardamom" },
+          { name: "Salmon soup", note: "Creamy lohikeitto, perfect on a cold day" }
+        ]
       }
     ]
   },
@@ -368,7 +411,7 @@ const places = [
     "type": "cruise",
     "marker": "ship",
     "pinned": true,
-    "highlight": true,
+    "highlight": 1,
     "lat": 15.2,
     "lng": -80.6,
     "date": "2025 · 2026",
@@ -746,7 +789,10 @@ const places = [
     "name": "Balkan Road Trip",
     "country": "Romania, Hungary, Croatia, Bosnia & Serbia",
     "type": "roadtrip",
+    "vehicle": "car",
     "marker": "car",
+    "pinned": true,
+    "highlight": 2,
     "loop": true,
     "lat": 43.6,
     "lng": 17.4,

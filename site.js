@@ -3,6 +3,7 @@
 (() => {
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
+  const tr = window.t || ((s, v) => (v ? String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s));
   const escapeHtml = (s = "") =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -24,7 +25,7 @@
     if (meta) meta.setAttribute("content", t === "dark" ? "#0e0a0c" : "#fbf8f9");
     if (!themeBtn) return;
     themeBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${t === "dark" ? ICON.sun : ICON.moon}</svg>`;
-    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("aria-label", tr(t === "dark" ? "Switch to light mode" : "Switch to dark mode"));
   }
   applyTheme(getTheme());
   if (themeBtn) {
@@ -64,10 +65,10 @@
     <figure class="insta-post">
       ${i.place ? `<figcaption class="mono">${escapeHtml(i.place)}${i.year ? ` · ${escapeHtml(String(i.year))}` : ""}</figcaption>` : ""}
       <div class="insta-frame is-loading">
-        <div class="insta-loader" role="status"><span class="insta-spinner" aria-hidden="true"></span><span class="mono">Loading post</span></div>
-        <iframe src="${escapeHtml(i.url)}embed/" title="Instagram post${i.place ? ` from ${escapeHtml(i.place)}` : ""}" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+        <div class="insta-loader" role="status"><span class="insta-spinner" aria-hidden="true"></span><span class="mono">${escapeHtml(tr("Loading post"))}</span></div>
+        <iframe src="${escapeHtml(i.url)}embed/" title="${escapeHtml(i.place ? tr("Instagram post from {place}", { place: i.place }) : tr("Instagram post"))}" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
       </div>
-      <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
+      <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">${escapeHtml(tr("Open on Instagram ↗"))}</a>
     </figure>`).join("");
 
   function watchLoad() {
@@ -81,10 +82,10 @@
   function show() {
     const places = [...new Set(items.map((i) => i.place).filter(Boolean))];
     box.innerHTML = `
-      <p class="eyebrow">On Instagram</p>
+      <p class="eyebrow">${escapeHtml(tr("On Instagram"))}</p>
       ${places.length > 1 ? `
-      <div class="insta-filter" role="group" aria-label="Choose a place">
-        <button type="button" class="insta-chip is-on" data-place="" aria-pressed="true">All <span>${items.length}</span></button>
+      <div class="insta-filter" role="group" aria-label="${escapeHtml(tr("Choose a place"))}">
+        <button type="button" class="insta-chip is-on" data-place="" aria-pressed="true">${escapeHtml(tr("All"))} <span>${items.length}</span></button>
         ${places.map((pl) => `<button type="button" class="insta-chip" data-place="${escapeHtml(pl)}" aria-pressed="false">${escapeHtml(pl)} <span>${items.filter((i) => i.place === pl).length}</span></button>`).join("")}
       </div>` : ""}
       <div class="insta-list">${posts(items)}</div>`;

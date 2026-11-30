@@ -8,6 +8,8 @@
   const mobileQuery = window.matchMedia("(max-width: 720px)");
   const $ = (sel) => document.querySelector(sel);
 
+  // Übersetzung (i18n/<sprache>.js setzt window.t; auf Englisch bleibt der Text, wie er ist)
+  const tr = window.t || ((s, v) => (v ? String(s).replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s));
   const escapeHtml = (s = "") =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -40,7 +42,8 @@
     heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
     home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>',
     ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>',
-    car: '<path d="M2.5 16.5v-4c0-1 .6-1.8 1.6-2.1l1.9-.5 2.1-3.7A2 2 0 0 1 9.8 5h4.4a2 2 0 0 1 1.7 1.2l2.1 3.7 1.9.5c1 .3 1.6 1.1 1.6 2.1v4z"/><circle cx="7.3" cy="17.6" r="2.4"/><circle cx="16.7" cy="17.6" r="2.4"/>'
+    car: '<path d="M2.5 16.5v-4c0-1 .6-1.8 1.6-2.1l1.9-.5 2.1-3.7A2 2 0 0 1 9.8 5h4.4a2 2 0 0 1 1.7 1.2l2.1 3.7 1.9.5c1 .3 1.6 1.1 1.6 2.1v4z"/><circle cx="7.3" cy="17.6" r="2.4"/><circle cx="16.7" cy="17.6" r="2.4"/>',
+    bus: '<path fill-rule="evenodd" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5V17a1 1 0 0 1-1 1h-1.2a2.3 2.3 0 0 1-4.6 0h-2.4a2.3 2.3 0 0 1-4.6 0H5a1 1 0 0 1-1-1zM6.5 6v5h11V6z"/>'
   };
   const markerIcon = (name, cls = "marker-icon") =>
     MARKERS[name] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[name]}</svg>` : "";
@@ -90,9 +93,9 @@
 
   places.forEach((p, i) => {
     p.index = i;
-    p.slug = slugify(p.name);
+    p.slug = p.slug || slugify(p.name);
     p.feature = findCountry(p.lng, p.lat);
-    p.stops = (p.stops || []).map((s) => ({ ...s, slug: slugify(s.name), anchor: s.route ? [s.route[1], s.route[0]] : [s.lng, s.lat] }));
+    p.stops = (p.stops || []).map((s) => ({ ...s, slug: s.slug || slugify(s.name), anchor: s.route ? [s.route[1], s.route[0]] : [s.lng, s.lat] }));
     p.paragraphs = (p.text || "").split(/\n\n+/).filter(Boolean);
     const first = p.paragraphs[0] || "";
     p.excerpt = first.length > 140 ? first.slice(0, first.lastIndexOf(" ", 136)) + " …" : first;
@@ -137,7 +140,7 @@
   $("#stat-countries").textContent = visitedCount;
   $("#stat-pct").textContent = pct > 0 && pct < 1 ? "<1" : Math.round(pct);
   $("#progress-bar").setAttribute("aria-valuenow", visitedCount);
-  $("#progress-bar").setAttribute("aria-valuetext", `${visitedCount} of ${TOTAL_COUNTRIES} countries`);
+  $("#progress-bar").setAttribute("aria-valuetext", tr("{n} of {total} countries", { n: visitedCount, total: TOTAL_COUNTRIES }));
   // Textliste aller besuchten Länder (Barrierefreiheit: die Karte zeigt das nur über Farbe)
   const PRETTY = {
     "bosnia and herz.": "Bosnia and Herzegovina", "dominican rep.": "Dominican Republic", "cayman is.": "Cayman Islands",
@@ -156,7 +159,7 @@
   /* ---------------- Über mich ---------------- */
   const portrait = $("#portrait");
   portrait.innerHTML = profile.photo
-    ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="1000" height="1000" loading="lazy">`
+    ? `<img src="${escapeHtml(profile.photo)}" alt="${escapeHtml(tr("Portrait of {name}", { name: profile.name }))}" width="1000" height="1000" loading="lazy">`
     : `<div class="portrait-monogram"><img class="theme-light-only" src="images/logo.png" alt="Aya Draganova logo" width="1024" height="700" loading="lazy"><img class="theme-dark-only" src="images/logo-dark.png" alt="" width="1024" height="700" loading="lazy"></div>`;
   portrait.classList.toggle("has-photo", Boolean(profile.photo));
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
@@ -171,7 +174,7 @@
 
   const links = [
     ...(profile.socials || []).filter((s) => s.url),
-    { network: "mail", label: "Email", handle: profile.email, url: `mailto:${profile.email}` }
+    { network: "mail", label: tr("Email"), handle: profile.email, url: `mailto:${profile.email}` }
   ];
 
   $("#socials").innerHTML = links
@@ -214,7 +217,6 @@
   const cruises = places.filter((p) => p.stops.length > 1);
   const routeLayer = layer.append("g").attr("class", "cruise-routes").attr("aria-hidden", "true");
   const routePaths = routeLayer.selectAll("path").data(cruises).join("path").attr("class", "cruise-route");
-  const stopDots = routeLayer.selectAll("circle").data(cruises.flatMap((p) => p.stops.map((s) => ({ p, s })))).join("circle").attr("class", "cruise-stop").attr("r", 3.5);
   const routeLine = d3.line().curve(d3.curveCatmullRom.alpha(0.5));
 
   const pins = layer.append("g")
@@ -238,14 +240,14 @@
   badge.append("g").attr("class", "pin-glyph").attr("transform", "translate(-6.6 -25.1) scale(.55)").html((d) => MARKERS[d.marker]);
   pins.append("text").attr("class", "pin-label").attr("y", (d) => (MARKERS[d.marker] ? -38 : -16)).text((d) => d.name);
 
-  // Auf dem Handy liegen die Pins über Europa übereinander. Dort werden nahe Pins zu
-  // einer Zahl zusammengefasst; ein Tipp darauf zoomt hinein.
+  // Nahe Pins (z.B. über Europa) werden zu einer Zahl zusammengefasst; ein Klick darauf zoomt hinein.
+  // Beim Hineinzoomen lösen sich die Gruppen auf.
   const clusterLayer = layer.append("g").attr("class", "clusters");
-  const CLUSTER_PX = 30;
   function updateClusters() {
     const sel = active || readerPlace;
+    const CLUSTER_PX = mobileQuery.matches ? 30 : 26;
     let groups = [];
-    if (mobileQuery.matches) {
+    {
       const pts = places.map((d) => ({ d, xy: projection([d.lng, d.lat]) }));
       const free = pts.filter((p) => !MARKERS[p.d.marker] && p.d !== sel);
       const used = new Set();
@@ -275,7 +277,7 @@
         return g;
       })
       .attr("transform", (c) => `translate(${c.x},${c.y}) scale(${1 / k})`)
-      .attr("aria-label", (c) => `${c.members.length} stories: ${c.members.map((m) => m.name).join(", ")}. Zoom in`)
+      .attr("aria-label", (c) => tr("{n} stories: {list}. Zoom in", { n: c.members.length, list: c.members.map((m) => m.name).join(", ") }))
       .select("text").text((c) => c.members.length);
   }
   function zoomToCluster(c) {
@@ -287,7 +289,6 @@
   }
 
   const placePins = () => {
-    stopDots.attr("transform", (d) => { const [x, y] = projection([d.s.lng, d.s.lat]); return `translate(${x},${y}) scale(${1 / k})`; });
     pins.attr("transform", (d) => {
       const [x, y] = projection([d.lng, d.lat]);
       return `translate(${x},${y}) scale(${1 / k})`;
@@ -400,7 +401,6 @@
     if (sel) pins.filter((d) => d === sel).raise();
     countries.classed("is-active", (d) => !!(sel && sel.feature && d.id === sel.feature.id));
     routePaths.classed("is-active", (p) => p === sel);
-    stopDots.classed("is-active", (d) => d.p === sel);
     updateClusters();
   }
 
@@ -412,9 +412,9 @@
         <div class="popup-meta"><span class="mono">${escapeHtml(p.country)}</span><span class="mono">${escapeHtml(p.date)}</span></div>
         <h3 id="popup-title">${escapeHtml(p.title)}</h3>
         ${p.excerpt ? `<p>${escapeHtml(p.excerpt)}</p>` : ""}
-        <button type="button" class="button" data-read>Read the story ${icon("arrow")}</button>
+        <button type="button" class="button" data-read>${escapeHtml(tr("Read the story"))} ${icon("arrow")}</button>
       </div>
-      <button type="button" class="icon-button popup-close" data-close aria-label="Close preview">${icon("close")}</button>`;
+      <button type="button" class="icon-button popup-close" data-close aria-label="${escapeHtml(tr("Close preview"))}">${icon("close")}</button>`;
     popup.hidden = false;
     // Einblend-Animation bei jedem Öffnen neu starten
     popup.style.animation = "none"; void popup.offsetWidth; popup.style.animation = "";
@@ -459,14 +459,14 @@
       <div class="reader-bar">
         <span class="mono">${String(p.index + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")}</span>
         <span class="reader-bar-actions">
-          <a class="reader-permalink mono" href="stories/${p.slug}/">Open as page ↗</a>
-          <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
+          <a class="reader-permalink mono" href="stories/${p.slug}/">${escapeHtml(tr("Open as page ↗"))}</a>
+          <button type="button" class="icon-button" data-close aria-label="${escapeHtml(tr("Close story"))}">${icon("close")}</button>
         </span>
       </div>
       <article class="reader-article">
         <p class="eyebrow">${markerIcon(p.marker, "marker-icon eyebrow-marker")}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
         <h2 id="reader-title">${escapeHtml(p.title)}</h2>
-        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${p.stops.length ? `${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports"}` : fmtCoord(p.lat, p.lng)}</span></div>
+        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${p.stops.length ? escapeHtml(tr(p.type === "roadtrip" ? "{n} stops" : "{n} ports", { n: p.stops.length })) : fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
         ${stopsBlock(p)}
@@ -476,8 +476,8 @@
       </article>
       ${places.length > 1 ? `
       <nav class="reader-nav" aria-label="More stories">
-        <button type="button" data-go="${prev.index}"><span class="mono">← Previous</span><span>${escapeHtml(prev.name)}</span></button>
-        <button type="button" data-go="${next.index}"><span class="mono">Next →</span><span>${escapeHtml(next.name)}</span></button>
+        <button type="button" data-go="${prev.index}"><span class="mono">${escapeHtml(tr("← Previous"))}</span><span>${escapeHtml(prev.name)}</span></button>
+        <button type="button" data-go="${next.index}"><span class="mono">${escapeHtml(tr("Next →"))}</span><span>${escapeHtml(next.name)}</span></button>
       </nav>` : ""}`;
 
     wireInsta(p);
@@ -501,11 +501,11 @@
     if (!p.stops.length) return "";
     return `
       <section class="reader-section" aria-labelledby="ports-title">
-        <p class="eyebrow" id="ports-title">${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports of call"}</p>
+        <p class="eyebrow" id="ports-title">${escapeHtml(tr(p.type === "roadtrip" ? "{n} stops" : "{n} ports of call", { n: p.stops.length }))}</p>
         <ol class="reader-ports">${p.stops.map((s, i) => `
           <li><a href="stories/${p.slug}/#${s.slug}"><span class="reader-port-n mono">${String(i + 1).padStart(2, "0")}</span><span><strong>${escapeHtml(s.name)}</strong><span class="mono">${escapeHtml(s.country)}${s.year ? ` · ${s.year}` : ""}</span></span></a></li>`).join("")}
         </ol>
-        <a class="button reader-voyage" href="stories/${p.slug}/">${p.type === "roadtrip" ? "Open the whole road trip" : "Open the full voyage"} ${icon("arrow")}</a>
+        <a class="button reader-voyage" href="stories/${p.slug}/">${escapeHtml(tr(p.type === "roadtrip" ? "Open the whole road trip" : "Open the full voyage"))} ${icon("arrow")}</a>
       </section>`;
   }
 
@@ -517,12 +517,12 @@
     return `
       ${recs.length ? `
       <section class="reader-section" aria-labelledby="recs-title">
-        <p class="eyebrow" id="recs-title">What I recommend</p>
+        <p class="eyebrow" id="recs-title">${escapeHtml(tr("What I recommend"))}</p>
         <ul class="recs">${recs.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
       </section>` : ""}
       ${foods.length ? `
       <section class="reader-section" aria-labelledby="foods-title">
-        <p class="eyebrow" id="foods-title">My top ${foods.length} foods</p>
+        <p class="eyebrow" id="foods-title">${escapeHtml(tr("My top {n} foods", { n: foods.length }))}</p>
         <ol class="foods">${foods.map((f, n) => `<li><span class="food-rank">${n + 1}</span><span><strong>${escapeHtml(f.name)}</strong>${f.note ? `<span>${escapeHtml(f.note)}</span>` : ""}</span></li>`).join("")}</ol>
       </section>` : ""}`;
   }
@@ -530,14 +530,14 @@
   /* ---------------- Karte am Ende jedes Berichts ---------------- */
   const insta = (profile.socials || []).find((s) => s.network === "instagram" && s.url);
   function ctaBlock(p) {
-    const mail = `mailto:${profile.email}?subject=${encodeURIComponent(`Tip for ${p.name}`)}`;
+    const mail = `mailto:${profile.email}?subject=${encodeURIComponent(tr("Tip for {place}", { place: p.name }))}`;
     return `
       <aside class="story-cta" aria-label="Stay in touch">
-        <p class="story-cta-title">Liked this postcard?</p>
-        <p>New trips show up on Instagram first. Been to ${escapeHtml(p.name)} yourself? Send me your best tip.</p>
+        <p class="story-cta-title">${escapeHtml(tr("Liked this postcard?"))}</p>
+        <p>${escapeHtml(tr("New trips show up on Instagram first."))} ${escapeHtml(tr("Been to {place} yourself? Send me your best tip.", { place: p.name }))}</p>
         <div class="story-cta-actions">
-          ${insta ? `<a class="button" href="${escapeHtml(insta.url)}" target="_blank" rel="noopener">${icon("instagram")} Follow ${escapeHtml(insta.handle || "on Instagram")}</a>` : ""}
-          <a class="button button-ghost" href="${escapeHtml(mail)}">${icon("mail")} Email me a tip</a>
+          ${insta ? `<a class="button" href="${escapeHtml(insta.url)}" target="_blank" rel="noopener">${icon("instagram")} ${escapeHtml(insta.handle ? tr("Follow {handle}", { handle: insta.handle }) : tr("On Instagram"))}</a>` : ""}
+          <a class="button button-ghost" href="${escapeHtml(mail)}">${icon("mail")} ${escapeHtml(tr("Email me a tip"))}</a>
         </div>
       </aside>`;
   }
@@ -563,10 +563,10 @@
       <figure class="insta-post">
         ${i.place ? `<figcaption class="mono">${escapeHtml(i.place)}${i.year ? ` · ${escapeHtml(String(i.year))}` : ""}</figcaption>` : ""}
         <div class="insta-frame is-loading">
-          <div class="insta-loader" role="status"><span class="insta-spinner" aria-hidden="true"></span><span class="mono">Loading post</span></div>
-          <iframe src="${escapeHtml(i.url)}embed/" title="Instagram post${i.place ? ` from ${escapeHtml(i.place)}` : ""}" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
+          <div class="insta-loader" role="status"><span class="insta-spinner" aria-hidden="true"></span><span class="mono">${escapeHtml(tr("Loading post"))}</span></div>
+          <iframe src="${escapeHtml(i.url)}embed/" title="${escapeHtml(i.place ? tr("Instagram post from {place}", { place: i.place }) : tr("Instagram post"))}" loading="lazy" scrolling="no" allowtransparency="true"></iframe>
         </div>
-        <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
+        <a class="insta-open mono" href="${escapeHtml(i.url)}" target="_blank" rel="noopener">${escapeHtml(tr("Open on Instagram ↗"))}</a>
       </figure>`).join("");
   // Datenschutz: Posts laden erst nach einem Klick (dann gilt das für den Rest des Besuchs).
   let instaOK = false;
@@ -575,25 +575,25 @@
     const items = instaItems(p);
     if (!items.length) return "";
     if (!instaOK) return `
-      <section class="reader-insta" aria-label="On Instagram">
-        <p class="eyebrow">On Instagram</p>
+      <section class="reader-insta" aria-label="${escapeHtml(tr("On Instagram"))}">
+        <p class="eyebrow">${escapeHtml(tr("On Instagram"))}</p>
         <div class="insta-consent">
-          <p>${items.length === 1 ? "There is an Instagram post" : `There are ${items.length} Instagram posts`} for this story. They load from Instagram, which shares your IP address with Meta. <a href="privacy.html">Privacy</a></p>
+          <p>${escapeHtml(items.length === 1 ? tr("There is an Instagram post for this story.") : tr("There are {n} Instagram posts for this story.", { n: items.length }))} ${escapeHtml(tr("They load from Instagram, which shares your IP address with Meta."))} <a href="privacy.html">${escapeHtml(tr("Privacy"))}</a></p>
           <div class="insta-consent-actions">
-            <button type="button" class="button" data-insta-load>Show ${items.length === 1 ? "post" : `${items.length} posts`}</button>
-            <a class="insta-open mono" href="${escapeHtml(items[0].url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
+            <button type="button" class="button" data-insta-load>${escapeHtml(items.length === 1 ? tr("Show post") : tr("Show {n} posts", { n: items.length }))}</button>
+            <a class="insta-open mono" href="${escapeHtml(items[0].url)}" target="_blank" rel="noopener">${escapeHtml(tr("Open on Instagram ↗"))}</a>
           </div>
         </div>
       </section>`;
     const places = [...new Set(items.map((i) => i.place).filter(Boolean))];
     const filter = places.length > 1 ? `
-        <div class="insta-filter" role="group" aria-label="Choose a place">
-          <button type="button" class="insta-chip is-on" data-insta-place="" aria-pressed="true">All <span>${items.length}</span></button>
+        <div class="insta-filter" role="group" aria-label="${escapeHtml(tr("Choose a place"))}">
+          <button type="button" class="insta-chip is-on" data-insta-place="" aria-pressed="true">${escapeHtml(tr("All"))} <span>${items.length}</span></button>
           ${places.map((pl) => `<button type="button" class="insta-chip" data-insta-place="${escapeHtml(pl)}" aria-pressed="false">${escapeHtml(pl)} <span>${items.filter((i) => i.place === pl).length}</span></button>`).join("")}
         </div>` : "";
     return `
-      <section class="reader-insta" aria-label="On Instagram">
-        <p class="eyebrow">On Instagram</p>
+      <section class="reader-insta" aria-label="${escapeHtml(tr("On Instagram"))}">
+        <p class="eyebrow">${escapeHtml(tr("On Instagram"))}</p>
         ${filter}
         <div class="insta-list">${instaPosts(items)}</div>
       </section>`;
@@ -682,34 +682,50 @@
   /* ---------------- Journal ---------------- */
   // Startseite: angeheftete Orte (pinned) + die neuesten 5. Alle anderen stehen auf journal.html.
   const LATEST = 5;
-  const highlights = places.filter((p) => p.highlight);
+  // Highlights (Feld "highlight": 1, 2, 3 …) in dieser Reihenfolge ganz oben
+  const highlights = places.filter((p) => p.highlight).sort((a, b) => Number(a.highlight) - Number(b.highlight));
   const pinned = places.filter((p) => p.pinned && !p.highlight);
   const featured = [...pinned, ...places.filter((p) => !p.pinned && !p.highlight).slice(0, LATEST)];
-  const PIN_LABEL = { home: "My home", heart: "My home country", ship: "Highlight", car: "Road trip" };
+  const PIN_LABEL = { home: tr("My home"), heart: tr("My home country"), ship: tr("Highlight"), car: tr("Road trip"), bus: tr("Road trip") };
   // Highlight-Karte: Mini-Ozean mit Schiff (Wellen laufen nahtlos über 2880 Einheiten)
   const wave = (period, amp, base, h) => {
     let d = `M0 ${base}`;
     for (let x = 0; x < 2880; x += period) d += ` Q${x + period / 4} ${base - amp} ${x + period / 2} ${base} T${x + period} ${base}`;
     return `${d} V${h} H0Z`;
   };
+  // Kiefernwald als Zickzack-Silhouette (nahtlos über 2880 Einheiten)
+  const pines = () => {
+    const H = [26, 38, 30, 44, 24, 36, 48, 28, 40, 32, 46, 30];
+    let d = "M0 100V70", x = 0;
+    for (let k = 0; x < 2880; k++) { const h = H[k % H.length], w = 10 + (h % 7); d += `L${x + w} ${70 - h}L${x + 2 * w} 70`; x += 2 * w; }
+    return `${d}V100Z`;
+  };
   const highlightCard = (p) => {
     const countries = new Set(p.stops.map((s) => s.country)).size;
-    const meta = [p.stops.length ? `${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports"}` : "", countries ? `${countries} countries` : "", p.date].filter(Boolean).join(" · ");
+    const meta = [p.stops.length ? tr(p.type === "roadtrip" ? "{n} stops" : "{n} ports", { n: p.stops.length }) : "", countries ? tr("{n} countries", { n: countries }) : "", p.date].filter(Boolean).join(" · ");
+    const road = p.type === "roadtrip";
+    const vehicle = (window.VEHICLES || {})[p.vehicle || "car"];
+    const scene = road ? `
+        <span class="highlight-sea is-road" aria-hidden="true">
+          <span class="highlight-sun"></span>
+          <svg class="hl-wave hills" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${p.scene === "nordic" ? pines() : wave(720, 16, 34, 100)}"/></svg>
+          <span class="hl-road"><span class="hl-road-line"></span></span>
+          ${vehicle ? `<svg class="hl-vehicle is-${p.vehicle || "car"}" viewBox="0 0 640 210">${vehicle.svg}</svg>` : ""}
+        </span>` : "";
     return `
-      <li class="highlight-item" data-reveal><a class="highlight" href="stories/${p.slug}/">
+      <li class="highlight-item" data-reveal><a class="highlight${road ? " is-road" : ""}${p.scene ? ` is-${p.scene}` : ""}" href="stories/${p.slug}/">${scene || `
         <span class="highlight-sea" aria-hidden="true">
           <span class="highlight-sun"></span>
           <svg class="hl-wave w1" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(480, 8, 30, 100)}"/></svg>
           <svg class="hl-ship" viewBox="0 0 640 200"><path class="hs-funnel" d="M236 64 244 30h40l-4 34z"/><rect class="hs-deck" x="150" y="60" width="290" height="22" rx="6"/><rect class="hs-deck" x="110" y="80" width="392" height="24" rx="6"/><rect class="hs-deck" x="80" y="102" width="462" height="26" rx="6"/><path class="hs-win" d="M170 71h255M126 92h362M98 115h428"/><path class="hs-hull" d="M28 126h586l-42 60q-4 6-12 6H86q-12 0-20-10z"/><path class="hs-stripe" d="M35 137h571l-6 8H41z"/><path class="hs-keel" d="M52 170h536l-16 16q-4 6-12 6H86q-12 0-20-10z"/></svg>
           <svg class="hl-wave w2" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(360, 10, 46, 100)}"/></svg>
           <svg class="hl-wave w3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path d="${wave(288, 8, 64, 100)}"/></svg>
-        </span>
+        </span>`}
         <span class="highlight-text">
-          <span class="highlight-badge mono">${markerIcon(p.marker)} Highlight</span>
+          <span class="highlight-badge mono">${markerIcon(p.marker)} ${escapeHtml(tr(road ? "Road trip" : p.type === "cruise" ? "Cruise" : "Highlight"))}</span>
           <span class="highlight-title">${escapeHtml(p.title)}</span>
           <span class="highlight-meta mono">${escapeHtml(meta)}</span>
-          ${p.excerpt ? `<span class="highlight-excerpt">${escapeHtml(p.excerpt)}</span>` : ""}
-          <span class="button highlight-cta">${p.type === "cruise" ? "Set sail" : p.type === "roadtrip" ? "Hit the road" : "Read the story"} ${icon("arrow")}</span>
+          <span class="button highlight-cta">${escapeHtml(tr(p.type === "cruise" ? "Set sail" : p.type === "roadtrip" ? "Hit the road" : "Read the story"))} ${icon("arrow")}</span>
         </span>
       </a></li>`;
   };
@@ -726,7 +742,7 @@
       </a></li>`)
     .join("");
   const allBtn = $("#all-stories");
-  if (places.length > featured.length + highlights.length) allBtn.innerHTML = `All ${places.length} stories ${icon("arrow")}`;
+  if (places.length > featured.length + highlights.length) allBtn.innerHTML = `${escapeHtml(tr("All {n} stories", { n: places.length }))} ${icon("arrow")}`;
   else allBtn.hidden = true;
 
   // Echte Links (für Suchmaschinen und "In neuem Tab öffnen"); ein normaler Klick öffnet den Bericht hier
@@ -765,7 +781,7 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t === "dark" ? "#0e0a0c" : "#fbf8f9");
     themeBtn.innerHTML = icon(t === "dark" ? "sun" : "moon");
-    themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.setAttribute("aria-label", tr(t === "dark" ? "Switch to light mode" : "Switch to dark mode"));
   }
   applyTheme(getTheme());
   themeBtn.addEventListener("click", () => {
@@ -797,6 +813,27 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
   });
+
+  /* ---------------- Kontakt: "Let's talk about …" mit wechselnden Wörtern ---------------- */
+  // Die Wörter stehen in index.html im Attribut data-rotate
+  const rotator = $("[data-rotate]");
+  if (rotator && !reduceMotion.matches) {
+    let words = [];
+    try { words = JSON.parse(rotator.dataset.rotate); } catch (e) { /* ignorieren */ }
+    let n = 0;
+    const next = () => {
+      if (document.hidden || words.length < 2) return;
+      rotator.classList.add("is-out");
+      setTimeout(() => {
+        n = (n + 1) % words.length;
+        rotator.textContent = words[n];
+        rotator.classList.remove("is-out");
+        rotator.classList.add("is-in");
+        requestAnimationFrame(() => requestAnimationFrame(() => rotator.classList.remove("is-in")));
+      }, 380);
+    };
+    setInterval(next, 2600);
+  }
 
   /* ---------------- Scroll-Einblendung ---------------- */
   const revealEls = document.querySelectorAll("[data-reveal]");

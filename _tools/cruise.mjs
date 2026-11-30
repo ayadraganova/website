@@ -1,7 +1,7 @@
 // Vorlage für Reisen mit mehreren Stopps (places.js: type: "cruise" oder "roadtrip", stops: [...]).
 // Wird von build.mjs benutzt. Animationen und Scroll-Logik: /cruise.css und /cruise.js
 
-const V = "20261204"; // Versionsstempel für cruise.css / cruise.js
+const V = "20261212"; // Versionsstempel für cruise.css / cruise.js
 
 // Linien-Icons für die Hafen-Karten (64er Raster)
 const PORT_ICONS = {
@@ -21,6 +21,7 @@ const PORT_ICONS = {
   column: '<path d="M10 14h44M14 20h36M12 58h40M16 52h32"/><path d="M20 20v32M28 20v32M36 20v32M44 20v32"/><path d="M10 14l22-8 22 8"/>',
   tower: '<path d="M18 58V22h28v36M14 22h36M14 22v-6h6v4h6v-4h6v4h6v-4h6v4h6v6"/><path d="M28 58V46a4 4 0 0 1 8 0v12M26 32h4M34 32h4"/>',
   cezve: '<path d="M14 26h24l-3 24a6 6 0 0 1-6 5h-6a6 6 0 0 1-6-5z"/><path d="M38 30h18"/><path d="M12 26c0-3 2-4 4-4h20c2 0 4 1 4 4"/><path class="port-steam" d="M22 18c-3-4 3-6 0-10M30 18c-3-4 3-6 0-10"/>',
+  dome: '<path d="M32 6v7"/><path d="M21 26a11 11 0 0 1 22 0"/><path d="M17 26h30M19 31h26"/><path d="M22 31v17M28 31v17M36 31v17M42 31v17"/><path d="M14 48h36M10 56h44"/>',
   fortress: '<path d="M6 58V30h10v-6h6v6h20v-6h6v6h10v28"/><path d="M6 30v-6h4v6M54 30v-6h4v6"/><path d="M28 58V46a4 4 0 0 1 8 0v12M14 40h4M46 40h4"/>'
 };
 
@@ -54,20 +55,8 @@ const SHIP = `
   <path class="ship-portholes" d="M84 158h470"/>
   <path class="ship-keel" d="M52 170h536l-16 16q-4 6-12 6H86q-12 0-20-10z"/>`;
 
-// Auto von der Seite (Front rechts), mit Koffer auf dem Dach
-const CAR = `
-  <path class="car-beam" d="M588 124 780 92v76z"/>
-  <g class="car-puffs" aria-hidden="true"><circle cx="52" cy="156" r="7"/><circle cx="52" cy="156" r="7"/><circle cx="52" cy="156" r="7"/></g>
-  <rect class="car-rack" x="250" y="44" width="130" height="8" rx="4"/>
-  <rect class="car-bag" x="262" y="20" width="60" height="26" rx="5"/><rect class="car-bag2" x="326" y="26" width="44" height="20" rx="5"/>
-  <path class="car-strap" d="M292 20v26M348 26v20"/>
-  <path class="car-body" d="M60 150q0-30 30-38l100-12q40-44 110-44h100q50 2 90 44l70 10q30 6 32 30v18q0 8-8 8H68q-8 0-8-8z"/>
-  <path class="car-glass" d="M214 100q30-28 86-30h40v30zM352 70h48q40 2 70 30H352z"/>
-  <path class="car-trim" d="M70 132h515M346 100v62"/>
-  <circle class="car-head" cx="582" cy="128" r="9"/><rect class="car-tail" x="60" y="122" width="10" height="14" rx="3"/>
-  <rect class="car-bumper" x="56" y="156" width="540" height="12" rx="6"/>
-  <g class="car-wheel" transform="translate(170 166)"><circle class="car-tyre" r="34"/><circle class="car-rim" r="18"/><path class="car-spokes" d="M-18 0h36M0-18v36M-12.7-12.7l25.4 25.4M12.7-12.7l-25.4 25.4"/></g>
-  <g class="car-wheel" transform="translate(484 166)"><circle class="car-tyre" r="34"/><circle class="car-rim" r="18"/><path class="car-spokes" d="M-18 0h36M0-18v36M-12.7-12.7l25.4 25.4M12.7-12.7l-25.4 25.4"/></g>`;
+// Auto und Bus kommen aus /vehicles.js (gemeinsam mit der Startseite), siehe h.VEHICLES
+
 
 // Berge (gezackt) und Bäume, nahtlos über 2880 Einheiten
 const peaks = (period, amp, base, h, seed) => {
@@ -86,26 +75,66 @@ const trees = (base) => [0, 1440].map((o) => TREES.map(([x, sc]) => {
   return `<path d="M${X} ${base - hgt}L${X + w} ${base - 12}H${X - w}Z"/><rect x="${X - 3}" y="${base - 14}" width="6" height="14"/>`;
 }).join("")).join("");
 
+
+// ---------- Nordische Szene (scene: "nordic"): Altstadt mit Turmspitzen, Kiefernwald, Herbstbäume ----------
+// Altstadt-Silhouette wie in Tallinn oder Riga: Giebelhäuser, Kirchtürme mit spitzen Helmen, eine Kuppel
+const SKY_ITEMS = [["h", 46, 40], ["h", 38, 52], ["s", 20, 70, 70], ["h", 52, 36], ["f", 40, 48], ["h", 34, 44], ["d", 44, 54], ["h", 40, 38],
+  ["h", 48, 50], ["s", 16, 60, 96], ["h", 44, 34], ["h", 36, 46], ["f", 54, 40], ["h", 42, 52], ["s", 24, 84, 54], ["h", 50, 38], ["h", 38, 44]];
+const skyline = (base) => {
+  const total = SKY_ITEMS.reduce((a, it) => a + it[1], 0), k = 1440 / total;
+  const half = (off) => {
+    let x = off, pts = [];
+    for (const [t, w0, h, sp = 0] of SKY_ITEMS) {
+      const w = w0 * k, y = base - h;
+      if (t === "h") pts.push([x, y], [x + w / 2, y - w * 0.42], [x + w, y]);
+      else if (t === "f") pts.push([x, y], [x + w, y]);
+      else if (t === "s") pts.push([x, y], [x + w * 0.18, y], [x + w / 2, y - sp], [x + w * 0.82, y], [x + w, y]);
+      else if (t === "d") { pts.push([x, y]); for (let i = 0; i <= 8; i++) { const a = Math.PI - (i / 8) * Math.PI; pts.push([x + w / 2 + Math.cos(a) * w / 2, y - Math.sin(a) * w / 2]); if (i === 4) pts.push([x + w / 2, y - w / 2 - 14], [x + w / 2 + 1, y - w / 2]); } pts.push([x + w, y]); }
+      x += w;
+    }
+    return pts;
+  };
+  const pts = [...half(0), ...half(1440)];
+  return `M0 ${base}` + pts.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join("") + `L2880 ${base}V200H0Z`;
+};
+// Kiefern als Zickzack
+const pinesPath = (base, h0) => {
+  const H = [26, 38, 30, 44, 24, 36, 48, 28, 40, 32, 46, 30, 42, 34];
+  let d = `M0 200V${base}`, x = 0;
+  for (let i = 0; x < 2880; i++) { const h = H[i % H.length] * h0, w = 11 + (H[i % H.length] % 7); d += `L${(x + w).toFixed(1)} ${(base - h).toFixed(1)}L${(x + 2 * w).toFixed(1)} ${base}`; x += 2 * w; }
+  return `${d}V200Z`;
+};
+// Laubbäume in Herbstfarben (vier Farbgruppen), nahtlos über 2880 Einheiten
+const AUTUMN = [[40, 30, 0], [120, 24, 1], [205, 34, 2], [290, 26, 3], [360, 30, 1], [450, 22, 0], [520, 32, 2], [610, 26, 3], [690, 30, 0], [780, 24, 2], [860, 34, 1], [950, 26, 3], [1030, 30, 0], [1110, 22, 2], [1190, 32, 1], [1280, 26, 3], [1360, 28, 0]];
+const autumnTrees = (base) => [0, 1, 2, 3].map((c) => `<g class="leaf-c${c}">${[0, 1440].map((o) => AUTUMN.filter((t) => t[2] === c).map(([x, r]) =>
+  `<circle cx="${x + o}" cy="${base - 14 - r}" r="${r}"/><circle cx="${x + o - r * 0.55}" cy="${base - 8 - r * 0.7}" r="${r * 0.7}"/><circle cx="${x + o + r * 0.6}" cy="${base - 8 - r * 0.65}" r="${r * 0.65}"/>`).join("")).join("")}</g>`).join("")
+  + `<g class="trunks">${[0, 1440].map((o) => AUTUMN.map(([x]) => `<rect x="${x + o - 3}" y="${base - 22}" width="6" height="22"/>`).join("")).join("")}</g>`;
+
 const THEMES = {
   cruise: {
-    unit: "Port", units: "ports", stamp: "PORT OF CALL", cue: "Set sail", tips: "My first-cruise tips",
+    unit: "Port {n} of {total}", units: "{n} ports", unitsTitle: "Ports", stamp: "PORT OF CALL", cue: "Set sail", tips: "My first-cruise tips",
     cta: "Liked this voyage?", ctaText: "Been on a Caribbean cruise yourself? Send me your best tip.", mail: "Tip for my next cruise",
-    end: (p) => `⚓ ${p.stops.length} ports later: back home, already planning the next one.`, em: /(cruise)/i, dist: "km port to port"
+    end: (p, t) => t("⚓ {n} ports later: back home, already planning the next one.", { n: p.stops.length }), em: /(cruise|Kreuzfahrt|круиз|邮轮)/i, dist: "km port to port", section: "Ports of call"
   },
   roadtrip: {
-    unit: "Stop", units: "stops", stamp: "ROAD TRIP", cue: "Hit the road", tips: "My road-trip tips",
-    cta: "Liked this road trip?", ctaText: "Driven through the Balkans yourself? Send me your best tip.", mail: "Tip for my next road trip",
-    end: (p) => `🚗 ${p.stops.length} stops later: back in ${p.stops[0].name}, already planning the next one.`, em: /(road trip)/i, dist: "km, straight line"
+    unit: "Stop {n} of {total}", units: "{n} stops", unitsTitle: "Stops", stamp: "ROAD TRIP", cue: "Hit the road", tips: "My road-trip tips",
+    cta: "Liked this road trip?", ctaText: "Done this road trip yourself? Send me your best tip.", mail: "Tip for my next road trip",
+    end: (p, t) => p.loop
+      ? t("🚗 {n} stops later: back in {place}, already planning the next one.", { n: p.stops.length, place: p.stops[0].name })
+      : t("🚗 {n} stops later: road trip done, already planning the next one.", { n: p.stops.length }),
+    em: /(road trip|Roadtrip|с кола|自驾游)/i, dist: "km, straight line", section: "Stops"
   }
 };
 
 export function cruisePageFactory(h) {
-  const { SITE, d3, world, findCountry, esc, json, places, profile, header, footer, THEME_SCRIPT, icon, insta, distance } = h;
+  const { SITE, d3, world, findCountry, esc, json, icon, distance, pageHead, header, footer, scripts } = h;
 
   const anchorOf = (s) => (s.route ? [s.route[1], s.route[0]] : [s.lng, s.lat]);
+  const vehicleOf = (p) => h.VEHICLES[p.vehicle] || h.VEHICLES.car;
 
-  // Routenkarte: Länder, Route als Etappen (eine <path> pro Etappe), Häfen, Schiff
-  function voyageMap(p) {
+  // Routenkarte: Länder, Route als Etappen (eine <path> pro Etappe), Häfen, Schiff bzw. Auto
+  function voyageMap(p, L) {
+    const { t } = L, T = THEMES[p.type] || THEMES.cruise;
     const W = 720, H = 620, stops = p.stops;
     const coords = stops.flatMap((s) => [[s.lng, s.lat], anchorOf(s)]);
     const [lx0, lx1] = d3.extent(coords, (c) => c[0]), [ly0, ly1] = d3.extent(coords, (c) => c[1]);
@@ -130,34 +159,38 @@ export function cruisePageFactory(h) {
       return `M${f(a[0])} ${f(a[1])}Q${f(cx)} ${f(cy)} ${f(b[0])} ${f(b[1])}`;
     });
     const LABEL = { r: [14, 4, "start"], l: [-14, 4, "end"], t: [0, -14, "middle"], b: [0, 22, "middle"] };
+    const countries = new Set(stops.map((s) => s.country)).size;
+    // Verkehrsmittel pro Etappe: Fähre, wenn der Zielstopp by: "ferry" hat
+    const modes = legs.map((_, i) => ((stops[i + 1] || stops[0]).by === "ferry" ? "ferry" : "road"));
+    const hasFerry = p.type === "roadtrip" && modes.includes("ferry");
+    const SHIP_TOP = `<path d="M15 0 6-6H-11q-4 0-4 4v4q0 4 4 4H6z"/><path class="route-ship-deck" d="M-9-2.5H4M-9 2.5H4"/>`;
     return `
         <figure class="route-map" aria-labelledby="route-caption">
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Route map of the cruise: ${esc(stops.map((s) => s.name).join(", "))}">
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t("Route map of the trip: {list}", { list: stops.map((s) => s.name).join(", ") }))}">
             <defs><pattern id="sea-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" class="sea-dot"/></pattern></defs>
             <rect class="route-sea" width="${W}" height="${H}"/>
             <rect width="${W}" height="${H}" fill="url(#sea-dots)"/>
             ${land.map((x) => `<path class="${x.cls}" d="${x.d}"/>`).join("")}
-            <g class="route-legs">${legs.map((d, i) => `<path class="route-leg-bg" d="${d}"/><path class="route-leg" data-leg="${i}" d="${d}"/>`).join("")}</g>
+            <g class="route-legs">${legs.map((d, i) => `<path class="route-leg-bg${modes[i] === "ferry" ? " is-ferry" : ""}" d="${d}"/><path class="route-leg${modes[i] === "ferry" ? " is-ferry" : ""}" data-leg="${i}" data-mode="${modes[i]}" d="${d}"/>`).join("")}</g>
             ${stops.map((s, i) => (Math.hypot(P[i][0] - A[i][0], P[i][1] - A[i][1]) > 6 ? `<path class="route-tether" d="M${f(A[i][0])} ${f(A[i][1])}L${f(P[i][0])} ${f(P[i][1])}"/>` : "")).join("")}
             ${stops.map((s, i) => {
               const [lx, ly, anchor] = LABEL[s.label || "r"] || LABEL.r;
               return `<g class="route-port" data-port="${i}" transform="translate(${f(P[i][0])} ${f(P[i][1])})"><circle class="route-port-halo" r="15"/><circle class="route-port-dot" r="10"/><text class="route-port-num" dy=".35em">${i + 1}</text><text class="route-port-name" x="${lx}" y="${ly}" text-anchor="${anchor}">${esc(s.name)}</text></g>`;
             }).join("")}
-            <g class="route-ship" transform="translate(${f(A[0][0])} ${f(A[0][1])})"><g class="route-ship-rot">${p.type === "roadtrip"
-              ? `<path d="M13-6q3 0 3 3v6q0 3-3 3H-12q-3 0-3-3v-6q0-3 3-3z"/><path class="route-ship-deck" d="M5-4v8M-8-4v8"/>`
-              : `<path d="M15 0 6-6H-11q-4 0-4 4v4q0 4 4 4H6z"/><path class="route-ship-deck" d="M-9-2.5H4M-9 2.5H4"/>`}</g></g>
+            <g class="route-ship" transform="translate(${f(A[0][0])} ${f(A[0][1])})"><g class="route-ship-rot">${p.type !== "roadtrip" ? SHIP_TOP
+              : hasFerry ? `<g class="rs-road">${vehicleOf(p).top}</g><g class="rs-ferry">${SHIP_TOP}</g>` : vehicleOf(p).top}</g></g>
           </svg>
-          <figcaption id="route-caption" class="mono"><span>${stops.length} ${(THEMES[p.type] || THEMES.cruise).units} · ${new Set(stops.map((s) => s.country)).size} countries</span><a href="/#${p.slug}">Open on the big map →</a></figcaption>
+          <figcaption id="route-caption" class="mono"><span>${esc(t(T.units, { n: stops.length }))} · ${esc(t("{n} countries", { n: countries }))}</span><a href="${L.base}#${p.slug}">${esc(t("Open on the big map →"))}</a></figcaption>
         </figure>`;
   }
 
-  function portCard(p, s, i) {
-    const T = THEMES[p.type] || THEMES.cruise;
+  function portCard(p, s, i, L, places) {
+    const { t } = L, T = THEMES[p.type] || THEMES.cruise;
     const n = String(i + 1).padStart(2, "0");
     const [c1, c2] = s.colors || PALETTE[i % PALETTE.length];
     const recs = (s.recommend || []).filter(Boolean);
     const foods = (s.foods || []).map((x) => (typeof x === "string" ? { name: x } : x)).filter((x) => x && x.name).slice(0, 3);
-    const ring = `${T.stamp} · ${s.name.toUpperCase()} · ${s.year || ""} · `;
+    const ring = `${t(T.stamp)} · ${s.name.toUpperCase()} · ${s.year || ""} · `;
     const own = s.story && places.find((q) => q.slug === s.story);
     return `
         <li class="port" id="${esc(s.slug)}" data-port="${i}">
@@ -170,25 +203,28 @@ export function cruisePageFactory(h) {
               <svg class="port-waves" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true"><path d="${wave(360, 14, 60, 120)}"/><path d="${wave(480, 10, 78, 120)}"/></svg>
             </div>
             <div class="port-body">
-              <p class="port-kicker mono">${T.unit} ${n} of ${String(p.stops.length).padStart(2, "0")} · ${esc(s.country)}${s.year ? ` · ${s.year}` : ""}</p>
+              ${s.by === "ferry" && i > 0 ? `<p class="port-by mono">⛴ ${esc(t("Ferry from {place}", { place: p.stops[i - 1].name }))}</p>` : ""}
+              <p class="port-kicker mono">${esc(t(T.unit, { n, total: String(p.stops.length).padStart(2, "0") }))} · ${esc(s.country)}${s.year ? ` · ${s.year}` : ""}</p>
               <h2 id="port-${i}-title">${esc(s.name)}</h2>
-              ${s.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("")}
+              ${s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("")}
               ${recs.length || foods.length ? `
               <div class="port-extras">
-                ${recs.length ? `<div><h3 class="port-sub mono">Tips</h3><ul class="port-recs">${recs.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
-                ${foods.length ? `<div><h3 class="port-sub mono">What I ate</h3><ul class="port-foods">${foods.map((x) => `<li><strong>${esc(x.name)}</strong>${x.note ? `<span>${esc(x.note)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
+                ${recs.length ? `<div><h3 class="port-sub mono">${esc(t("Tips"))}</h3><ul class="port-recs">${recs.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
+                ${foods.length ? `<div><h3 class="port-sub mono">${esc(t("What I ate"))}</h3><ul class="port-foods">${foods.map((x) => `<li><strong>${esc(x.name)}</strong>${x.note ? `<span>${esc(x.note)}</span>` : ""}</li>`).join("")}</ul></div>` : ""}
               </div>` : ""}
-              ${own ? `<a class="port-insta mono" href="/stories/${own.slug}/">→ My ${esc(own.date)} story from ${esc(own.name)}</a><br>` : ""}
-              ${s.insta.length ? `<a class="port-insta mono" href="${esc(s.insta[0])}" target="_blank" rel="noopener">${icon("instagram")} ${esc(s.name)} on Instagram ↗</a>` : ""}
+              ${own ? `<a class="port-insta mono" href="${L.base}stories/${own.slug}/">${esc(t("→ My {date} story from {place}", { date: own.date, place: own.name }))}</a><br>` : ""}
+              ${s.insta.length ? `<a class="port-insta mono" href="${esc(s.insta[0])}" target="_blank" rel="noopener">${icon("instagram")} ${esc(t("{place} on Instagram ↗", { place: s.name }))}</a>` : ""}
             </div>
           </article>
         </li>`;
   }
 
-  return function cruisePage(p) {
-    const T = THEMES[p.type] || THEMES.cruise;
+  return function cruisePage(p, L, places, alt) {
+    const { t } = L, T = THEMES[p.type] || THEMES.cruise;
     const road = p.type === "roadtrip";
-    const url = `${SITE}/stories/${p.slug}/`;
+    const nordic = road && p.scene === "nordic";
+    const pathPart = `stories/${p.slug}/`;
+    const url = `${SITE}${L.base}${pathPart}`;
     const stops = p.stops;
     const prev = places[(p.index - 1 + places.length) % places.length];
     const next = places[(p.index + 1) % places.length];
@@ -198,22 +234,22 @@ export function cruisePageFactory(h) {
     const km = Math.round(seq.slice(1).reduce((sum, s, i) => sum + d3.geoDistance(anchorOf(seq[i]), anchorOf(s)) * 6371, 0) / 100) * 100;
     const years = [...new Set(stops.map((s) => s.year).filter(Boolean))];
     const countries = new Set(stops.map((s) => s.country)).size;
-    const mail = `mailto:${profile.email}?subject=${encodeURIComponent(T.mail)}`;
+    const mail = `mailto:${h.profile.email}?subject=${encodeURIComponent(t(T.mail))}`;
     const ld = {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "BlogPosting", "@id": `${url}#story`, headline: p.title, name: p.seoTitle.replace(/ – Aya Draganova$/, ""),
-          description: p.description, url, mainEntityOfPage: url, inLanguage: "en", image: `${SITE}/${p.image || p.thumb || "images/og.png"}`,
-          author: { "@type": "Person", "@id": `${SITE}/#aya`, name: profile.name, url: `${SITE}/` },
-          publisher: { "@type": "Person", "@id": `${SITE}/#aya`, name: profile.name, url: `${SITE}/` },
+          description: p.description, url, mainEntityOfPage: url, inLanguage: L.htmlLang, image: `${SITE}/${p.image || p.thumb || "images/og.png"}`,
+          author: { "@type": "Person", "@id": `${SITE}/#aya`, name: h.profile.name, url: `${SITE}/` },
+          publisher: { "@type": "Person", "@id": `${SITE}/#aya`, name: h.profile.name, url: `${SITE}/` },
           contentLocation: stops.map((s) => ({ "@type": "Place", name: `${s.name}, ${s.country}`, geo: { "@type": "GeoCoordinates", latitude: s.lat, longitude: s.lng } }))
         },
         {
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-            { "@type": "ListItem", position: 2, name: "Journal", item: `${SITE}/journal.html` },
+            { "@type": "ListItem", position: 1, name: t("Home"), item: `${SITE}${L.base}` },
+            { "@type": "ListItem", position: 2, name: t("Journal"), item: `${SITE}${L.base}journal.html` },
             { "@type": "ListItem", position: 3, name: p.name, item: url }
           ]
         }
@@ -221,58 +257,35 @@ export function cruisePageFactory(h) {
     };
     const [lead, ...rest] = p.paragraphs;
     const titleHtml = esc(p.title).replace(T.em, "<em>$1</em>");
+    const locale = L.lang === "en" ? "en" : L.lang;
 
     return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(p.seoTitle)}</title>
-  <meta name="description" content="${esc(p.description)}">
-  <meta name="theme-color" content="#fbf8f9">
-  ${THEME_SCRIPT}
-  <link rel="canonical" href="${url}">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Aya Draganova">
-  <meta property="og:url" content="${url}">
-  <meta property="og:title" content="${esc(p.title)}">
-  <meta property="og:description" content="${esc(p.description)}">
-  <meta property="og:image" content="${SITE}/images/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The world, one place at a time. A travel journal by Aya Draganova.">
-  <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">${json(ld)}</script>
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
-  <link rel="alternate" type="application/rss+xml" title="Aya Draganova – Travel Journal" href="${SITE}/feed.xml">
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261204">
-  <link rel="stylesheet" href="/cruise.css?v=${V}">
-  <script>document.documentElement.classList.add("js");</script>
-</head>
-<body class="cruise${road ? " is-road" : ""}">
-${header()}
+<html lang="${L.htmlLang}">
+${pageHead(L, { title: p.seoTitle, description: p.description, path: pathPart, ogType: "article", ogTitle: p.title, ld, alt, css: [`/cruise.css?v=${V}`] })}
+<body class="cruise${road ? " is-road" : ""}${nordic ? " is-nordic" : ""}">
+${header(L, alt)}
 
   <main id="main">
-    <section class="voyage-hero${road ? " is-road" : ""}" aria-labelledby="voyage-title">
+    <section class="voyage-hero${road ? " is-road" : ""}${nordic ? " is-nordic" : ""}" aria-labelledby="voyage-title">
       <div class="voyage-sky" aria-hidden="true">
         <span class="sky-sun"></span>
         <span class="sky-stars"></span>
         <span class="sky-cloud c1"></span><span class="sky-cloud c2"></span><span class="sky-cloud c3"></span>
+        ${nordic ? `<span class="aurora"><i></i><i></i><i></i></span>` : ""}
         <svg class="sky-gulls" viewBox="0 0 120 40"><path class="gull g1" d="M4 20q6-8 12 0q6-8 12 0"/><path class="gull g2" d="M60 10q5-6 10 0q5-6 10 0"/><path class="gull g3" d="M92 26q4-5 8 0q4-5 8 0"/></svg>
       </div>
 ${road ? `
-      <div class="road-land" aria-hidden="true">
+      <div class="road-land${nordic ? " is-nordic" : ""}" aria-hidden="true">${nordic ? `
+        <svg class="land-layer n1" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${skyline(200)}"/></svg>
+        <svg class="land-layer n2" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${pinesPath(200, 1.6)}"/></svg>
+        <svg class="land-layer n3" viewBox="0 0 2880 120" preserveAspectRatio="none">${autumnTrees(120)}</svg>` : `
         <svg class="land-layer m1" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${peaks(240, 120, 190, 200, 3)}"/></svg>
         <svg class="land-layer m2" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${wave(720, 40, 120, 200)}"/></svg>
-        <svg class="land-layer m3" viewBox="0 0 2880 120" preserveAspectRatio="none"><g>${trees(120)}</g></svg>
+        <svg class="land-layer m3" viewBox="0 0 2880 120" preserveAspectRatio="none"><g>${trees(120)}</g></svg>`}
         <div class="road"><span class="road-line"></span></div>
-        <div class="voyage-car-wrap"><svg class="voyage-car" viewBox="0 0 640 210">${CAR}</svg></div>
+        ${nordic ? `<div class="leaves">${Array.from({ length: 10 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${6 + (i % 4) * 1.7}s;--t:${-(i * 1.3).toFixed(1)}s;--c:${i % 4}"></i>`).join("")}</div>` : ""}
+        <div class="voyage-car-wrap is-${p.vehicle || "car"}"><svg class="voyage-car" viewBox="0 0 640 210">${vehicleOf(p).svg}</svg></div>
       </div>
-
 ` : `
       <div class="voyage-sea" aria-hidden="true">
         <svg class="sea-layer l1" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${wave(480, 10, 40, 200)}"/></svg>
@@ -284,71 +297,60 @@ ${road ? `
         <svg class="sea-layer l3" viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="${wave(288, 12, 80, 200)}"/></svg>
         <span class="sea-glitter"></span>
       </div>
-
 `}
       <div class="voyage-hero-text">
-        <nav class="breadcrumbs mono" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/journal.html">Journal</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span>
+        <nav class="breadcrumbs mono" aria-label="${esc(t("Breadcrumb"))}">
+          <a href="${L.base}">${esc(t("Home"))}</a><span aria-hidden="true">/</span><a href="${L.base}journal.html">${esc(t("Journal"))}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span>
         </nav>
         <p class="eyebrow">${esc(p.name)} · ${years.join(" → ")}</p>
         <h1 id="voyage-title">${titleHtml}</h1>
         ${lead ? `<p class="voyage-lead">${esc(lead)}</p>` : ""}
         <dl class="voyage-stats">
-          <div><dt>${T.units[0].toUpperCase() + T.units.slice(1)}</dt><dd data-count="${stops.length}">${stops.length}</dd></div>
-          <div><dt>Countries</dt><dd data-count="${countries}">${countries}</dd></div>
-          <div><dt>${T.dist}</dt><dd data-count="${km}">≈ ${km.toLocaleString("en")}</dd></div>
+          <div><dt>${esc(t(T.unitsTitle))}</dt><dd>${stops.length}</dd></div>
+          <div><dt>${esc(t("Countries"))}</dt><dd>${countries}</dd></div>
+          <div><dt>${esc(t(T.dist))}</dt><dd>≈ ${km.toLocaleString(locale)}</dd></div>
         </dl>
-        <a class="voyage-cue mono" href="#voyage">${T.cue} <span aria-hidden="true">↓</span></a>
+        <a class="voyage-cue mono" href="#voyage">${esc(t(T.cue))} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
     <div class="voyage-wrap" id="voyage">
-      ${rest.length ? `<div class="voyage-intro reader-body" data-reveal>${rest.map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+      ${rest.length ? `<div class="voyage-intro reader-body" data-reveal>${rest.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
 
-      <section class="voyage-route" aria-label="${road ? "Stops" : "Ports of call"}">
-        <div class="route-sticky">${voyageMap(p)}</div>
-        <ol class="ports">${stops.map((s, i) => portCard(p, s, i)).join("")}
+      <section class="voyage-route" aria-label="${esc(t(T.section))}">
+        <div class="route-sticky">${voyageMap(p, L)}</div>
+        <ol class="ports">${stops.map((s, i) => portCard(p, s, i, L, places)).join("")}
         </ol>
       </section>
 
       <div class="voyage-end">
-        <p class="voyage-home mono" data-reveal${p.loop ? " data-final" : ""}>${esc(T.end(p))}</p>
+        <p class="voyage-home mono" data-reveal${p.loop ? " data-final" : ""}>${esc(T.end(p, t))}</p>
         ${recs.length ? `
         <section class="reader-section" aria-labelledby="recs-title">
-          <h2 class="eyebrow" id="recs-title">${T.tips}</h2>
+          <h2 class="eyebrow" id="recs-title">${esc(t(T.tips))}</h2>
           <ul class="recs">${recs.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
         </section>` : ""}
-        ${p.insta.length ? `
-        <section class="reader-insta" aria-label="On Instagram" data-insta="${esc(JSON.stringify(p.insta))}">
-          <p class="eyebrow">On Instagram</p>
-          <div class="insta-consent">
-            <p>There are ${p.insta.length} Instagram posts for this story. They load from Instagram, which shares your IP address with Meta. <a href="/privacy.html">Privacy</a></p>
-            <div class="insta-consent-actions">
-              <button type="button" class="button" data-insta-load>Show ${p.insta.length} posts</button>
-              <a class="insta-open mono" href="${esc(p.insta[0].url)}" target="_blank" rel="noopener">Open on Instagram ↗</a>
-            </div>
-          </div>
-        </section>` : ""}
+        ${h.instaSection(p, L)}
 
-        <aside class="story-cta" aria-label="Stay in touch">
-          <p class="story-cta-title">${T.cta}</p>
-          <p>New trips show up on Instagram first. ${T.ctaText}</p>
+        <aside class="story-cta" aria-label="${esc(t("Stay in touch"))}">
+          <p class="story-cta-title">${esc(t(T.cta))}</p>
+          <p>${esc(t("New trips show up on Instagram first."))} ${esc(t(T.ctaText))}</p>
           <div class="story-cta-actions">
-            ${insta ? `<a class="button" href="${esc(insta.url)}" target="_blank" rel="noopener">${icon("instagram")} Follow ${esc(insta.handle || "on Instagram")}</a>` : ""}
-            <a class="button button-ghost" href="${esc(mail)}">${icon("mail")} Email me a tip</a>
+            ${h.followButton(L)}
+            <a class="button button-ghost" href="${esc(mail)}">${icon("mail")} ${esc(t("Email me a tip"))}</a>
           </div>
         </aside>
 
         <section class="story-nearby" aria-labelledby="nearby-title">
-          <h2 class="eyebrow" id="nearby-title">More stories nearby</h2>
+          <h2 class="eyebrow" id="nearby-title">${esc(t("More stories nearby"))}</h2>
           <ul class="nearby-list">
-            ${nearby.map((q) => `<li><a href="/stories/${q.slug}/"><span class="nearby-name">${esc(q.title)}</span><span class="mono">${esc(q.country)} · ${esc(q.date)}</span></a></li>`).join("\n            ")}
+            ${nearby.map((q) => `<li><a href="${L.base}stories/${q.slug}/"><span class="nearby-name">${esc(q.title)}</span><span class="mono">${esc(q.country)} · ${esc(q.date)}</span></a></li>`).join("\n            ")}
           </ul>
         </section>
 
-        <nav class="reader-nav story-pager" aria-label="More stories">
-          <a href="/stories/${prev.slug}/"><span class="mono">← Previous</span><span>${esc(prev.name)}</span></a>
-          <a href="/stories/${next.slug}/"><span class="mono">Next →</span><span>${esc(next.name)}</span></a>
+        <nav class="reader-nav story-pager" aria-label="${esc(t("More stories"))}">
+          <a href="${L.base}stories/${prev.slug}/"><span class="mono">${esc(t("← Previous"))}</span><span>${esc(prev.name)}</span></a>
+          <a href="${L.base}stories/${next.slug}/"><span class="mono">${esc(t("Next →"))}</span><span>${esc(next.name)}</span></a>
         </nav>
       </div>
     </div>
@@ -357,12 +359,12 @@ ${road ? `
   <div class="voyage-progress" aria-hidden="true">
     <svg class="vp-sea" viewBox="0 0 2880 40" preserveAspectRatio="none"><path d="${wave(240, 5, 16, 40)}"/></svg>
     <span class="vp-track">${seq.map((s, i) => `<i style="left:${(i / Math.max(1, seq.length - 1)) * 100}%"></i>`).join("")}</span>
-    ${road ? `<svg class="vp-ship vp-car" viewBox="0 0 640 210">${CAR}</svg>` : `<svg class="vp-ship" viewBox="0 0 640 200">${SHIP}</svg>`}
+    ${road && stops.some((s) => s.by === "ferry") ? `<svg class="vp-ship vp-ferry" viewBox="0 0 640 200">${SHIP}</svg>` : ""}
+    ${road ? `<svg class="vp-ship vp-car is-${p.vehicle || "car"}" viewBox="0 0 640 210">${vehicleOf(p).svg}</svg>` : `<svg class="vp-ship" viewBox="0 0 640 200">${SHIP}</svg>`}
   </div>
-${footer}
+${footer(L)}
 
-  <script src="/site.js?v=20261204" defer></script>
-  <script src="/cruise.js?v=${V}" defer></script>
+${scripts(L, [`/cruise.js?v=${V}`])}
 </body>
 </html>
 `;

@@ -56,6 +56,10 @@
       const ahead = L.getPointAtLength(Math.min(len, len * frac + 1));
       const behind = L.getPointAtLength(Math.max(0, len * frac - 1));
       const ang = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+      // Fähre oder Straße: an einem Hafen gilt das Verkehrsmittel der Etappe davor
+      const mode = frac > 0 ? L.dataset.mode : leg > 0 ? legs[leg - 1].dataset.mode : "road";
+      ship.classList.toggle("on-ferry", mode === "ferry");
+      if (progress) progress.classList.toggle("on-ferry", mode === "ferry");
       ship.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
       rot.setAttribute("transform", `rotate(${ang.toFixed(1)})`);
     }
