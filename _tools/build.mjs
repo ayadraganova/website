@@ -39,7 +39,8 @@ const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 
 const MARKERS = {
   heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
-  home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>'
+  home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>',
+  ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>'
 };
 const ICONS = {
   instagram: '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".7" fill="currentColor" stroke="none"/>',
@@ -136,9 +137,17 @@ places.forEach((p, i) => {
   p.index = i;
   p.slug = slugify(p.name);
   p.paragraphs = (p.text || "").split(/\n\n+/).filter(Boolean);
-  p.insta = (p.instagram || []).map((x) => (typeof x === "string" ? { url: x } : x)).map((x) => ({ ...x, url: instaUrl(x.url) })).filter((x) => x.url);
+  p.stops = (p.stops || []).map((st) => ({
+    ...st,
+    slug: slugify(st.name),
+    paragraphs: (st.text || "").split(/\n\n+/).filter(Boolean),
+    insta: (st.instagram || []).map((u) => instaUrl(typeof u === "string" ? u : u.url)).filter(Boolean)
+  }));
+  const own = (p.instagram || []).map((x) => (typeof x === "string" ? { url: x } : x));
+  const fromStops = p.stops.flatMap((st) => st.insta.map((url) => ({ url, place: st.name, year: st.year })));
+  p.insta = [...own, ...fromStops].map((x) => ({ ...x, url: instaUrl(x.url) })).filter((x) => x.url);
   const where = p.country && p.country !== p.name && p.country.length <= 22 ? `${p.name}, ${p.country}` : p.name;
-  p.seoTitle = `${where}: Travel Tips & Top 3 Foods – Aya Draganova`;
+  p.seoTitle = p.seoTitle || `${where}: Travel Tips & Top 3 Foods – Aya Draganova`;
   p.description = clip(p.paragraphs[0] || p.title, 158);
 });
 
@@ -243,7 +252,7 @@ function storyPage(p) {
   <link rel="alternate" type="application/rss+xml" title="Aya Draganova – Travel Journal" href="${SITE}/feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261130">
+  <link rel="stylesheet" href="/style.css?v=20261201">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -307,8 +316,28 @@ ${locator(p)}
   </main>
 ${footer}
 
-  <script src="/site.js?v=20261130" defer></script>
+  <script src="/site.js?v=20261201" defer></script>
 </body>
+</html>
+`;
+}
+
+/* ---------- Kreuzfahrt (type: "cruise") ---------- */
+import { cruisePageFactory } from "./cruise.mjs";
+const cruisePage = cruisePageFactory({ SITE, d3, world, findCountry, esc, json, clip, slugify, places, profile, header, footer, THEME_SCRIPT, icon, insta, distance, MARKERS });
+
+function redirectPage(to, title) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${esc(title)} – Aya Draganova</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="${SITE}${to.split("#")[0]}">
+  <meta http-equiv="refresh" content="0; url=${esc(to)}">
+  <script>location.replace(${json(to)});</script>
+</head>
+<body><p>This story moved: <a href="${esc(to)}">${esc(title)}</a></p></body>
 </html>
 `;
 }
@@ -316,10 +345,22 @@ ${footer}
 /* ---------- Schreiben ---------- */
 const storiesDir = path.join(ROOT, "stories");
 fs.rmSync(storiesDir, { recursive: true, force: true });
+// Pfade relativ machen ("/style.css" -> "../../style.css"): so klappt es auf dem Server
+// und auch, wenn man die Datei direkt im Browser öffnet (file://)
+const rel = (html) => html.replace(/(href|src)="\/(?!\/)/g, '$1="../../');
+let redirects = 0;
 for (const p of places) {
   const dir = path.join(storiesDir, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), storyPage(p));
+  fs.writeFileSync(path.join(dir, "index.html"), rel(p.type === "cruise" ? cruisePage(p) : storyPage(p)));
+  // Alte Einzelseiten der Häfen leiten auf den Hafen in der Kreuzfahrt-Story weiter
+  for (const st of p.stops) {
+    if (places.some((q) => q.slug === st.slug)) continue;
+    const rd = path.join(storiesDir, st.slug);
+    fs.mkdirSync(rd, { recursive: true });
+    fs.writeFileSync(path.join(rd, "index.html"), redirectPage(`/stories/${p.slug}/#${st.slug}`, `${p.title}: ${st.name}`));
+    redirects++;
+  }
 }
 
 const today = new Date().toISOString().slice(0, 10);
@@ -355,4 +396,4 @@ ${places.map((p) => `    <item>
 </rss>
 `);
 
-console.log(`${places.length} story pages, sitemap.xml (${urls.length} URLs), feed.xml`);
+console.log(`${places.length} story pages, ${redirects} redirects, sitemap.xml (${urls.length} URLs), feed.xml`);

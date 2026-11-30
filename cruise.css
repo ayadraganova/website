@@ -1,0 +1,312 @@
+/* =========================================================
+   Kreuzfahrt-Story (stories/<reise>/ mit type: "cruise")
+   Ozean, Schiff und Routenkarte. Der Hero hat in beiden Modi eigene,
+   feste Farben (Sonnenuntergang hell, Nacht dunkel).
+   ========================================================= */
+
+:root {
+  --sky-top: #ffc6dc;
+  --sky-mid: #ffd9cf;
+  --sky-low: #ffe9c9;
+  --sun: #fff3d6;
+  --sun-glow: rgba(255, 196, 140, .65);
+  --sea-1: #8fd6dc;
+  --sea-2: #3fa9c2;
+  --sea-3: #1d7598;
+  --foam: rgba(255, 255, 255, .85);
+  --hero-ink: #1a1015;
+  --hero-muted: #4b3540;
+  --ship-white: #ffffff;
+  --ship-shade: #e9eef3;
+  --ship-glass: #23405e;
+  --ship-hull: #ffffff;
+  --ship-keel: #1a1015;
+  --ship-stripe: #d1196a;
+  --ship-funnel: #d1196a;
+  --ship-boats: #ff9b54;
+  --cloud: rgba(255, 255, 255, .8);
+  --stars: 0;
+  --route-sea: #e6f4f7;
+  --route-dot: rgba(29, 117, 152, .18);
+}
+:root[data-theme="dark"] {
+  --sky-top: #0b1030;
+  --sky-mid: #231a45;
+  --sky-low: #4a2750;
+  --sun: #f4ecd8;
+  --sun-glow: rgba(244, 236, 216, .25);
+  --sea-1: #1b3a5c;
+  --sea-2: #11294a;
+  --sea-3: #0a1a33;
+  --foam: rgba(200, 220, 255, .5);
+  --hero-ink: #f6eef2;
+  --hero-muted: #cdbfd0;
+  --ship-white: #e7e9f2;
+  --ship-shade: #c9cede;
+  --ship-glass: #ffd98a;
+  --ship-hull: #e7e9f2;
+  --ship-keel: #0e0a0c;
+  --ship-stripe: #ff5fa2;
+  --ship-funnel: #ff5fa2;
+  --ship-boats: #e98a4b;
+  --cloud: rgba(180, 170, 220, .18);
+  --stars: 1;
+  --route-sea: #0f1a2a;
+  --route-dot: rgba(140, 190, 255, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --sky-top: #0b1030; --sky-mid: #231a45; --sky-low: #4a2750;
+    --sun: #f4ecd8; --sun-glow: rgba(244, 236, 216, .25);
+    --sea-1: #1b3a5c; --sea-2: #11294a; --sea-3: #0a1a33; --foam: rgba(200, 220, 255, .5);
+    --hero-ink: #f6eef2; --hero-muted: #cdbfd0;
+    --ship-white: #e7e9f2; --ship-shade: #c9cede; --ship-glass: #ffd98a; --ship-hull: #e7e9f2; --ship-keel: #0e0a0c;
+    --ship-stripe: #ff5fa2; --ship-funnel: #ff5fa2; --ship-boats: #e98a4b;
+    --cloud: rgba(180, 170, 220, .18); --stars: 1;
+    --route-sea: #0f1a2a; --route-dot: rgba(140, 190, 255, .12);
+  }
+}
+
+body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
+
+/* ---------- Hero: Himmel, Meer, Schiff ---------- */
+.voyage-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(calc(100svh - var(--header-h)), 58rem);
+  margin: clamp(.25rem, 1vw, .75rem) clamp(0rem, 1.5vw, 1.5rem) 0;
+  border-radius: clamp(0rem, 1.5vw, 1.75rem);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 38%, var(--sky-low) 60%, var(--sea-1) 60.2%, var(--sea-3) 100%);
+  color: var(--hero-ink);
+  display: flex; flex-direction: column;
+}
+.voyage-sky, .voyage-sea { position: absolute; inset: 0; pointer-events: none; }
+.voyage-sky { z-index: -2; }
+.voyage-sea { z-index: -1; top: auto; height: 46%; }
+
+.sky-sun {
+  position: absolute; right: 14%; top: 48%; width: clamp(5rem, 12vw, 9rem); aspect-ratio: 1; border-radius: 50%;
+  background: var(--sun); box-shadow: 0 0 60px 30px var(--sun-glow);
+  animation: sun-rise 12s var(--ease) both;
+}
+@keyframes sun-rise { from { transform: translateY(40%); opacity: .4; } }
+.sky-stars {
+  position: absolute; inset: 0 0 45% 0; opacity: var(--stars);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 40%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 61% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 8%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 86% 26%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 93% 44%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 6% 46%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 24%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 54% 48%, #fff 50%, transparent 51%);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle { to { opacity: calc(var(--stars) * .45); } }
+.sky-cloud {
+  position: absolute; height: 2.2rem; border-radius: 999px; background: var(--cloud); filter: blur(2px);
+  animation: cloud-drift linear infinite;
+}
+.sky-cloud::before, .sky-cloud::after { content: ""; position: absolute; border-radius: 50%; background: inherit; }
+.sky-cloud::before { width: 45%; aspect-ratio: 1; left: 18%; bottom: 40%; }
+.sky-cloud::after { width: 32%; aspect-ratio: 1; left: 52%; bottom: 30%; }
+.sky-cloud.c1 { width: 10rem; top: 16%; animation-duration: 70s; animation-delay: -20s; }
+.sky-cloud.c2 { width: 7rem; top: 32%; animation-duration: 95s; animation-delay: -60s; opacity: .7; }
+.sky-cloud.c3 { width: 13rem; top: 8%; animation-duration: 120s; animation-delay: -90s; opacity: .55; }
+@keyframes cloud-drift { from { transform: translateX(-16rem); left: 0; } to { transform: translateX(0); left: 100%; } }
+.sky-gulls { position: absolute; width: 7rem; top: 22%; left: 0; animation: gulls 40s linear infinite; }
+.gull { fill: none; stroke: var(--hero-ink); stroke-width: 2; stroke-linecap: round; opacity: .55; transform-box: fill-box; transform-origin: center; animation: flap .9s ease-in-out infinite alternate; }
+.gull.g2 { animation-delay: -.3s; } .gull.g3 { animation-delay: -.6s; }
+@keyframes flap { to { transform: scaleY(.45); } }
+@keyframes gulls { from { transform: translate(-8rem, 1rem); } 50% { transform: translate(45vw, -1.5rem); } to { transform: translate(105vw, .5rem); } }
+
+.sea-layer { position: absolute; left: 0; width: 200%; animation: sea-roll linear infinite; }
+.sea-layer.l1 { bottom: 52%; height: 40%; animation-duration: 26s; }
+.sea-layer.l1 path { fill: var(--sea-1); }
+.sea-layer.l2 { bottom: 0; height: 50%; animation-duration: 16s; animation-direction: reverse; }
+.sea-layer.l2 path { fill: var(--sea-2); opacity: .92; }
+.sea-layer.l3 { bottom: 0; height: 34%; animation-duration: 10s; }
+.sea-layer.l3 path { fill: var(--sea-3); }
+@keyframes sea-roll { to { transform: translateX(-50%); } }
+.sea-glitter {
+  position: absolute; right: 8%; width: 30%; top: 4%; height: 60%;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, var(--foam) 9px 11px);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  opacity: .35; animation: glitter 3s ease-in-out infinite alternate;
+}
+@keyframes glitter { to { opacity: .12; transform: translateX(-6px); } }
+
+.voyage-ship-wrap {
+  position: absolute; bottom: 31%; left: 50%; width: clamp(15rem, 44vw, 38rem);
+  animation: ship-sail 34s ease-in-out infinite alternate;
+}
+.voyage-ship { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 90%; animation: ship-bob 5s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(10, 30, 60, .25)); }
+.ship-wake { position: absolute; right: 88%; bottom: 2%; width: 55%; height: 18%; overflow: visible; }
+.ship-wake path { fill: none; stroke: var(--foam); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 30 18; animation: wake 1.6s linear infinite; }
+@keyframes wake { to { stroke-dashoffset: 48; } }
+@keyframes ship-sail { from { transform: translateX(-62%); } to { transform: translateX(-38%); } }
+@keyframes ship-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-4px) rotate(-.8deg); } 75% { transform: translateY(3px) rotate(.8deg); } }
+
+/* Schiffsteile (auch im Fortschrittsbalken unten) */
+.ship-deck { fill: var(--ship-white); }
+.ship-hull { fill: var(--ship-hull); }
+.ship-keel { fill: var(--ship-keel); }
+.ship-stripe { fill: var(--ship-stripe); }
+.ship-funnel { fill: var(--ship-funnel); }
+.ship-funnel-top { fill: var(--ship-keel); }
+.ship-mast { stroke: var(--ship-keel); stroke-width: 3; }
+.ship-flag { fill: var(--ship-stripe); transform-box: fill-box; transform-origin: left center; animation: flag 1.2s ease-in-out infinite alternate; }
+@keyframes flag { to { transform: skewY(8deg) scaleX(.85); } }
+.ship-glass { stroke: var(--ship-glass); stroke-width: 7; stroke-linecap: round; }
+.ship-windows { fill: none; stroke: var(--ship-glass); stroke-width: 7; stroke-dasharray: 10 8; }
+.ship-boats { fill: none; stroke: var(--ship-boats); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 22 18; }
+.ship-portholes { fill: none; stroke: var(--ship-glass); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 20; opacity: .8; }
+.ship-smoke circle { fill: var(--cloud); animation: smoke 4.5s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.ship-smoke circle:nth-child(2) { animation-delay: -1.5s; } .ship-smoke circle:nth-child(3) { animation-delay: -3s; }
+@keyframes smoke { from { transform: translate(0, 10px) scale(.4); opacity: .9; } to { transform: translate(-60px, -40px) scale(2.4); opacity: 0; } }
+
+/* Text im Hero */
+.voyage-hero-text {
+  position: relative; max-width: var(--max); width: 100%; margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2rem) var(--gutter) 0;
+  display: flex; flex-direction: column; flex: 1;
+}
+.voyage-hero .breadcrumbs, .voyage-hero .breadcrumbs a { color: var(--hero-muted); }
+.voyage-hero .eyebrow { color: var(--hero-ink); margin: clamp(1.5rem, 5vw, 4rem) 0 1rem; }
+.voyage-hero .eyebrow::before { background: var(--hero-ink); }
+.voyage-hero h1 { font-size: clamp(3.25rem, 10vw, 8.5rem); line-height: .9; letter-spacing: -0.03em; max-width: 11ch; animation: rise 1.1s var(--ease) both .1s; }
+.voyage-hero h1 em { color: inherit; display: inline-block; background: linear-gradient(90deg, var(--ship-stripe), #ff9b54, var(--ship-stripe)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; padding-right: .06em; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.voyage-lead { max-width: 34rem; margin: 1.25rem 0 0; font-size: clamp(1rem, 1.6vw, 1.15rem); font-weight: 500; color: var(--hero-ink); animation: rise 1.1s var(--ease) both .25s; }
+.voyage-stats { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; animation: rise 1.1s var(--ease) both .4s; }
+.voyage-stats div { padding: .55rem 1rem .6rem; border-radius: 1rem; background: color-mix(in srgb, var(--sky-low) 55%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); }
+.voyage-stats dt { font: 500 .6875rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--hero-muted); }
+.voyage-stats dd { margin: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1.1; }
+.voyage-cue {
+  align-self: flex-start; margin: 1.5rem 0 2rem; padding: .5rem 1rem; border-radius: 999px;
+  color: var(--hero-ink); text-decoration: none; border: 1px solid color-mix(in srgb, var(--hero-ink) 30%, transparent);
+  animation: rise 1.1s var(--ease) both .55s;
+}
+.voyage-cue span { display: inline-block; animation: bounce 1.8s ease-in-out infinite; }
+@keyframes bounce { 50% { transform: translateY(4px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+/* ---------- Inhalt ---------- */
+.voyage-wrap { max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0; }
+.voyage-intro { max-width: 44rem; margin: 0 auto clamp(2.5rem, 6vw, 4rem); }
+.voyage-intro p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 3.9rem; line-height: .82; padding: .3rem .12em 0 0; color: var(--accent-text); }
+
+.voyage-route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.route-sticky { position: sticky; top: calc(var(--header-h) + 1rem); }
+.route-map { margin: 0; }
+.route-map svg { display: block; width: 100%; height: auto; max-height: calc(100svh - var(--header-h) - 4.5rem); border-radius: 1.25rem; border: 1px solid var(--line); background: var(--route-sea); }
+.route-sea { fill: var(--route-sea); }
+.sea-dot { fill: var(--route-dot); }
+.route-map .land { fill: var(--land); stroke: var(--land-stroke); stroke-width: .75; }
+.route-map .here { fill: var(--visited); stroke: var(--visited-edge); stroke-width: 1; }
+.route-leg-bg { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .6; }
+.route-leg { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; }
+.route-tether { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1 4; stroke-linecap: round; }
+.route-port-halo { fill: var(--accent); opacity: 0; transition: opacity .4s; }
+.route-port-dot { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; transition: fill .4s; }
+.route-port-num { font: 600 11px var(--font-body); fill: var(--accent-text); text-anchor: middle; pointer-events: none; transition: fill .4s; }
+.route-port-name { font: 500 15px var(--font-body); fill: var(--ink); paint-order: stroke; stroke: var(--route-sea); stroke-width: 4px; stroke-linejoin: round; transition: font-size .3s; }
+.route-port.is-done .route-port-dot, .route-port.is-active .route-port-dot { fill: var(--accent); }
+.route-port.is-done .route-port-num, .route-port.is-active .route-port-num { fill: #fff; }
+.route-port.is-active .route-port-halo { opacity: .25; animation: halo 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.route-port.is-active .route-port-name { font-weight: 600; }
+@keyframes halo { from { transform: scale(.7); opacity: .45; } to { transform: scale(1.8); opacity: 0; } }
+.route-ship path:first-child { fill: var(--ink); stroke: var(--route-sea); stroke-width: 2; }
+.route-ship-deck { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
+.route-map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; margin-top: .6rem; color: var(--muted); }
+.route-map figcaption a { color: var(--accent-text); text-decoration: none; }
+
+/* Hafen-Karten */
+.ports { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 8vh, 5rem); padding-bottom: 20vh; }
+.port { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.port-card { border-radius: 1.5rem; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: box-shadow .5s var(--ease), border-color .5s; }
+.port.is-active .port-card { box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.js .port-card { opacity: 0; transform: translateY(48px) scale(.97); transition: opacity .9s var(--ease), transform .9s var(--ease), box-shadow .5s var(--ease), border-color .5s; }
+.js .port.is-in .port-card { opacity: 1; transform: none; }
+
+.port-visual {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden; color: #fff;
+  background: linear-gradient(120deg, var(--c1), var(--c2), var(--c1)); background-size: 220% 220%;
+  animation: grad 14s ease-in-out infinite alternate;
+}
+@keyframes grad { to { background-position: 100% 50%; } }
+.port-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 22s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2%, -2%); } }
+.port-visual.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .35)); }
+.port-num { position: absolute; left: 1.25rem; bottom: .25rem; z-index: 1; font-family: var(--font-display); font-size: clamp(4rem, 9vw, 7rem); line-height: 1; opacity: .9; text-shadow: 0 6px 24px rgba(0, 0, 0, .15); }
+.port-icon { position: absolute; left: 50%; top: 50%; width: 34%; max-width: 9rem; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; translate: -50% -58%; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .15)); }
+.port-icon circle[r="1.5"], .port-icon circle[r="1.6"] { fill: #fff; }
+.port-steam { animation: steam 2.4s ease-in-out infinite; }
+@keyframes steam { 50% { opacity: .3; transform: translateY(-2px); } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+.port-stamp { position: absolute; right: 1rem; top: 1rem; width: clamp(4.5rem, 10vw, 6.5rem); z-index: 1; overflow: visible; }
+.port-stamp circle { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; }
+.port-stamp circle + circle { stroke-dasharray: 3 4; }
+.port-stamp text { fill: #fff; font: 600 10px var(--font-mono); letter-spacing: .08em; }
+.port-stamp .port-stamp-n { font: 400 26px var(--font-display); letter-spacing: 0; }
+.port-stamp-ring { transform-origin: 60px 60px; animation: spin 26s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.port-waves { position: absolute; left: 0; bottom: -2px; width: 200%; height: 22%; animation: sea-roll 9s linear infinite; }
+.port-waves path { fill: rgba(255, 255, 255, .22); }
+.port-waves path + path { fill: var(--surface); }
+
+.port-body { padding: clamp(1.25rem, 3vw, 2rem); }
+.port-kicker { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; margin-bottom: .6rem; }
+.port-body h2 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 1rem; }
+.port-body > p { font-size: 1.0625rem; line-height: 1.7; }
+.port-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 2rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.port-sub { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .6rem; }
+.port-recs, .port-foods { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.45; }
+.port-recs li { position: relative; padding-left: 1.2rem; }
+.port-recs li::before { content: ""; position: absolute; left: 0; top: .55em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); }
+.port-foods li { display: flex; flex-direction: column; }
+.port-foods span { color: var(--muted); font-size: .875rem; }
+.port-insta { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.25rem; color: var(--accent-text); text-decoration: none; }
+.port-insta svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.port-insta:hover { text-decoration: underline; }
+
+.voyage-end { max-width: 48rem; margin: 0 auto; }
+.voyage-home { text-align: center; color: var(--muted); font-size: .9rem; padding: 1rem 0 0; }
+
+/* ---------- Fortschritt: kleines Schiff fährt unten mit ---------- */
+.voyage-progress {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: 2.75rem; pointer-events: none;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sea-2) 30%, transparent));
+  opacity: 0; transform: translateY(100%); transition: opacity .5s, transform .5s var(--ease);
+}
+.voyage-progress.is-on { opacity: 1; transform: none; }
+.vp-sea { position: absolute; left: 0; bottom: 0; width: 200%; height: 1.1rem; animation: sea-roll 8s linear infinite; }
+.vp-sea path { fill: var(--sea-2); opacity: .85; }
+.vp-track { position: absolute; left: 1.5rem; right: 3.5rem; bottom: .45rem; height: 0; }
+.vp-track i { position: absolute; bottom: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.vp-ship { position: absolute; bottom: .35rem; left: calc(1.5rem + (100% - 5rem) * var(--p, 0)); width: 4rem; height: auto; margin-left: -2rem; overflow: visible; animation: ship-bob 3.5s ease-in-out infinite; }
+.vp-ship .ship-smoke { display: none; }
+
+/* ---------- Schmal ---------- */
+@media (max-width: 900px) {
+  .voyage-route { grid-template-columns: 1fr; gap: 1.25rem; }
+  .route-sticky { top: calc(var(--header-h) + .25rem); z-index: 5; }
+  .route-map svg { max-height: 34svh; width: auto; margin: 0 auto; max-width: 100%; box-shadow: var(--shadow-lg); }
+  .route-map figcaption { display: none; }
+  .route-port-name { font-size: 20px; }
+  .ports { padding-bottom: 4rem; }
+}
+@media (max-width: 720px) {
+  .voyage-hero { min-height: calc(100svh - var(--header-h)); border-radius: 0; margin: 0; }
+  .voyage-sea { height: 40%; }
+  .voyage-ship-wrap { width: 80vw; bottom: 30%; }
+  .sky-sun { top: 44%; right: 8%; }
+  .voyage-stats dd { font-size: 1.4rem; }
+  .voyage-stats div { padding: .45rem .8rem .5rem; }
+}
+
+/* ---------- Weniger Bewegung ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .voyage-hero *, .voyage-hero *::before, .voyage-hero *::after,
+  .port-visual, .port-visual *, .voyage-progress *, .route-map * { animation: none !important; }
+  .voyage-ship-wrap { transform: translateX(-50%); }
+  .js .port-card { opacity: 1; transform: none; transition: none; }
+}
