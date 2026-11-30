@@ -955,3 +955,19 @@ kbd {
 .legal .lead { color: var(--muted); }
 .journal-footer .footer-inner { padding-top: 1.5rem; }
 .journal-footer .footer-base { margin-top: 0; border-top: 0; }
+
+/* ---------- Kreuzfahrt auf der Weltkarte und im Bericht ---------- */
+.cruise-route { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .55; pointer-events: none; transition: opacity .3s, stroke-width .3s; }
+.cruise-route.is-active { opacity: 1; stroke-width: 2.4; animation: cruise-dash 1.2s linear infinite; }
+@keyframes cruise-dash { to { stroke-dashoffset: -14; } }
+.cruise-stop { fill: var(--surface); stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; pointer-events: none; }
+.cruise-stop.is-active { fill: var(--accent); }
+.reader-ports { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+.reader-ports a { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .3s var(--ease); }
+.reader-ports a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.reader-ports a > span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.reader-ports .mono { color: var(--muted); font-size: .72rem; }
+.reader-ports .reader-port-n { color: #fff; }
+.reader-port-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .75rem; flex-shrink: 0; }
+.reader-voyage { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .cruise-route.is-active { animation: none; } .reader-ports a:hover { transform: none; } }

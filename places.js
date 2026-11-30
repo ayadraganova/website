@@ -13,6 +13,9 @@
 // foods:     optional, deine Top 3: [{ name: "Banitsa", note: "Flaky cheese pastry for breakfast" }, …]
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
+// type:      optional "cruise" = Reise mit mehreren Häfen (eigene animierte Seite mit Routenkarte).
+//            Dazu stops: [{ name, country, lat, lng, year, icon, text, recommend, foods, instagram }, …]
+//            in Reihenfolge der Reise. marker: "ship" zeigt ein Schiff als Pin. Beispiel: "Caribbean Cruise".
 
 const places = [
   {
@@ -58,19 +61,18 @@ const places = [
     "country": "Italy",
     "lat": 42.8,
     "lng": 12.6,
-    "date": "2016 · 2017 · 2024 · 2026",
+    "date": "2016 · 2017 · 2024",
     "title": "Postcards from Italy",
-    "text": "Italy is the country I keep coming back to: Venice in 2016, Pisa and Florence in 2017 (mostly trying to tan), Palermo with my family in 2024, and Camogli in 2026.\n\nSicily surprised us, Palermo charmed us, and gelato conquered us. Family holidays in Palermo are like pasta: always better when shared. Camogli, with its colourful houses on the sea, left me ready for the next adventure.",
+    "text": "Italy is the country I keep coming back to: Venice in 2016, Pisa and Florence in 2017 (mostly trying to tan), and Palermo with my family in 2024.\n\nSicily surprised us, Palermo charmed us, and gelato conquered us. Family holidays in Palermo are like pasta: always better when shared.",
     "recommend": [
       "Eat your way through a Palermo street market",
-      "Take the boat from Camogli to San Fruttuoso",
       "See Florence early in the morning before the crowds",
       "Get lost in Venice on purpose, away from San Marco"
     ],
     "foods": [
       { "name": "Gelato", "note": "Daily, non-negotiable, ideally in a brioche in Sicily" },
       { "name": "Arancine", "note": "Palermo's fried rice balls, the best street food" },
-      { "name": "Focaccia di Recco", "note": "Thin, cheesy and from right next to Camogli" }
+      { "name": "Cannoli", "note": "Crispy shell, sweet ricotta, pure Sicily" }
     ],
     "image": "",
     "thumb": "images/journal/italy.jpg",
@@ -94,11 +96,6 @@ const places = [
         "url": "https://www.instagram.com/p/C63notBs62h/",
         "place": "Palermo",
         "year": 2024
-      },
-      {
-        "url": "https://www.instagram.com/p/DffJNl5DUJ-/",
-        "place": "Camogli",
-        "year": 2026
       }
     ]
   },
@@ -124,6 +121,11 @@ const places = [
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DfDPLB5jdGs/",
+        "place": "Crete",
+        "year": 2026
+      },
+      {
+        "url": "https://www.instagram.com/p/DffJNl5DUJ-/",
         "place": "Crete",
         "year": 2026
       }
@@ -354,219 +356,164 @@ const places = [
     ]
   },
   {
-    "name": "Cartagena",
-    "country": "Colombia",
-    "lat": 10.391,
-    "lng": -75.4794,
-    "date": "2026",
-    "title": "Postcards from Cartagena",
-    "text": "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
+    "name": "Caribbean Cruise",
+    "country": "Caribbean & Central America",
+    "type": "cruise",
+    "marker": "ship",
+    "lat": 15.2,
+    "lng": -80.6,
+    "date": "2025 · 2026",
+    "title": "My first cruise",
+    "seoTitle": "My First Caribbean Cruise: 8 Ports, Tips & Food – Aya Draganova",
+    "text": "My very first cruise: eight ports, eight countries and one floating hotel that kept moving while I slept. We set sail in 2025 and came home in 2026, so somewhere between Belize and Honduras the year simply changed under our feet.\n\nEvery morning there was a new country outside the window: reggae in Jamaica, stingrays in Grand Cayman, a pyramid in Mexico, crocodiles in Belize, a sloth called Flash in Honduras, Pura Vida in Costa Rica, the Panama Canal and, last but not least, sugar in my coffee in Cartagena.",
     "recommend": [
-      "Walk the old city walls at sunset",
-      "Explore the colourful streets of Getsemaní",
-      "Drink Colombian coffee as often as possible"
-    ],
-    "foods": [
-      { "name": "Arepa de huevo", "note": "Fried corn arepa with an egg inside" },
-      { "name": "Colombian coffee", "note": "Sweet, strong and everywhere" },
-      { "name": "Fresh tropical fruit", "note": "From the palenqueras in the old town" }
+      "Plan every port day around the all-aboard time, not the arrival time: the ship won't wait",
+      "Book the big excursions like Chichén Itzá and the Panama Canal early, they sell out",
+      "Sea days are for doing nothing, so do exactly that",
+      "Pack reef-safe sunscreen, water shoes and a light rain jacket"
     ],
     "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DTTHeDgDS-M/",
-        "place": "Cartagena",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Panama City",
-    "country": "Panama",
-    "lat": 8.9824,
-    "lng": -79.5199,
-    "date": "2026",
-    "title": "Postcards from Panama City",
-    "text": "From the Atlantic to the Pacific. I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
-    "recommend": [
-      "Watch the ships at the Miraflores Locks of the Panama Canal",
-      "Walk around Casco Viejo",
-      "Take a stroll along the Cinta Costera at sunset"
-    ],
-    "foods": [
-      { "name": "Ceviche", "note": "Fresh from the fish market" },
-      { "name": "Patacones", "note": "Crispy fried plantains" },
-      { "name": "Sancocho", "note": "Panama's chicken soup" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DTOeugaDQEv/",
-        "place": "Panama City",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Puerto Limón",
-    "country": "Costa Rica",
-    "lat": 9.9907,
-    "lng": -83.036,
-    "date": "2026",
-    "title": "Postcards from Puerto Limón",
-    "text": "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
-    "recommend": [
-      "Do a rainforest tour and look for sloths",
-      "Learn about the Bribri culture and its cocoa traditions",
-      "Take it slow, Pura Vida is a lifestyle"
-    ],
-    "foods": [
-      { "name": "Rice and beans", "note": "The Caribbean version with coconut milk" },
-      { "name": "Gallo pinto", "note": "Costa Rica's breakfast" },
-      { "name": "Fresh cocoa", "note": "Tasted where it grows" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DTGtJSzCZvE/",
-        "place": "Puerto Limón",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Roatán",
-    "country": "Honduras",
-    "lat": 16.3239,
-    "lng": -86.53,
-    "date": "2026",
-    "title": "Postcards from Roatán",
-    "text": "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
-    "recommend": [
-      "Visit an animal sanctuary to meet sloths, monkeys and parrots",
-      "Go snorkelling, the reef around Roatán is beautiful",
-      "Spend an afternoon at West Bay Beach"
-    ],
-    "foods": [
-      { "name": "Baleadas", "note": "Flour tortillas with beans, cheese and cream" },
-      { "name": "Coconut bread", "note": "A Caribbean classic" },
-      { "name": "Fresh seafood", "note": "Grilled fish right by the beach" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DTDsAeAiU-9/",
-        "place": "Roatán",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Belize City",
-    "country": "Belize",
-    "lat": 17.5046,
-    "lng": -88.1962,
-    "date": "2025",
-    "title": "Postcards from Belize City",
-    "text": "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
-    "recommend": [
-      "Do a river safari to spot crocodiles and birds",
-      "Visit a Maya site like Altun Ha",
-      "Go snorkelling or diving on the barrier reef"
-    ],
-    "foods": [
-      { "name": "Rice and beans with stew chicken", "note": "The Belizean classic" },
-      { "name": "Fry jacks", "note": "Fried dough for breakfast" },
-      { "name": "Fresh conch or fish", "note": "Caribbean style" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DS3RRvpDTpM/",
-        "place": "Belize City",
-        "year": 2025
-      }
-    ]
-  },
-  {
-    "name": "Chichén Itzá",
-    "country": "Mexico",
-    "lat": 20.6843,
-    "lng": -88.5678,
-    "date": "2025",
-    "title": "Postcards from Chichén Itzá",
-    "text": "Chichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me.\n\nThe pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.",
-    "recommend": [
-      "Get to Chichén Itzá early to beat the heat and the crowds",
-      "Swim in a cenote nearby",
-      "Bring water, a hat and sunscreen"
-    ],
-    "foods": [
-      { "name": "Tacos", "note": "10/10, every single time" },
-      { "name": "Cochinita pibil", "note": "Slow-roasted pork, the Yucatán speciality" },
-      { "name": "Fresh guacamole", "note": "Simple and perfect" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DSyCqs1iSSg/",
-        "place": "Chichén Itzá",
-        "year": 2025
-      }
-    ]
-  },
-  {
-    "name": "Grand Cayman",
-    "country": "Cayman Islands",
-    "lat": 19.3133,
-    "lng": -81.2546,
-    "date": "2025",
-    "title": "Postcards from Grand Cayman",
-    "text": "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.",
-    "recommend": [
-      "Spend a day on Seven Mile Beach",
-      "Visit Stingray City to swim with the stingrays",
-      "Go snorkelling, the water is crystal clear"
-    ],
-    "foods": [
-      { "name": "Fresh conch", "note": "Fritters or ceviche" },
-      { "name": "Fish tacos", "note": "Caribbean style by the beach" },
-      { "name": "Ice cream", "note": "Because it's 30 degrees at Christmas" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DSsQ270jbnQ/",
-        "place": "Grand Cayman",
-        "year": 2025
-      }
-    ]
-  },
-  {
-    "name": "Jamaica",
-    "country": "Jamaica",
-    "lat": 18.1096,
-    "lng": -77.2975,
-    "date": "2025",
-    "title": "Postcards from Jamaica",
-    "text": "Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
-    "recommend": [
-      "Climb Dunn's River Falls",
-      "Listen to live reggae",
-      "Take it easy, Jamaica runs on island time"
-    ],
-    "foods": [
-      { "name": "Jerk chicken", "note": "Smoky and spicy, from a roadside stand" },
-      { "name": "Ackee and saltfish", "note": "The national dish" },
-      { "name": "Beef patty", "note": "Perfect as a snack" }
-    ],
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DSntlAajXXR/",
-        "place": "Jamaica",
-        "year": 2025
-      }
+    // Häfen in der Reihenfolge der Reise. route: optionaler Punkt auf dem Wasser, über den
+    // die Route auf der Karte läuft (wenn der Ort im Landesinneren oder an der anderen Küste liegt).
+    // icon: palm, stingray, pyramid, boat, sloth, cocoa, canal, coffee, sun
+    // image: optional, Foto für die Hafen-Karte (bewegt sich langsam), z.B. "images/cruise/jamaica.jpg"
+    "stops": [
+    {
+      name: "Jamaica", country: "Jamaica",
+      lat: 18.1096, lng: -77.2975, route: [18.62, -77.15],
+      year: 2025, icon: "palm",
+      text: "Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
+      recommend: [
+        "Climb Dunn's River Falls",
+        "Listen to live reggae",
+        "Take it easy, Jamaica runs on island time"
+      ],
+      foods: [
+        { name: "Jerk chicken", note: "Smoky and spicy, from a roadside stand" },
+        { name: "Ackee and saltfish", note: "The national dish" },
+        { name: "Beef patty", note: "Perfect as a snack" }
+      ],
+      instagram: ["https://www.instagram.com/p/DSntlAajXXR/"]
+    },
+    {
+      name: "Grand Cayman", country: "Cayman Islands",
+      lat: 19.3133, lng: -81.2546,
+      year: 2025, icon: "stingray",
+      text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.",
+      recommend: [
+        "Spend a day on Seven Mile Beach",
+        "Visit Stingray City to swim with the stingrays",
+        "Go snorkelling, the water is crystal clear"
+      ],
+      foods: [
+        { name: "Fresh conch", note: "Fritters or ceviche" },
+        { name: "Fish tacos", note: "Caribbean style by the beach" },
+        { name: "Ice cream", note: "Because it's 30 degrees at Christmas" }
+      ],
+      instagram: ["https://www.instagram.com/p/DSsQ270jbnQ/"]
+    },
+    {
+      name: "Chichén Itzá", country: "Mexico",
+      lat: 20.6843, lng: -88.5678, route: [21.75, -87.6],
+      year: 2025, icon: "pyramid",
+      text: "Chichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me.\n\nThe pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.",
+      recommend: [
+        "Get to Chichén Itzá early to beat the heat and the crowds",
+        "Swim in a cenote nearby",
+        "Bring water, a hat and sunscreen"
+      ],
+      foods: [
+        { name: "Tacos", note: "10/10, every single time" },
+        { name: "Cochinita pibil", note: "Slow-roasted pork, the Yucatán speciality" },
+        { name: "Fresh guacamole", note: "Simple and perfect" }
+      ],
+      instagram: ["https://www.instagram.com/p/DSyCqs1iSSg/"]
+    },
+    {
+      name: "Belize City", country: "Belize",
+      lat: 17.5046, lng: -88.1962, route: [17.45, -88],
+      year: 2025, icon: "boat",
+      text: "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
+      recommend: [
+        "Do a river safari to spot crocodiles and birds",
+        "Visit a Maya site like Altun Ha",
+        "Go snorkelling or diving on the barrier reef"
+      ],
+      foods: [
+        { name: "Rice and beans with stew chicken", note: "The Belizean classic" },
+        { name: "Fry jacks", note: "Fried dough for breakfast" },
+        { name: "Fresh conch or fish", note: "Caribbean style" }
+      ],
+      instagram: ["https://www.instagram.com/p/DS3RRvpDTpM/"]
+    },
+    {
+      name: "Roatán", country: "Honduras",
+      lat: 16.3239, lng: -86.53,
+      year: 2026, icon: "sloth",
+      text: "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
+      recommend: [
+        "Visit an animal sanctuary to meet sloths, monkeys and parrots",
+        "Go snorkelling, the reef around Roatán is beautiful",
+        "Spend an afternoon at West Bay Beach"
+      ],
+      foods: [
+        { name: "Baleadas", note: "Flour tortillas with beans, cheese and cream" },
+        { name: "Coconut bread", note: "A Caribbean classic" },
+        { name: "Fresh seafood", note: "Grilled fish right by the beach" }
+      ],
+      instagram: ["https://www.instagram.com/p/DTDsAeAiU-9/"]
+    },
+    {
+      name: "Puerto Limón", country: "Costa Rica",
+      lat: 9.9907, lng: -83.036,
+      year: 2026, icon: "cocoa",
+      text: "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
+      recommend: [
+        "Do a rainforest tour and look for sloths",
+        "Learn about the Bribri culture and its cocoa traditions",
+        "Take it slow, Pura Vida is a lifestyle"
+      ],
+      foods: [
+        { name: "Rice and beans", note: "The Caribbean version with coconut milk" },
+        { name: "Gallo pinto", note: "Costa Rica's breakfast" },
+        { name: "Fresh cocoa", note: "Tasted where it grows" }
+      ],
+      instagram: ["https://www.instagram.com/p/DTGtJSzCZvE/"]
+    },
+    {
+      name: "Panama City", country: "Panama",
+      lat: 8.9824, lng: -79.5199, route: [9.45, -79.9],
+      year: 2026, icon: "canal",
+      text: "From the Atlantic to the Pacific. I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
+      recommend: [
+        "Watch the ships at the Miraflores Locks of the Panama Canal",
+        "Walk around Casco Viejo",
+        "Take a stroll along the Cinta Costera at sunset"
+      ],
+      foods: [
+        { name: "Ceviche", note: "Fresh from the fish market" },
+        { name: "Patacones", note: "Crispy fried plantains" },
+        { name: "Sancocho", note: "Panama's chicken soup" }
+      ],
+      instagram: ["https://www.instagram.com/p/DTOeugaDQEv/"]
+    },
+    {
+      name: "Cartagena", country: "Colombia",
+      lat: 10.391, lng: -75.4794,
+      year: 2026, icon: "coffee",
+      text: "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
+      recommend: [
+        "Walk the old city walls at sunset",
+        "Explore the colourful streets of Getsemaní",
+        "Drink Colombian coffee as often as possible"
+      ],
+      foods: [
+        { name: "Arepa de huevo", note: "Fried corn arepa with an egg inside" },
+        { name: "Colombian coffee", note: "Sweet, strong and everywhere" },
+        { name: "Fresh tropical fruit", note: "From the palenqueras in the old town" }
+      ],
+      instagram: ["https://www.instagram.com/p/DTTHeDgDS-M/"]
+    }
     ]
   },
   {

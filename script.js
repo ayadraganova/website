@@ -38,7 +38,8 @@
   // Besondere Pins (Feld "marker" in places.js): Herz = Heimatland, Haus = Zuhause
   const MARKERS = {
     heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
-    home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>'
+    home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>',
+    ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>'
   };
   const markerIcon = (name, cls = "marker-icon") =>
     MARKERS[name] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[name]}</svg>` : "";
@@ -90,6 +91,7 @@
     p.index = i;
     p.slug = slugify(p.name);
     p.feature = findCountry(p.lng, p.lat);
+    p.stops = (p.stops || []).map((s) => ({ ...s, slug: slugify(s.name), anchor: s.route ? [s.route[1], s.route[0]] : [s.lng, s.lat] }));
     p.paragraphs = (p.text || "").split(/\n\n+/).filter(Boolean);
     const first = p.paragraphs[0] || "";
     p.excerpt = first.length > 140 ? first.slice(0, first.lastIndexOf(" ", 136)) + " …" : first;
@@ -121,6 +123,8 @@
 
   const visitedIds = new Set([
     ...places.map((p) => p.feature && p.feature.id),
+    // Kreuzfahrt: alle Häfen zählen als besuchte Länder
+    ...places.flatMap((p) => p.stops.map((s) => { const f = findCountry(s.lng, s.lat); return f && f.id; })),
     ...extraFeatures.map((f) => f.id)
   ].filter(Boolean));
 
@@ -205,6 +209,13 @@
     .attr("class", (d) => "country" + (visitedIds.has(d.id) ? " is-visited" : ""));
   countries.filter((d) => visitedIds.has(d.id)).raise(); // Rand besuchter Länder liegt oben
 
+  // Reisen mit mehreren Häfen (Kreuzfahrt): gestrichelte Route mit kleinen Punkten für die Häfen
+  const cruises = places.filter((p) => p.stops.length > 1);
+  const routeLayer = layer.append("g").attr("class", "cruise-routes").attr("aria-hidden", "true");
+  const routePaths = routeLayer.selectAll("path").data(cruises).join("path").attr("class", "cruise-route");
+  const stopDots = routeLayer.selectAll("circle").data(cruises.flatMap((p) => p.stops.map((s) => ({ p, s })))).join("circle").attr("class", "cruise-stop").attr("r", 3.5);
+  const routeLine = d3.line().curve(d3.curveCatmullRom.alpha(0.5));
+
   const pins = layer.append("g")
     .selectAll("g")
     .data(places)
@@ -274,6 +285,7 @@
   }
 
   const placePins = () => {
+    stopDots.attr("transform", (d) => { const [x, y] = projection([d.s.lng, d.s.lat]); return `translate(${x},${y}) scale(${1 / k})`; });
     pins.attr("transform", (d) => {
       const [x, y] = projection([d.lng, d.lat]);
       return `translate(${x},${y}) scale(${1 / k})`;
@@ -307,6 +319,7 @@
     projection.fitExtent([[pad, pad], [W - pad, H - pad]], { type: "MultiPoint", coordinates: [[-180, -58], [180, 80]] });
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
     countries.attr("d", path);
+    routePaths.attr("d", (p) => routeLine(p.stops.map((s) => projection(s.anchor))));
     zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
     placePins();
   };
@@ -317,7 +330,7 @@
   // Zoomziel: Ort leicht unterhalb der Mitte, damit die Vorschau darüber Platz hat
   const targetFor = (p) => {
     const [x, y] = projection([p.lng, p.lat]);
-    const scale = Math.max(k, 4);
+    const scale = Math.max(k, p.stops.length > 1 ? 2.6 : 4); // Kreuzfahrt: weiter weg, damit die Route passt
     const offsetY = mobileQuery.matches ? -H * 0.18 : H * 0.12;
     return d3.zoomIdentity.translate(W / 2, H / 2 + offsetY).scale(scale).translate(-x, -y);
   };
@@ -384,6 +397,8 @@
     pins.classed("is-selected", (d) => d === sel);
     if (sel) pins.filter((d) => d === sel).raise();
     countries.classed("is-active", (d) => !!(sel && sel.feature && d.id === sel.feature.id));
+    routePaths.classed("is-active", (p) => p === sel);
+    stopDots.classed("is-active", (d) => d.p === sel);
     updateClusters();
   }
 
@@ -449,9 +464,10 @@
       <article class="reader-article">
         <p class="eyebrow">${markerIcon(p.marker, "marker-icon eyebrow-marker")}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
         <h2 id="reader-title">${escapeHtml(p.title)}</h2>
-        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
+        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${p.stops.length ? `${p.stops.length} ports` : fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
+        ${stopsBlock(p)}
         ${tipsBlock(p)}
         ${instaBlock(p)}
         ${ctaBlock(p)}
@@ -476,6 +492,19 @@
         animate(svg).call(zoom.transform, targetFor(target));
       })
     );
+  }
+
+  /* ---------------- Häfen einer Kreuzfahrt im Bericht ---------------- */
+  function stopsBlock(p) {
+    if (!p.stops.length) return "";
+    return `
+      <section class="reader-section" aria-labelledby="ports-title">
+        <p class="eyebrow" id="ports-title">${p.stops.length} ports of call</p>
+        <ol class="reader-ports">${p.stops.map((s, i) => `
+          <li><a href="stories/${p.slug}/#${s.slug}"><span class="reader-port-n mono">${String(i + 1).padStart(2, "0")}</span><span><strong>${escapeHtml(s.name)}</strong><span class="mono">${escapeHtml(s.country)}${s.year ? ` · ${s.year}` : ""}</span></span></a></li>`).join("")}
+        </ol>
+        <a class="button reader-voyage" href="stories/${p.slug}/">Open the full voyage ${icon("arrow")}</a>
+      </section>`;
   }
 
   /* ---------------- Tipps und Top 3 Essen im Bericht ---------------- */
@@ -521,7 +550,7 @@
   // Einträge in p.instagram: entweder ein Link (Text) oder { url, place, year }.
   // Gibt es mehrere Orte, erscheinen Filter-Chips, mit denen man auswählt, was man sehen will.
   const instaItems = (p) =>
-    (p.instagram || [])
+    [...(p.instagram || []), ...p.stops.flatMap((s) => (s.instagram || []).map((u) => ({ url: u, place: s.name, year: s.year })))]
       .map((i) => (typeof i === "string" ? { url: i } : i))
       .map((i) => ({ ...i, url: instaUrl(i.url) }))
       .filter((i) => i.url);
@@ -682,14 +711,16 @@
 
   /* ---------------- Start: Link mit #ort öffnet den Bericht ---------------- */
   svg.call(zoom.transform, home());
-  const fromHash = places.find((p) => `#${p.slug}` === location.hash);
+  // #ort, auch alte Links auf einzelne Häfen (#jamaica öffnet die Kreuzfahrt)
+  const placeForHash = (h) => places.find((p) => `#${p.slug}` === h) || places.find((p) => p.stops.some((s) => `#${s.slug}` === h));
+  const fromHash = placeForHash(location.hash);
   if (fromHash) {
     svg.call(zoom.transform, targetFor(fromHash));
     openReader(fromHash);
   }
   // Auch ein #ort-Link auf derselben Seite öffnet den Bericht
   window.addEventListener("hashchange", () => {
-    const p = places.find((q) => `#${q.slug}` === location.hash);
+    const p = placeForHash(location.hash);
     if (p && p !== readerPlace) { svg.call(zoom.transform, targetFor(p)); openReader(p); }
   });
 
