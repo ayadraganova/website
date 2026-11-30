@@ -26,6 +26,9 @@
   const hero = document.querySelector(".voyage-hero");
   const end = document.querySelector(".voyage-end");
   if (!ports.length || !ship) return;
+  // Rundreise: der Satz am Ende ist die letzte Station (zurück zum Start)
+  const finalEl = document.querySelector("[data-final]");
+  const marks = finalEl ? [...ports, finalEl] : ports;
 
   const lens = legs.map((l) => l.getTotalLength());
   legs.forEach((l, i) => { l.style.strokeDasharray = `${lens[i]} ${lens[i]}`; l.style.strokeDashoffset = lens[i]; });
@@ -33,7 +36,7 @@
   // Ziel: Position 0 … ports.length-1 (Bruchteile = unterwegs zwischen zwei Häfen)
   function target() {
     const mid = window.innerHeight * 0.5;
-    const c = ports.map((p) => { const r = p.getBoundingClientRect(); return r.top + Math.min(r.height, window.innerHeight) * 0.35; });
+    const c = marks.map((p) => { const r = p.getBoundingClientRect(); return r.top + Math.min(r.height, window.innerHeight) * 0.35; });
     if (mid <= c[0]) return 0;
     for (let i = 0; i < c.length - 1; i++) {
       if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
@@ -56,10 +59,10 @@
       ship.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)})`);
       rot.setAttribute("transform", `rotate(${ang.toFixed(1)})`);
     }
-    const active = Math.round(t);
-    if (active !== lastActive) {
-      lastActive = active;
-      dots.forEach((d, i) => { d.classList.toggle("is-active", i === active); d.classList.toggle("is-done", i < active); });
+    const r = Math.round(t), active = r % ports.length; // r = ports.length: zurück am Start
+    if (r !== lastActive) {
+      lastActive = r;
+      dots.forEach((d, i) => { d.classList.toggle("is-active", i === active); d.classList.toggle("is-done", i < r); });
       ports.forEach((p, i) => p.classList.toggle("is-active", i === active));
     }
   }
@@ -74,8 +77,8 @@
     if (!raf) raf = requestAnimationFrame(tick);
     if (progress) {
       const h = hero.getBoundingClientRect(), e = end.getBoundingClientRect();
-      progress.classList.toggle("is-on", h.bottom < window.innerHeight * 0.4 && e.top > window.innerHeight * 0.3);
-      progress.style.setProperty("--p", (goal / Math.max(1, ports.length - 1)).toFixed(4));
+      progress.classList.toggle("is-on", h.bottom < window.innerHeight * 0.4 && e.top > window.innerHeight * (finalEl ? -0.2 : 0.3));
+      progress.style.setProperty("--p", (goal / Math.max(1, marks.length - 1)).toFixed(4));
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });

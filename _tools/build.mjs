@@ -40,7 +40,8 @@ const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const MARKERS = {
   heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
   home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>',
-  ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>'
+  ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>',
+  car: '<path d="M2.5 16.5v-4c0-1 .6-1.8 1.6-2.1l1.9-.5 2.1-3.7A2 2 0 0 1 9.8 5h4.4a2 2 0 0 1 1.7 1.2l2.1 3.7 1.9.5c1 .3 1.6 1.1 1.6 2.1v4z"/><circle cx="7.3" cy="17.6" r="2.4"/><circle cx="16.7" cy="17.6" r="2.4"/>'
 };
 const ICONS = {
   instagram: '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".7" fill="currentColor" stroke="none"/>',
@@ -252,7 +253,7 @@ function storyPage(p) {
   <link rel="alternate" type="application/rss+xml" title="Aya Draganova – Travel Journal" href="${SITE}/feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=20261202">
+  <link rel="stylesheet" href="/style.css?v=20261204">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -316,7 +317,7 @@ ${locator(p)}
   </main>
 ${footer}
 
-  <script src="/site.js?v=20261202" defer></script>
+  <script src="/site.js?v=20261204" defer></script>
 </body>
 </html>
 `;
@@ -352,7 +353,7 @@ let redirects = 0;
 for (const p of places) {
   const dir = path.join(storiesDir, p.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), rel(p.type === "cruise" ? cruisePage(p) : storyPage(p)));
+  fs.writeFileSync(path.join(dir, "index.html"), rel(p.stops.length > 1 ? cruisePage(p) : storyPage(p)));
   // Alte Einzelseiten der Häfen leiten auf den Hafen in der Kreuzfahrt-Story weiter
   for (const st of p.stops) {
     if (places.some((q) => q.slug === st.slug)) continue;

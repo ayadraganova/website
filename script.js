@@ -39,7 +39,8 @@
   const MARKERS = {
     heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
     home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>',
-    ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>'
+    ship: '<path d="M2.5 13.5h19l-2.7 5a2 2 0 0 1-1.8 1H7a2 2 0 0 1-1.8-1zM5.5 12.5v-2.8a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v2.8zM9.5 7.7V5.2a1 1 0 0 1 1-1h3.5v3.5z"/>',
+    car: '<path d="M2.5 16.5v-4c0-1 .6-1.8 1.6-2.1l1.9-.5 2.1-3.7A2 2 0 0 1 9.8 5h4.4a2 2 0 0 1 1.7 1.2l2.1 3.7 1.9.5c1 .3 1.6 1.1 1.6 2.1v4z"/><circle cx="7.3" cy="17.6" r="2.4"/><circle cx="16.7" cy="17.6" r="2.4"/>'
   };
   const markerIcon = (name, cls = "marker-icon") =>
     MARKERS[name] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[name]}</svg>` : "";
@@ -231,6 +232,7 @@
   pins.append("circle").attr("class", "pin-dot").attr("r", 5.5);
   // Besondere Orte (Feld "marker"): Stecknadel mit Herz bzw. Haus, Spitze genau auf dem Ort
   const marked = pins.filter((d) => MARKERS[d.marker]).classed("has-marker", true);
+  marked.raise(); // besondere Pins liegen über den normalen Punkten
   const badge = marked.append("g").attr("class", "pin-badge");
   badge.append("path").attr("class", "pin-drop").attr("d", "M0 0C-3.5-6-11-10.5-11-18.5a11 11 0 1 1 22 0C11-10.5 3.5-6 0 0z");
   badge.append("g").attr("class", "pin-glyph").attr("transform", "translate(-6.6 -25.1) scale(.55)").html((d) => MARKERS[d.marker]);
@@ -319,7 +321,7 @@
     projection.fitExtent([[pad, pad], [W - pad, H - pad]], { type: "MultiPoint", coordinates: [[-180, -58], [180, 80]] });
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
     countries.attr("d", path);
-    routePaths.attr("d", (p) => routeLine(p.stops.map((s) => projection(s.anchor))));
+    routePaths.attr("d", (p) => routeLine([...p.stops, ...(p.loop ? [p.stops[0]] : [])].map((s) => projection(s.anchor))));
     zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
     placePins();
   };
@@ -464,7 +466,7 @@
       <article class="reader-article">
         <p class="eyebrow">${markerIcon(p.marker, "marker-icon eyebrow-marker")}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
         <h2 id="reader-title">${escapeHtml(p.title)}</h2>
-        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${p.stops.length ? `${p.stops.length} ports` : fmtCoord(p.lat, p.lng)}</span></div>
+        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${p.stops.length ? `${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports"}` : fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
         ${stopsBlock(p)}
@@ -499,11 +501,11 @@
     if (!p.stops.length) return "";
     return `
       <section class="reader-section" aria-labelledby="ports-title">
-        <p class="eyebrow" id="ports-title">${p.stops.length} ports of call</p>
+        <p class="eyebrow" id="ports-title">${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports of call"}</p>
         <ol class="reader-ports">${p.stops.map((s, i) => `
           <li><a href="stories/${p.slug}/#${s.slug}"><span class="reader-port-n mono">${String(i + 1).padStart(2, "0")}</span><span><strong>${escapeHtml(s.name)}</strong><span class="mono">${escapeHtml(s.country)}${s.year ? ` · ${s.year}` : ""}</span></span></a></li>`).join("")}
         </ol>
-        <a class="button reader-voyage" href="stories/${p.slug}/">Open the full voyage ${icon("arrow")}</a>
+        <a class="button reader-voyage" href="stories/${p.slug}/">${p.type === "roadtrip" ? "Open the whole road trip" : "Open the full voyage"} ${icon("arrow")}</a>
       </section>`;
   }
 
@@ -683,7 +685,7 @@
   const highlights = places.filter((p) => p.highlight);
   const pinned = places.filter((p) => p.pinned && !p.highlight);
   const featured = [...pinned, ...places.filter((p) => !p.pinned && !p.highlight).slice(0, LATEST)];
-  const PIN_LABEL = { home: "My home", heart: "My home country", ship: "Highlight" };
+  const PIN_LABEL = { home: "My home", heart: "My home country", ship: "Highlight", car: "Road trip" };
   // Highlight-Karte: Mini-Ozean mit Schiff (Wellen laufen nahtlos über 2880 Einheiten)
   const wave = (period, amp, base, h) => {
     let d = `M0 ${base}`;
@@ -692,7 +694,7 @@
   };
   const highlightCard = (p) => {
     const countries = new Set(p.stops.map((s) => s.country)).size;
-    const meta = [p.stops.length ? `${p.stops.length} ports` : "", countries ? `${countries} countries` : "", p.date].filter(Boolean).join(" · ");
+    const meta = [p.stops.length ? `${p.stops.length} ${p.type === "roadtrip" ? "stops" : "ports"}` : "", countries ? `${countries} countries` : "", p.date].filter(Boolean).join(" · ");
     return `
       <li class="highlight-item" data-reveal><a class="highlight" href="stories/${p.slug}/">
         <span class="highlight-sea" aria-hidden="true">
@@ -707,7 +709,7 @@
           <span class="highlight-title">${escapeHtml(p.title)}</span>
           <span class="highlight-meta mono">${escapeHtml(meta)}</span>
           ${p.excerpt ? `<span class="highlight-excerpt">${escapeHtml(p.excerpt)}</span>` : ""}
-          <span class="button highlight-cta">${p.type === "cruise" ? "Set sail" : "Read the story"} ${icon("arrow")}</span>
+          <span class="button highlight-cta">${p.type === "cruise" ? "Set sail" : p.type === "roadtrip" ? "Hit the road" : "Read the story"} ${icon("arrow")}</span>
         </span>
       </a></li>`;
   };
