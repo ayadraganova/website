@@ -878,5 +878,6 @@ const places = [
 // Länder, in denen du warst, aber (noch) ohne Bericht. Sie werden auf der Karte pink
 // und zählen zum Fortschritt. Englische Namen, z.B. "Italy", "Spain", "Greece", "USA".
 const visitedCountries = [
-  "Croatia" // Dubrovnik liegt auf der Karte knapp an der Grenze zu Bosnien
+  "Austria", "Croatia", "Finland", "Hong Kong", "Monaco", "Morocco",
+  "North Macedonia", "Norway", "Poland", "Slovenia", "Vatican"
 ];
