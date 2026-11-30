@@ -1,29 +1,30 @@
-// Hier trägst du alle Orte ein, an denen du schon warst.
+// Hier trägst du alle Orte ein, an denen du schon warst (Texte auf Englisch).
 // Die Einträge unten sind nur BEISPIELE – ersetze sie durch deine echten Reisen.
 //
 // lat / lng: Koordinaten (z.B. bei Google Maps Rechtsklick auf den Ort -> Zahlen anklicken)
+// date:      frei formulierbar, z.B. "Spring 2024"
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
-// text:      dein Reiseblog-Text (Absätze mit \n\n trennen)
+// text:      dein Reisebericht (Absätze mit \n\n trennen)
 
 const places = [
   {
     name: "Paris",
-    country: "Frankreich",
+    country: "France",
     lat: 48.8566,
     lng: 2.3522,
-    date: "Frühling 2024",
-    title: "Croissants am Seine-Ufer",
-    text: "Das ist ein Beispieltext. Erzähl hier, was du erlebt hast, was dir am besten gefallen hat und welche Tipps du anderen geben würdest.\n\nHier kommt ein zweiter Absatz.",
+    date: "Spring 2024",
+    title: "Croissants by the Seine",
+    text: "This is sample text. Tell the story of what you experienced, what you loved most, and the tips you'd pass on to others.\n\nAnd here's a second paragraph.",
     image: ""
   },
   {
-    name: "Tokio",
+    name: "Tokyo",
     country: "Japan",
     lat: 35.6762,
     lng: 139.6503,
-    date: "Herbst 2023",
-    title: "Neon, Ramen und Kirschblüten-Träume",
-    text: "Beispieltext: Schreib hier über deine Reise nach Tokio.",
+    date: "Autumn 2023",
+    title: "Neon, ramen and cherry blossom dreams",
+    text: "Sample text: write about your trip to Tokyo here.",
     image: ""
   },
   {
@@ -31,19 +32,19 @@ const places = [
     country: "USA",
     lat: 40.7128,
     lng: -74.006,
-    date: "Sommer 2022",
-    title: "Eine Stadt, die nie schläft",
-    text: "Beispieltext: Schreib hier über deine Reise nach New York.",
+    date: "Summer 2022",
+    title: "The city that never sleeps",
+    text: "Sample text: write about your trip to New York here.",
     image: ""
   },
   {
-    name: "Lissabon",
+    name: "Lisbon",
     country: "Portugal",
     lat: 38.7223,
     lng: -9.1393,
     date: "Winter 2023",
-    title: "Pastel de Nata und Straßenbahnen",
-    text: "Beispieltext: Schreib hier über deine Reise nach Lissabon.",
+    title: "Pastéis de nata and old yellow trams",
+    text: "Sample text: write about your trip to Lisbon here.",
     image: ""
   }
 ];

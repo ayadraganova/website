@@ -1,6 +1,6 @@
 // =====================================================================
-// Alles über dich – diese Datei steuert den Bereich "Über mich".
-// Leere Felder ("") werden auf der Seite automatisch ausgeblendet,
+// Alles über dich – diese Datei steuert den Bereich "About".
+// Texte auf Englisch. Leere Felder ("") werden automatisch ausgeblendet,
 // so gibt es nie tote Links oder leere Zeilen.
 // =====================================================================
 
@@ -13,21 +13,21 @@ const profile = {
   photo: "",
 
   // Kurzer Einstiegssatz, groß dargestellt
-  intro: "Platzhalter: Ein Satz, der zeigt, wer du bist und warum du reist.",
+  intro: "Placeholder: one sentence about who you are and why you travel.",
 
   // Ein paar Absätze über dich
   bio: [
-    "Platzhalter: Erzähl hier, was du machst, wo du lebst und wie du zum Reisen gekommen bist.",
-    "Platzhalter: Was suchst du an einem neuen Ort? Was nimmst du mit nach Hause? Was erwartet Leserinnen und Leser in deinem Journal?"
+    "Placeholder: tell people what you do, where you live, and how you got into travelling.",
+    "Placeholder: what do you look for in a new place? What do you bring home with you? What can readers expect from your journal?"
   ],
 
   // Steckbrief – leere Werte werden ausgeblendet
   facts: [
-    { label: "Zuhause", value: "" },
-    { label: "Beruf", value: "" },
-    { label: "Sprachen", value: "" },
-    { label: "Lieblingsort", value: "" },
-    { label: "Nächstes Ziel", value: "" }
+    { label: "Home", value: "" },
+    { label: "Work", value: "" },
+    { label: "Languages", value: "" },
+    { label: "Favourite place", value: "" },
+    { label: "Next destination", value: "" }
   ],
 
   // Social Media – network bestimmt das Icon:

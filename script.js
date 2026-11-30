@@ -12,7 +12,7 @@
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
   const fmtCoord = (lat, lng) =>
-    `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"} · ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? "O" : "W"}`;
+    `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"} · ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? "E" : "W"}`;
 
   /* ---------------- Icons (Linienstil, 24er Raster) ---------------- */
   const ICONS = {
@@ -64,7 +64,7 @@
   const portrait = $("#portrait");
   const initials = profile.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
   portrait.innerHTML = profile.photo
-    ? `<img src="${escapeHtml(profile.photo)}" alt="Porträt von ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
+    ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
     : `<div class="portrait-monogram" aria-hidden="true"><span>${escapeHtml(initials)}</span></div>`;
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
 
@@ -77,7 +77,7 @@
 
   const links = [
     ...(profile.socials || []).filter((s) => s.url),
-    { network: "mail", label: "E-Mail", handle: profile.email, url: `mailto:${profile.email}` }
+    { network: "mail", label: "Email", handle: profile.email, url: `mailto:${profile.email}` }
   ];
 
   $("#socials").innerHTML = links
@@ -99,6 +99,7 @@
   /* ---------------- Karte ---------------- */
   const mapEl = $("#map");
   let W = 960, H = 520, k = 1;
+  let mapEngaged = false;  // Mausrad-Zoom freigeschaltet?
   let active = null;       // Ort mit offener Vorschau
   let readerPlace = null;  // Ort im offenen Bericht
 
@@ -139,9 +140,10 @@
 
   const zoom = d3.zoom()
     .scaleExtent([1, 24])
-    // Mausrad nur mit Strg/⌘, Touch nur mit zwei Fingern – so bleibt die Seite scrollbar
+    // Mausrad zoomt erst, nachdem man in die Karte geklickt hat (oder mit Strg/⌘ bzw.
+    // Trackpad-Pinch). Touch braucht zwei Finger. So bleibt die Seite normal scrollbar.
     .filter((e) => {
-      if (e.type === "wheel") return e.ctrlKey || e.metaKey;
+      if (e.type === "wheel") return mapEngaged || e.ctrlKey || e.metaKey;
       if (e.type === "touchstart") return e.touches.length > 1;
       return !e.button;
     })
@@ -215,15 +217,9 @@
     })
   );
 
-  // Hinweis, wenn jemand ohne Strg/⌘ über der Karte scrollt
-  const wheelHint = $("#wheel-hint");
-  let hintTimer;
-  mapEl.addEventListener("wheel", (e) => {
-    if (e.ctrlKey || e.metaKey) return;
-    wheelHint.classList.add("is-visible");
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(() => wheelHint.classList.remove("is-visible"), 1100);
-  }, { passive: true });
+  // Ein Klick in die Karte schaltet das Zoomen per Mausrad frei, bis die Maus die Karte verlässt
+  mapEl.addEventListener("pointerdown", () => { mapEngaged = true; });
+  mapEl.addEventListener("pointerleave", () => { mapEngaged = false; });
 
   /* ---------------- Vorschau-Popup ---------------- */
   const popup = $("#popup");
@@ -256,9 +252,9 @@
         <div class="popup-meta"><span class="mono">${escapeHtml(p.country)}</span><span class="mono">${escapeHtml(p.date)}</span></div>
         <h3 id="popup-title">${escapeHtml(p.title)}</h3>
         ${p.excerpt ? `<p>${escapeHtml(p.excerpt)}</p>` : ""}
-        <button type="button" class="button" data-read>Bericht lesen ${icon("arrow")}</button>
+        <button type="button" class="button" data-read>Read the story ${icon("arrow")}</button>
       </div>
-      <button type="button" class="icon-button popup-close" data-close aria-label="Vorschau schließen">${icon("close")}</button>`;
+      <button type="button" class="icon-button popup-close" data-close aria-label="Close preview">${icon("close")}</button>`;
     popup.hidden = false;
     // Einblend-Animation bei jedem Öffnen neu starten
     popup.style.animation = "none"; void popup.offsetWidth; popup.style.animation = "";
@@ -302,7 +298,7 @@
     readerInner.innerHTML = `
       <div class="reader-bar">
         <span class="mono">${String(p.index + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")}</span>
-        <button type="button" class="icon-button" data-close aria-label="Bericht schließen">${icon("close")}</button>
+        <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
       </div>
       <article class="reader-article">
         <p class="eyebrow">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
@@ -312,9 +308,9 @@
         <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
       </article>
       ${places.length > 1 ? `
-      <nav class="reader-nav" aria-label="Weitere Reiseberichte">
-        <button type="button" data-go="${prev.index}"><span class="mono">← Vorheriger</span><span>${escapeHtml(prev.name)}</span></button>
-        <button type="button" data-go="${next.index}"><span class="mono">Nächster →</span><span>${escapeHtml(next.name)}</span></button>
+      <nav class="reader-nav" aria-label="More stories">
+        <button type="button" data-go="${prev.index}"><span class="mono">← Previous</span><span>${escapeHtml(prev.name)}</span></button>
+        <button type="button" data-go="${next.index}"><span class="mono">Next →</span><span>${escapeHtml(next.name)}</span></button>
       </nav>` : ""}`;
 
     readerInner.querySelector("[data-close]").addEventListener("click", () => reader.close());
