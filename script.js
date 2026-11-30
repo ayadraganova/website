@@ -2,6 +2,7 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileQuery = window.matchMedia("(max-width: 720px)");
   const $ = (sel) => document.querySelector(sel);
 
   const escapeHtml = (s = "") =>
@@ -10,13 +11,33 @@
   const slugify = (s) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+  const fmtCoord = (lat, lng) =>
+    `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"} · ${Math.abs(lng).toFixed(2)}° ${lng >= 0 ? "O" : "W"}`;
+
+  /* ---------------- Icons (Linienstil, 24er Raster) ---------------- */
+  const ICONS = {
+    instagram: '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".7" fill="currentColor" stroke="none"/>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/>',
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+    youtube: '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="m9.8 15.3 5.7-3.3-5.7-3.3z"/>',
+    x: '<path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8M20 4l-6.6 6.6"/>',
+    pinterest: '<circle cx="12" cy="12" r="10"/><path d="M10.6 21.5l1.7-7.4"/><path d="M8.3 14.2C7.5 13.6 7 12.5 7 11.3 7 8.6 9.2 6.3 12.6 6.3c3 0 5.2 2 5.2 4.6 0 2.7-1.4 4.6-3.4 4.6-1.1 0-1.9-.8-1.7-1.9l.8-3.3"/>',
+    mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    arrowUpRight: '<path d="M7 17 17 7M8 7h9v9"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.arrowUpRight}</svg>`;
+
   /* ---------------- Daten ---------------- */
   const world = topojson.feature(WORLD_TOPO, WORLD_TOPO.objects.countries);
   world.features = world.features.filter((f) => f.id !== "010"); // ohne Antarktis
 
   // Land zu jedem Ort automatisch finden (auch knapp an der Küste)
   const findCountry = (lng, lat) => {
-    const offsets = [[0, 0], [.5, 0], [-.5, 0], [0, .5], [0, -.5], [1, 0], [-1, 0], [0, 1], [0, -1], [1.5, 1.5], [-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5]];
+    const offsets = [[0, 0], [.3, 0], [-.3, 0], [0, .3], [0, -.3], [.8, 0], [-.8, 0], [0, .8], [0, -.8], [1.5, 1.5], [-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5]];
     for (const [dx, dy] of offsets) {
       const hit = world.features.find((f) => d3.geoContains(f, [lng + dx, lat + dy]));
       if (hit) return hit;
@@ -28,6 +49,9 @@
     p.index = i;
     p.slug = slugify(p.name);
     p.feature = findCountry(p.lng, p.lat);
+    p.paragraphs = (p.text || "").split(/\n\n+/).filter(Boolean);
+    const first = p.paragraphs[0] || "";
+    p.excerpt = first.length > 140 ? first.slice(0, first.lastIndexOf(" ", 136)) + " …" : first;
   });
 
   const visitedIds = new Set(places.map((p) => p.feature && p.feature.id).filter(Boolean));
@@ -36,28 +60,55 @@
   $("#stat-countries").textContent = new Set(places.map((p) => p.country)).size;
   $("#year").textContent = new Date().getFullYear();
 
-  /* ---------------- Social Links ---------------- */
-  const socials = $("#socials");
-  profile.socials
-    .filter((s) => s.url)
-    .forEach((s) => {
-      const li = document.createElement("li");
-      li.innerHTML = `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.label)} <span aria-hidden="true">↗</span></a>`;
-      socials.appendChild(li);
-    });
+  /* ---------------- Über mich ---------------- */
+  const portrait = $("#portrait");
+  const initials = profile.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
+  portrait.innerHTML = profile.photo
+    ? `<img src="${escapeHtml(profile.photo)}" alt="Porträt von ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
+    : `<div class="portrait-monogram" aria-hidden="true"><span>${escapeHtml(initials)}</span></div>`;
+  portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
 
-  let current = null;
+  $("#about-intro").textContent = profile.intro || "";
+  $("#about-bio").innerHTML = (profile.bio || []).map((t) => `<p>${escapeHtml(t)}</p>`).join("");
+  $("#facts").innerHTML = (profile.facts || [])
+    .filter((f) => f.value)
+    .map((f) => `<div><dt>${escapeHtml(f.label)}</dt><dd>${escapeHtml(f.value)}</dd></div>`)
+    .join("");
+
+  const links = [
+    ...(profile.socials || []).filter((s) => s.url),
+    { network: "mail", label: "E-Mail", handle: profile.email, url: `mailto:${profile.email}` }
+  ];
+
+  $("#socials").innerHTML = links
+    .map((s) => {
+      const external = !s.url.startsWith("mailto:");
+      return `<li><a class="social" href="${escapeHtml(s.url)}"${external ? ' target="_blank" rel="noopener"' : ""}>
+        <span class="social-icon">${icon(s.network)}</span>
+        <span class="social-text"><strong>${escapeHtml(s.label)}</strong>${s.handle ? `<span>${escapeHtml(s.handle)}</span>` : ""}</span>
+        <span class="social-arrow">${icon("arrowUpRight")}</span>
+      </a></li>`;
+    })
+    .join("");
+
+  $("#footer-socials").innerHTML = links
+    .filter((s) => s.network !== "mail")
+    .map((s) => `<li><a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(s.label)}">${icon(s.network)}</a></li>`)
+    .join("");
 
   /* ---------------- Karte ---------------- */
-  // Die Karte füllt immer genau ihre Fläche aus und wird bei Größenänderung neu berechnet
   const mapEl = $("#map");
-  let W = 960, H = 520;
+  let W = 960, H = 520, k = 1;
+  let active = null;       // Ort mit offener Vorschau
+  let readerPlace = null;  // Ort im offenen Bericht
+
   const projection = d3.geoEqualEarth();
   const path = d3.geoPath(projection);
-
   const svg = d3.select(mapEl).append("svg");
-
   const layer = svg.append("g");
+
+  const sphere = layer.append("path").datum({ type: "Sphere" }).attr("class", "sphere");
+  const graticule = layer.append("path").datum(d3.geoGraticule10()).attr("class", "graticule");
 
   const countries = layer.append("g")
     .selectAll("path")
@@ -72,14 +123,14 @@
     .attr("class", "pin")
     .attr("tabindex", 0)
     .attr("role", "button")
+    .attr("aria-haspopup", "dialog")
     .attr("aria-label", (d) => `${d.name}, ${d.country}: ${d.title}`);
 
   pins.append("circle").attr("class", "pin-hit").attr("r", 22);
   pins.append("circle").attr("class", "pin-halo").attr("r", 7);
-  pins.append("circle").attr("class", "pin-dot").attr("r", 6);
+  pins.append("circle").attr("class", "pin-dot").attr("r", 5.5);
   pins.append("text").attr("class", "pin-label").attr("y", -16).text((d) => d.name);
 
-  let k = 1;
   const placePins = () =>
     pins.attr("transform", (d) => {
       const [x, y] = projection([d.lng, d.lat]);
@@ -87,7 +138,7 @@
     });
 
   const zoom = d3.zoom()
-    .scaleExtent([1, 8])
+    .scaleExtent([1, 24])
     // Mausrad nur mit Strg/⌘, Touch nur mit zwei Fingern – so bleibt die Seite scrollbar
     .filter((e) => {
       if (e.type === "wheel") return e.ctrlKey || e.metaKey;
@@ -98,179 +149,231 @@
       k = e.transform.k;
       layer.attr("transform", e.transform);
       placePins();
+      positionPopup();
     });
 
-  svg.call(zoom).on("dblclick.zoom", null);
+  svg.call(zoom);
 
   const layout = () => {
     W = Math.max(280, mapEl.clientWidth);
-    H = Math.max(200, mapEl.clientHeight);
-    const pad = Math.min(W, H) * 0.06;
+    H = Math.max(240, mapEl.clientHeight);
+    const pad = Math.min(W, H) * 0.05;
     projection.fitExtent([[pad, pad], [W - pad, H - pad]], world);
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
+    sphere.attr("d", path);
+    graticule.attr("d", path);
     countries.attr("d", path);
     zoom.extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]]);
     placePins();
   };
   layout();
 
-  let lastSize = `${W}x${H}`;
+  const animate = (sel, ms = 900) => (reduceMotion.matches ? sel : sel.transition().duration(ms).ease(d3.easeCubicInOut));
+
+  // Zoomziel: Ort leicht unterhalb der Mitte, damit die Vorschau darüber Platz hat
+  const targetFor = (p) => {
+    const [x, y] = projection([p.lng, p.lat]);
+    const scale = Math.max(k, 4);
+    const offsetY = mobileQuery.matches ? -H * 0.18 : H * 0.12;
+    return d3.zoomIdentity.translate(W / 2, H / 2 + offsetY).scale(scale).translate(-x, -y);
+  };
+  const flyTo = (p) => animate(svg).call(zoom.transform, targetFor(p));
+
+  // Startansicht: auf breiten Bildschirmen die ganze Welt. Auf schmalen (Handy)
+  // wird so weit gezoomt, dass die Karte die Höhe füllt – zentriert auf die Orte.
+  const home = () => {
+    const [[x0, y0], [x1, y1]] = path.bounds(world);
+    const xs = places.map((p) => projection([p.lng, p.lat])[0]);
+    const span = xs.length > 1 ? Math.max(...xs) - Math.min(...xs) : 0;
+    const fitHeight = (H * 0.82) / (y1 - y0);
+    const fitPins = span ? (W * 0.84) / span : fitHeight; // alle Pins bleiben sichtbar
+    const scale = Math.min(Math.max(Math.min(fitHeight, fitPins), 1), 3.2);
+    if (scale <= 1.05) return d3.zoomIdentity;
+    const cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : (x0 + x1) / 2;
+    return d3.zoomIdentity.translate(W / 2, H / 2).scale(scale).translate(-cx, -(y0 + y1) / 2);
+  };
+
+  let lastSize = `${mapEl.clientWidth}x${mapEl.clientHeight}`;
   new ResizeObserver(() => {
     const size = `${mapEl.clientWidth}x${mapEl.clientHeight}`;
     if (size === lastSize) return;
     lastSize = size;
     layout();
-    if (current) flyTo(current, true);
-    else svg.call(zoom.transform, d3.zoomIdentity);
+    const focus = active || readerPlace;
+    svg.call(zoom.transform, focus ? targetFor(focus) : home());
   }).observe(mapEl);
-
-  const animate = (sel) => (reduceMotion.matches ? sel : sel.transition().duration(800).ease(d3.easeCubicInOut));
 
   document.querySelectorAll("[data-zoom]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const action = btn.dataset.zoom;
-      if (action === "in") animate(svg).call(zoom.scaleBy, 1.6);
-      if (action === "out") animate(svg).call(zoom.scaleBy, 1 / 1.6);
-      if (action === "reset") animate(svg).call(zoom.transform, d3.zoomIdentity);
+      if (action === "in") animate(svg, 450).call(zoom.scaleBy, 1.8);
+      if (action === "out") animate(svg, 450).call(zoom.scaleBy, 1 / 1.8);
+      if (action === "reset") {
+        closePopup();
+        animate(svg).call(zoom.transform, home());
+      }
     })
   );
 
-  const flyTo = (p, instant = false) => {
-    const [x, y] = projection([p.lng, p.lat]);
-    const scale = Math.max(k, 3);
-    const t = d3.zoomIdentity.translate(W / 2, H / 2).scale(scale).translate(-x, -y);
-    (instant ? svg : animate(svg)).call(zoom.transform, t);
-  };
+  // Hinweis, wenn jemand ohne Strg/⌘ über der Karte scrollt
+  const wheelHint = $("#wheel-hint");
+  let hintTimer;
+  mapEl.addEventListener("wheel", (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    wheelHint.classList.add("is-visible");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => wheelHint.classList.remove("is-visible"), 1100);
+  }, { passive: true });
 
-  /* ---------------- Panel ---------------- */
-  const panel = $("#panel");
+  /* ---------------- Vorschau-Popup ---------------- */
+  const popup = $("#popup");
 
-  const renderIntro = () => {
-    panel.innerHTML = `
-      <div class="panel-intro">
-        <p class="eyebrow">Reisebericht</p>
-        <h3>Wähle einen Ort.</h3>
-        <p>Klick auf einen Pin, einen Stempel oder einen Eintrag im Journal. Der Bericht erscheint dann hier.</p>
-        ${places.length ? `<button type="button" class="button button-small" data-start>Mit ${escapeHtml(places[0].name)} beginnen</button>` : ""}
-      </div>`;
-    const start = panel.querySelector("[data-start]");
-    if (start) start.addEventListener("click", () => select(places[0]));
-  };
-
-  const renderPlace = (p) => {
-    const prev = places[(p.index - 1 + places.length) % places.length];
-    const next = places[(p.index + 1) % places.length];
-    const paragraphs = (p.text || "").split(/\n\n+/).map((t) => `<p>${escapeHtml(t)}</p>`).join("");
-    const image = p.image
-      ? `<img class="panel-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" loading="lazy" width="800" height="600">`
-      : "";
-
-    panel.innerHTML = `
-      <div class="panel-top">
-        <button type="button" class="ghost-button" data-back><span aria-hidden="true">←</span> Alle Orte</button>
-        <span class="panel-counter">${p.index + 1} / ${places.length}</span>
-      </div>
-      <p class="eyebrow">${escapeHtml(p.name)}, ${escapeHtml(p.country)} · ${escapeHtml(p.date)}</p>
-      <h3>${escapeHtml(p.title)}</h3>
-      ${image}
-      <div class="panel-body">${paragraphs}</div>
-      ${places.length > 1 ? `
-      <nav class="panel-nav" aria-label="Weitere Orte">
-        <button type="button" data-go="${prev.index}"><small>Zurück</small><span>${escapeHtml(prev.name)}</span></button>
-        <button type="button" data-go="${next.index}"><small>Weiter</small><span>${escapeHtml(next.name)}</span></button>
-      </nav>` : ""}`;
-
-    panel.querySelector("[data-back]").addEventListener("click", clear);
-    panel.querySelectorAll("[data-go]").forEach((b) =>
-      b.addEventListener("click", () => select(places[Number(b.dataset.go)]))
-    );
-    panel.scrollTop = 0;
-  };
-
-  const markSelection = () => {
-    pins.classed("is-selected", (d) => d === current).attr("aria-pressed", (d) => String(d === current));
-    if (current) pins.filter((d) => d === current).raise();
-    countries.classed("is-active", (d) => current && current.feature && d.id === current.feature.id);
-    document.querySelectorAll("[data-place]").forEach((el) => {
-      const on = current && Number(el.dataset.place) === current.index;
-      el.classList.toggle("is-selected", on);
-      el.setAttribute("aria-pressed", String(on));
-    });
-  };
-
-  function select(p, { scroll = false } = {}) {
-    current = p;
-    renderPlace(p);
-    markSelection();
-    flyTo(p);
-    history.replaceState(null, "", `#${p.slug}`);
-    if (scroll) {
-      $("#karte").scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" });
-      panel.focus({ preventScroll: true });
-    }
+  function positionPopup() {
+    if (!active || popup.hidden) return;
+    if (mobileQuery.matches) { popup.style.transform = "none"; return; }
+    const t = d3.zoomTransform(svg.node());
+    const [px, py] = projection([active.lng, active.lat]);
+    const x = t.applyX(px), y = t.applyY(py);
+    const w = popup.offsetWidth, h = popup.offsetHeight, gap = 20, m = 16;
+    const left = Math.min(Math.max(x - w / 2, m), W - w - m);
+    let top = y - h - gap;
+    if (top < m) top = Math.min(y + gap, H - h - m);
+    popup.style.transform = `translate(${left}px, ${top}px)`;
   }
 
-  function clear() {
-    current = null;
-    renderIntro();
+  function markSelection() {
+    const sel = active || readerPlace;
+    pins.classed("is-selected", (d) => d === sel);
+    if (sel) pins.filter((d) => d === sel).raise();
+    countries.classed("is-active", (d) => !!(sel && sel.feature && d.id === sel.feature.id));
+  }
+
+  function openPopup(p, { focus = false } = {}) {
+    active = p;
+    popup.innerHTML = `
+      ${p.image ? `<img class="popup-image" src="${escapeHtml(p.image)}" alt="" loading="lazy" width="640" height="360">` : ""}
+      <div class="popup-body">
+        <div class="popup-meta"><span class="mono">${escapeHtml(p.country)}</span><span class="mono">${escapeHtml(p.date)}</span></div>
+        <h3 id="popup-title">${escapeHtml(p.title)}</h3>
+        ${p.excerpt ? `<p>${escapeHtml(p.excerpt)}</p>` : ""}
+        <button type="button" class="button" data-read>Bericht lesen ${icon("arrow")}</button>
+      </div>
+      <button type="button" class="icon-button popup-close" data-close aria-label="Vorschau schließen">${icon("close")}</button>`;
+    popup.hidden = false;
+    // Einblend-Animation bei jedem Öffnen neu starten
+    popup.style.animation = "none"; void popup.offsetWidth; popup.style.animation = "";
+    popup.querySelector("[data-read]").addEventListener("click", () => openReader(p));
+    popup.querySelector("[data-close]").addEventListener("click", () => closePopup({ returnFocus: true }));
     markSelection();
-    animate(svg).call(zoom.transform, d3.zoomIdentity);
-    history.replaceState(null, "", location.pathname + location.search);
+    positionPopup();
+    flyTo(p);
+    if (focus) popup.querySelector("[data-read]").focus({ preventScroll: true });
+  }
+
+  function closePopup({ returnFocus = false } = {}) {
+    if (!active) return;
+    const was = active;
+    active = null;
+    popup.hidden = true;
+    markSelection();
+    if (returnFocus) pins.filter((d) => d === was).node().focus();
   }
 
   pins
-    .on("click", (e, d) => select(d))
+    .on("click", (e, d) => { e.stopPropagation(); openPopup(d); })
     .on("keydown", (e, d) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        select(d);
-      }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPopup(d, { focus: true }); }
     });
 
-  /* ---------------- Stempel ---------------- */
-  const rotations = [-7, 5, -3, 8, -5, 3];
-  const stamps = $("#stamps");
-  places.slice(0, 6).forEach((p, i) => {
-    const li = document.createElement("li");
-    li.innerHTML = `
-      <button type="button" class="stamp${i % 3 === 1 ? " is-rect" : ""}" style="--r:${rotations[i % rotations.length]}deg" data-place="${p.index}" aria-pressed="false">
-        <span class="stamp-country">${escapeHtml(p.country)}</span>
-        <span class="stamp-name">${escapeHtml(p.name)}</span>
-        <span class="stamp-date">${escapeHtml(p.date)}</span>
-      </button>`;
-    stamps.appendChild(li);
+  svg.on("click", (e) => { if (!e.target.closest(".pin")) closePopup(); });
+
+  /* ---------------- Reisebericht (Seitenpanel) ---------------- */
+  const reader = $("#reader");
+  const readerInner = $("#reader-inner");
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && active && !reader.open) closePopup({ returnFocus: true });
   });
+
+  function renderReader(p) {
+    readerPlace = p;
+    const prev = places[(p.index - 1 + places.length) % places.length];
+    const next = places[(p.index + 1) % places.length];
+    readerInner.innerHTML = `
+      <div class="reader-bar">
+        <span class="mono">${String(p.index + 1).padStart(2, "0")} / ${String(places.length).padStart(2, "0")}</span>
+        <button type="button" class="icon-button" data-close aria-label="Bericht schließen">${icon("close")}</button>
+      </div>
+      <article class="reader-article">
+        <p class="eyebrow">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
+        <h3 id="reader-title">${escapeHtml(p.title)}</h3>
+        <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
+        ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
+        <div class="reader-body">${p.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")}</div>
+      </article>
+      ${places.length > 1 ? `
+      <nav class="reader-nav" aria-label="Weitere Reiseberichte">
+        <button type="button" data-go="${prev.index}"><span class="mono">← Vorheriger</span><span>${escapeHtml(prev.name)}</span></button>
+        <button type="button" data-go="${next.index}"><span class="mono">Nächster →</span><span>${escapeHtml(next.name)}</span></button>
+      </nav>` : ""}`;
+
+    readerInner.querySelector("[data-close]").addEventListener("click", () => reader.close());
+    readerInner.querySelectorAll("[data-go]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const target = places[Number(b.dataset.go)];
+        renderReader(target);
+        readerInner.scrollTop = 0;
+        readerInner.querySelector("[data-close]").focus({ preventScroll: true });
+        history.replaceState(null, "", `#${target.slug}`);
+        markSelection();
+        animate(svg).call(zoom.transform, targetFor(target));
+      })
+    );
+  }
+
+  function openReader(p) {
+    closePopup();
+    renderReader(p);
+    markSelection();
+    if (!reader.open) reader.showModal();
+    readerInner.scrollTop = 0;
+    readerInner.querySelector("[data-close]").focus({ preventScroll: true });
+    history.replaceState(null, "", `#${p.slug}`);
+  }
+
+  reader.addEventListener("close", () => {
+    readerPlace = null;
+    markSelection();
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  // Klick auf den abgedunkelten Hintergrund schließt
+  reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
 
   /* ---------------- Journal ---------------- */
-  const entries = $("#entries");
-  places.forEach((p) => {
-    const li = document.createElement("li");
-    li.innerHTML = `
-      <button type="button" class="entry" data-place="${p.index}" aria-pressed="false">
-        <span class="entry-date">${escapeHtml(p.date)}</span>
-        <span class="entry-main">
-          <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
-          <span class="entry-title">${escapeHtml(p.title)}</span>
-        </span>
-        <span class="entry-arrow" aria-hidden="true">→</span>
-      </button>`;
-    entries.appendChild(li);
-  });
+  $("#entries").innerHTML = places
+    .map((p) => `
+      <li><button type="button" class="entry" data-place="${p.index}" aria-haspopup="dialog">
+        <span class="entry-title">${escapeHtml(p.title)}</span>
+        <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
+        <span class="entry-date mono">${escapeHtml(p.date)}</span>
+        <span class="entry-arrow" aria-hidden="true">${icon("arrow")}</span>
+      </button></li>`)
+    .join("");
 
   document.querySelectorAll("[data-place]").forEach((el) =>
-    el.addEventListener("click", () => select(places[Number(el.dataset.place)], { scroll: true }))
+    el.addEventListener("click", () => {
+      const p = places[Number(el.dataset.place)];
+      svg.call(zoom.transform, targetFor(p));
+      openReader(p);
+    })
   );
 
-  /* ---------------- Start ---------------- */
+  /* ---------------- Start: Link mit #ort öffnet den Bericht ---------------- */
+  svg.call(zoom.transform, home());
   const fromHash = places.find((p) => `#${p.slug}` === location.hash);
   if (fromHash) {
-    current = fromHash;
-    renderPlace(fromHash);
-    markSelection();
-    // nach dem ersten Layout zoomen
-    requestAnimationFrame(() => flyTo(fromHash));
-  } else {
-    renderIntro();
+    svg.call(zoom.transform, targetFor(fromHash));
+    openReader(fromHash);
   }
 
   /* ---------------- Header & Menü ---------------- */
@@ -288,23 +391,16 @@
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("is-open")) {
-      setMenu(false);
-      toggle.focus();
-    }
+    if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); toggle.focus(); }
   });
 
   /* ---------------- Scroll-Einblendung ---------------- */
   const revealEls = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && !reduceMotion.matches) {
     const io = new IntersectionObserver(
-      (items) =>
-        items.forEach((it) => {
-          if (it.isIntersecting) {
-            it.target.classList.add("is-visible");
-            io.unobserve(it.target);
-          }
-        }),
+      (items) => items.forEach((it) => {
+        if (it.isIntersecting) { it.target.classList.add("is-visible"); io.unobserve(it.target); }
+      }),
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     revealEls.forEach((el) => io.observe(el));
