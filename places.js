@@ -39,6 +39,7 @@ const places = [
       { "name": "Kama dessert", "note": "An Estonian grain-and-yoghurt treat I'd never heard of before" }
     ],
     "image": "",
+    "thumb": "images/journal/baltics.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DgDY6gXDXX6/",
@@ -119,6 +120,7 @@ const places = [
       { "name": "Bougatsa", "note": "Sweet custard pastry for breakfast" }
     ],
     "image": "",
+    "thumb": "images/journal/crete.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DfDPLB5jdGs/",
@@ -152,6 +154,7 @@ const places = [
       { "name": "A full Irish breakfast", "note": "The best way to start a long driving day" }
     ],
     "image": "",
+    "thumb": "images/journal/ireland.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DewvAlAjYfm/",
@@ -184,6 +187,7 @@ const places = [
       { "name": "Ensaïmada", "note": "Mallorca's fluffy spiral pastry" }
     ],
     "image": "",
+    "thumb": "images/journal/spain.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CxEYM3JtZLR/",
@@ -216,6 +220,7 @@ const places = [
       { "name": "Smörgås", "note": "Open sandwiches, often with shrimp" }
     ],
     "image": "",
+    "thumb": "images/journal/stockholm.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DYxW9JijR6M/",
@@ -243,6 +248,7 @@ const places = [
       { "name": "Hot dog from a pølsevogn", "note": "A classic street snack" }
     ],
     "image": "",
+    "thumb": "images/journal/copenhagen.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DYkWuHzDWru/",
@@ -565,6 +571,7 @@ const places = [
       { "name": "Fresh tropical fruit", "note": "With chilli and salt" }
     ],
     "image": "",
+    "thumb": "images/journal/mauritius.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DRkdGbXDUJe/",
@@ -1095,6 +1102,7 @@ const places = [
       { "name": "Bitterballen", "note": "Fried snacks, best with a drink" }
     ],
     "image": "",
+    "thumb": "images/journal/amsterdam.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BYP1uy8HIC3/",
