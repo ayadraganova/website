@@ -6,6 +6,10 @@
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const slugify = (s) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  const MARKERS = {
+    heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
+    home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>'
+  };
   const hueOf = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return 318 + (h % 40); }; // Rosa-Töne
 
   const list = [...places.filter((p) => p.pinned), ...places.filter((p) => !p.pinned)];
@@ -18,7 +22,7 @@
       <li class="tile-item" data-search="${escapeHtml((p.name + " " + p.country + " " + p.date).toLowerCase())}">
         <a class="tile${p.image ? " has-image" : ""}" href="index.html#${slug}" style="--h:${hueOf(p.name)}">
           ${p.image ? `<img class="tile-img" src="${escapeHtml(p.image)}" alt="" loading="lazy">` : ""}
-          <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${p.marker ? `<span class="tile-marker" aria-hidden="true">${escapeHtml(p.marker)}</span>` : p.pinned ? '<span aria-hidden="true">\u{1F4CC}</span>' : ""}</span>
+          <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${MARKERS[p.marker] ? `<span class="tile-marker"><svg class="marker-icon" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[p.marker]}</svg></span>` : ""}</span>
           <span class="tile-bottom">
             <span class="tile-text">
               <span class="tile-name">${escapeHtml(p.name)}</span>

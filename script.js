@@ -32,6 +32,13 @@
     moon: '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/>'
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.arrowUpRight}</svg>`;
+  // Besondere Pins (Feld "marker" in places.js): Herz = Heimatland, Haus = Zuhause
+  const MARKERS = {
+    heart: '<path d="M12 20.5s-7.6-4.6-9.6-9.3C.9 7.7 3.1 4 6.8 4c2.2 0 3.7 1.2 5.2 3 1.5-1.8 3-3 5.2-3 3.7 0 5.9 3.7 4.4 7.2-2 4.7-9.6 9.3-9.6 9.3z"/>',
+    home: '<path d="M2.8 11.2 12 3.6l9.2 7.6c.4.3.1.9-.4.9H19.5V20a1 1 0 0 1-1 1h-4v-6h-5v6h-4a1 1 0 0 1-1-1v-7.9H3.2c-.5 0-.8-.6-.4-.9z"/>'
+  };
+  const markerIcon = (name, cls = "marker-icon") =>
+    MARKERS[name] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${MARKERS[name]}</svg>` : "";
 
   /* ---------------- Daten ---------------- */
   const world = topojson.feature(WORLD_TOPO, WORLD_TOPO.objects.countries);
@@ -105,7 +112,8 @@
   portrait.classList.toggle("has-photo", Boolean(profile.photo));
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
 
-  $("#about-intro").textContent = profile.intro || "";
+  // *Wort* im Einstiegssatz wird rosa hervorgehoben
+  $("#about-intro").innerHTML = escapeHtml(profile.intro || "").replace(/\*([^*]+)\*/g, "<em>$1</em>");
   $("#about-bio").innerHTML = (profile.bio || []).map((t) => `<p>${escapeHtml(t)}</p>`).join("");
   $("#facts").innerHTML = (profile.facts || [])
     .filter((f) => f.value)
@@ -165,11 +173,12 @@
   pins.append("circle").attr("class", "pin-hit").attr("r", 22);
   pins.append("circle").attr("class", "pin-halo").attr("r", 7);
   pins.append("circle").attr("class", "pin-dot").attr("r", 5.5);
-  // Besondere Orte (Feld "marker" in places.js) bekommen ein Emoji statt des Punkts
-  const marked = pins.filter((d) => d.marker).classed("has-marker", true);
-  marked.select(".pin-halo").attr("r", 15);
-  marked.append("text").attr("class", "pin-emoji").attr("aria-hidden", "true").text((d) => d.marker);
-  pins.append("text").attr("class", "pin-label").attr("y", -16).text((d) => d.name);
+  // Besondere Orte (Feld "marker"): Stecknadel mit Herz bzw. Haus, Spitze genau auf dem Ort
+  const marked = pins.filter((d) => MARKERS[d.marker]).classed("has-marker", true);
+  const badge = marked.append("g").attr("class", "pin-badge");
+  badge.append("path").attr("class", "pin-drop").attr("d", "M0 0C-3.5-6-11-10.5-11-18.5a11 11 0 1 1 22 0C11-10.5 3.5-6 0 0z");
+  badge.append("g").attr("class", "pin-glyph").attr("transform", "translate(-6.6 -25.1) scale(.55)").html((d) => MARKERS[d.marker]);
+  pins.append("text").attr("class", "pin-label").attr("y", (d) => (MARKERS[d.marker] ? -38 : -16)).text((d) => d.name);
 
   const placePins = () =>
     pins.attr("transform", (d) => {
@@ -339,7 +348,7 @@
         <button type="button" class="icon-button" data-close aria-label="Close story">${icon("close")}</button>
       </div>
       <article class="reader-article">
-        <p class="eyebrow">${p.marker ? escapeHtml(p.marker) + " " : ""}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
+        <p class="eyebrow">${markerIcon(p.marker, "marker-icon eyebrow-marker")}${escapeHtml(p.name)}, ${escapeHtml(p.country)}</p>
         <h3 id="reader-title">${escapeHtml(p.title)}</h3>
         <div class="reader-facts mono"><span>${escapeHtml(p.date)}</span><span>${fmtCoord(p.lat, p.lng)}</span></div>
         ${p.image ? `<img class="reader-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt || p.name)}" width="1200" height="800">` : ""}
@@ -465,7 +474,7 @@
         <span class="entry-thumb" aria-hidden="true">${p.thumb
           ? `<img src="${escapeHtml(p.thumb)}" alt="" width="150" height="150" loading="lazy" decoding="async">`
           : `<span>${escapeHtml((p.country || p.name).charAt(0))}</span>`}</span>
-        <span class="entry-title">${p.pinned ? '<span class="entry-pin" role="img" aria-label="Pinned">\u{1F4CC}</span> ' : ""}${escapeHtml(p.title)}</span>
+        <span class="entry-title">${p.pinned && MARKERS[p.marker] ? `<span class="entry-pin" role="img" aria-label="${p.marker === "home" ? "My home" : "My home country"}">${markerIcon(p.marker)}</span>` : ""}${escapeHtml(p.title)}</span>
         <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
         <span class="entry-date mono">${escapeHtml(p.date)}</span>
         <span class="entry-arrow" aria-hidden="true">${icon("arrow")}</span>

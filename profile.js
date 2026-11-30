@@ -12,8 +12,8 @@ const profile = {
   // Solange leer, erscheinen deine Initialen.
   photo: "images/aya.jpg",
 
-  // Kurzer Einstiegssatz, groß dargestellt
-  intro: "CEO of pink things.",
+  // Kurzer Einstiegssatz, groß dargestellt. *Wort* wird rosa hervorgehoben.
+  intro: "CEO of *pink* things.",
 
   // Ein paar Absätze über dich
   bio: [

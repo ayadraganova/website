@@ -6,59 +6,35 @@
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
 // thumb:     optional, kleines quadratisches Bild für die Journal-Liste, z.B. "images/journal/paris.jpg"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
-// marker:    optional, ein Emoji, das statt des normalen Pins auf der Karte erscheint, z.B. marker: "❤️"
+// marker:    optional, besonderer Pin auf der Karte: "heart" (Heimatland) oder "home" (Zuhause)
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
 // instagram: optional, Links zu öffentlichen Posts oder Reels, erscheinen im Bericht:
 //            instagram: ["https://www.instagram.com/p/ABC123/", "https://www.instagram.com/reel/XYZ789/"]
 
 const places = [
   {
-    "name": "Tallinn",
-    "country": "Estonia",
-    "lat": 59.437,
-    "lng": 24.7536,
-    "date": "2026",
-    "title": "Postcards from Tallinn",
-    "text": "Tallinn, 2026. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DgTRtG_DYbs/",
-        "place": "Tallinn",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Riga",
-    "country": "Latvia",
+    "name": "Baltikum",
+    "country": "Lithuania, Latvia & Estonia",
     "lat": 56.9496,
     "lng": 24.1052,
     "date": "2026",
-    "title": "Postcards from Riga",
-    "text": "Riga, 2026. This is the moment I shared on Instagram.",
-    "image": "",
-    "instagram": [
-      {
-        "url": "https://www.instagram.com/p/DgLHUZ_DTLe/",
-        "place": "Riga",
-        "year": 2026
-      }
-    ]
-  },
-  {
-    "name": "Vilnius",
-    "country": "Lithuania",
-    "lat": 54.6872,
-    "lng": 25.2797,
-    "date": "2026",
-    "title": "Postcards from Vilnius",
-    "text": "Vilnius, 2026. This is the moment I shared on Instagram.",
+    "title": "Postcards from the Baltikum",
+    "text": "Three capitals, one trip: Vilnius, Riga and Tallinn (2026). All shared on Instagram, in the order I travelled.",
     "image": "",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DgDY6gXDXX6/",
         "place": "Vilnius",
+        "year": 2026
+      },
+      {
+        "url": "https://www.instagram.com/p/DgLHUZ_DTLe/",
+        "place": "Riga",
+        "year": 2026
+      },
+      {
+        "url": "https://www.instagram.com/p/DgTRtG_DYbs/",
+        "place": "Tallinn",
         "year": 2026
       }
     ]
@@ -221,8 +197,8 @@ const places = [
   {
     "name": "Bulgaria",
     "country": "Bulgaria",
-    "lat": 42.7339,
-    "lng": 25.4858,
+    "lat": 43.2141,
+    "lng": 27.9147,
     "date": "2020 · 2024 · 2025 · 2026",
     "title": "Postcards from my home country",
     "text": "Bulgaria is my home country, where I'm from.\n\nMoments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
@@ -250,7 +226,7 @@ const places = [
         "year": 2026
       }
     ],
-    "marker": "❤️",
+    "marker": "heart",
     "pinned": true
   },
   {
@@ -443,8 +419,8 @@ const places = [
   {
     "name": "Germany",
     "country": "Germany",
-    "lat": 51.1657,
-    "lng": 10.4515,
+    "lat": 48.1374,
+    "lng": 11.5755,
     "date": "2016 · 2025",
     "title": "Postcards from my home in Germany",
     "text": "Germany has been my home since 2015. This is where I live.\n\nMoments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
@@ -467,7 +443,7 @@ const places = [
         "year": 2025
       }
     ],
-    "marker": "🏡",
+    "marker": "home",
     "pinned": true
   },
   {
@@ -895,6 +871,6 @@ const places = [
 // Länder, in denen du warst, aber (noch) ohne Bericht. Sie werden auf der Karte pink
 // und zählen zum Fortschritt. Englische Namen, z.B. "Italy", "Spain", "Greece", "USA".
 const visitedCountries = [
-  "Austria", "Croatia", "Finland", "Hong Kong", "Monaco", "Morocco",
+  "Austria", "Croatia", "Estonia", "Finland", "Hong Kong", "Lithuania", "Monaco", "Morocco",
   "North Macedonia", "Norway", "Poland", "Slovenia", "Vatican"
 ];
