@@ -9,8 +9,7 @@
   const hueOf = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return 318 + (h % 40); }; // Rosa-Töne
 
   const list = [...places.filter((p) => p.pinned), ...places.filter((p) => !p.pinned)];
-  const countries = new Set(places.map((p) => p.country)).size;
-  $("#journal-count").textContent = `${places.length} stories from ${countries} countries and territories.`;
+  $("#journal-count").textContent = `${places.length} stories, newest first. Tap a tile to read it on the map.`;
 
   const tile = (p) => {
     const n = (p.instagram || []).length;
@@ -22,7 +21,7 @@
           <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${p.marker ? `<span class="tile-marker" aria-hidden="true">${escapeHtml(p.marker)}</span>` : p.pinned ? '<span aria-hidden="true">\u{1F4CC}</span>' : ""}</span>
           <span class="tile-bottom">
             <span class="tile-name">${escapeHtml(p.name)}</span>
-            <span class="tile-meta">${escapeHtml(p.country)}${n ? ` · ${n} ${n === 1 ? "post" : "posts"}` : ""}</span>
+            <span class="tile-meta">${[p.country !== p.name ? escapeHtml(p.country) : "", n ? `${n} ${n === 1 ? "post" : "posts"}` : ""].filter(Boolean).join(" · ")}</span>
           </span>
         </a>
       </li>`;
