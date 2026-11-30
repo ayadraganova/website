@@ -243,7 +243,7 @@ function storyPage(p) {
   <link rel="alternate" type="application/rss+xml" title="Aya Draganova – Travel Journal" href="${SITE}/feed.xml">
   <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=20261130">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -307,7 +307,7 @@ ${locator(p)}
   </main>
 ${footer}
 
-  <script src="/site.js" defer></script>
+  <script src="/site.js?v=20261130" defer></script>
 </body>
 </html>
 `;
