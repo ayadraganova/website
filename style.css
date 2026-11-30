@@ -185,7 +185,7 @@ kbd {
   color: var(--ink);
   text-decoration: none;
 }
-.wordmark-mark { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.wordmark-logo { width: auto; height: 2.2rem; }
 
 .site-nav { display: flex; align-items: center; gap: .25rem; }
 .site-nav a:not(.button) {
@@ -225,6 +225,22 @@ kbd {
 
 .section-head { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .section-head h2, .about h2 { font-size: clamp(2.75rem, 6vw, 4.75rem); }
+
+/* ---------- Hero-Banner ---------- */
+/* Das Banner bleibt in beiden Modi pink, deshalb feste Farben statt Tokens.
+   Tinte auf dem kräftigsten Pink: 5.1:1, auf dem hellen Teil > 12:1. */
+.hero-banner {
+  margin: clamp(.25rem, 1vw, .75rem) clamp(0rem, 1.5vw, 1.5rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: clamp(0rem, 1.5vw, 1.75rem);
+  overflow: hidden;
+  background: #f7a3c8 url("images/hero.jpg") center / cover no-repeat;
+  color: #1a1015;
+}
+.hero-banner .intro { padding-block: clamp(4.5rem, 11vw, 9rem) clamp(3.5rem, 7vw, 6rem); }
+.hero-banner .eyebrow, .hero-banner .lead, .hero-banner .stats dt { color: #1a1015; }
+.hero-banner .eyebrow::before { background: #1a1015; }
+.hero-banner h1 em { color: inherit; }
+.hero-banner .lead { font-weight: 500; }
 
 /* ---------- Intro ---------- */
 .intro {
@@ -470,7 +486,8 @@ kbd {
     radial-gradient(120% 80% at 80% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
     var(--surface);
 }
-.portrait-monogram span { font-family: var(--font-display); font-style: italic; font-size: clamp(6rem, 14vw, 11rem); line-height: 1; color: var(--accent-text); }
+.portrait-monogram picture { display: contents; }
+.portrait-monogram img { width: 82%; height: auto; }
 .portrait figcaption {
   position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem;
   display: flex; justify-content: space-between; gap: 1rem;
@@ -569,6 +586,7 @@ kbd {
 
 @media (max-width: 960px) {
   .intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-banner { background-image: url("images/hero-900.jpg"); background-position: 20% center; }
   .lead { max-width: 34rem; }
   .about-grid { grid-template-columns: minmax(0, 1fr); }
   .portrait { position: relative; top: 0; max-width: 22rem; }

@@ -62,10 +62,9 @@
 
   /* ---------------- Über mich ---------------- */
   const portrait = $("#portrait");
-  const initials = profile.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2);
   portrait.innerHTML = profile.photo
     ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
-    : `<div class="portrait-monogram" aria-hidden="true"><span>${escapeHtml(initials)}</span></div>`;
+    : `<div class="portrait-monogram"><picture><source srcset="images/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="images/logo.png" alt="Aya Draganova logo" width="1024" height="700" loading="lazy"></picture></div>`;
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
 
   $("#about-intro").textContent = profile.intro || "";

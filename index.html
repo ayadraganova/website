@@ -22,7 +22,9 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"Aya Draganova – Travel Journal","url":"https://ayadraganova.pink/","inLanguage":"en","author":{"@type":"Person","name":"Aya Draganova","url":"https://ayadraganova.pink/"}}
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1015'/%3E%3Ccircle cx='44' cy='22' r='6' fill='%23ff5fa2'/%3E%3Ctext x='28' y='46' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fbf8f9'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preload" as="image" href="images/hero.jpg" media="(min-width: 721px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -35,7 +37,7 @@
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="wordmark" href="#top" aria-label="Aya Draganova, back to top">
-        <span class="wordmark-mark" aria-hidden="true"></span>Aya Draganova
+        <picture><source srcset="images/logo-mark-dark.png" media="(prefers-color-scheme: dark)"><img class="wordmark-logo" src="images/logo-mark.png" alt="" width="64" height="35"></picture>Aya Draganova
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -53,7 +55,8 @@
   </header>
 
   <main id="main">
-    <!-- Intro -->
+    <!-- Intro auf dem Banner -->
+    <div class="hero-banner">
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-title" data-reveal>
         <p class="eyebrow">Travel Journal</p>
@@ -67,6 +70,7 @@
         </dl>
       </div>
     </section>
+    </div>
 
     <!-- Karte -->
     <section class="atlas" id="atlas" aria-label="Map of my travels">
