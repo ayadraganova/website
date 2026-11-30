@@ -4,7 +4,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Flugzeug im Banner: bei "weniger Bewegung" gleich am Ziel zeigen
   const heroPlane = document.querySelector(".hero-plane");
-  if (heroPlane && reduceMotion.matches && heroPlane.pauseAnimations) { heroPlane.setCurrentTime(10); heroPlane.pauseAnimations(); }
+  if (heroPlane && reduceMotion.matches && heroPlane.pauseAnimations) { heroPlane.setCurrentTime(12); heroPlane.pauseAnimations(); }
   const mobileQuery = window.matchMedia("(max-width: 720px)");
   const $ = (sel) => document.querySelector(sel);
 
