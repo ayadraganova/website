@@ -1168,6 +1168,3 @@ kbd {
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) .highlight.is-nordic { --hl-sky: linear-gradient(180deg, #06122a 0%, #10223f 60%, #1d3150 100%); --hl-road-hill: #0f2a2a; --hl-road: #15171c; --hl-line: #cfc9a8; --hl-sun: #e9f1ff; } }
 .highlight.is-nordic .hl-wave.hills { bottom: 26%; height: 40%; animation-duration: 26s; }
 .highlight.is-nordic .highlight-sun { width: 2rem; top: 16%; right: 22%; }
-
-/* Kleines Flugzeug im Banner: folgt dem großen, schwebt leicht versetzt */
-.plane-float-small { animation-delay: 7.2s; animation-duration: 3.1s; }

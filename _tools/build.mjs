@@ -22,7 +22,7 @@ import { cruisePageFactory } from "./cruise.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://ayadraganova.pink";
-const V = "20261213"; // Versionsstempel für style.css, site.js und i18n-Dateien
+const V = "20261214"; // Versionsstempel für style.css, site.js und i18n-Dateien
 const require = createRequire(import.meta.url);
 const d3 = require(path.join(ROOT, "vendor/d3.v7.min.js"));
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
