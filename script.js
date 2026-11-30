@@ -346,6 +346,7 @@
       </nav>` : ""}`;
 
     loadInstagram();
+    wireInstaFilter(p);
     readerInner.querySelector("[data-close]").addEventListener("click", () => reader.close());
     readerInner.querySelectorAll("[data-go]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -367,17 +368,54 @@
     const m = String(u).match(/^https?:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|reels|tv)\/([\w-]+)/i);
     return m ? `https://www.instagram.com/${m[1].toLowerCase() === "reels" ? "reel" : m[1].toLowerCase()}/${m[2]}/` : null;
   };
+  // Einträge in p.instagram: entweder ein Link (Text) oder { url, place, year }.
+  // Gibt es mehrere Orte, erscheinen Filter-Chips, mit denen man auswählt, was man sehen will.
+  const instaItems = (p) =>
+    (p.instagram || [])
+      .map((i) => (typeof i === "string" ? { url: i } : i))
+      .map((i) => ({ ...i, url: instaUrl(i.url) }))
+      .filter((i) => i.url);
+  const instaPosts = (items) =>
+    items.map((i) => `
+      <figure class="insta-post">
+        ${i.place ? `<figcaption class="mono">${escapeHtml(i.place)}${i.year ? ` · ${escapeHtml(String(i.year))}` : ""}</figcaption>` : ""}
+        <blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(i.url)}?utm_source=ig_embed" data-instgrm-version="14">
+          <a href="${escapeHtml(i.url)}" target="_blank" rel="noopener">View this post on Instagram ↗</a>
+        </blockquote>
+      </figure>`).join("");
   function instaBlock(p) {
-    const urls = (p.instagram || []).map(instaUrl).filter(Boolean);
-    if (!urls.length) return "";
+    const items = instaItems(p);
+    if (!items.length) return "";
+    const places = [...new Set(items.map((i) => i.place).filter(Boolean))];
+    const filter = places.length > 1 ? `
+        <div class="insta-filter" role="group" aria-label="Choose a place">
+          <button type="button" class="insta-chip is-on" data-insta-place="" aria-pressed="true">All <span>${items.length}</span></button>
+          ${places.map((pl) => `<button type="button" class="insta-chip" data-insta-place="${escapeHtml(pl)}" aria-pressed="false">${escapeHtml(pl)} <span>${items.filter((i) => i.place === pl).length}</span></button>`).join("")}
+        </div>` : "";
     return `
       <section class="reader-insta" aria-label="On Instagram">
         <p class="eyebrow">On Instagram</p>
-        ${urls.map((u) => `
-          <blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(u)}?utm_source=ig_embed" data-instgrm-version="14">
-            <a href="${escapeHtml(u)}" target="_blank" rel="noopener">View this post on Instagram ↗</a>
-          </blockquote>`).join("")}
+        ${filter}
+        <div class="insta-list">${instaPosts(items)}</div>
       </section>`;
+  }
+  function wireInstaFilter(p) {
+    const box = readerInner.querySelector(".insta-filter");
+    if (!box) return;
+    const items = instaItems(p);
+    const list = readerInner.querySelector(".insta-list");
+    box.querySelectorAll(".insta-chip").forEach((chip) =>
+      chip.addEventListener("click", () => {
+        const sel = chip.dataset.instaPlace;
+        box.querySelectorAll(".insta-chip").forEach((c) => {
+          const on = c === chip;
+          c.classList.toggle("is-on", on);
+          c.setAttribute("aria-pressed", on);
+        });
+        list.innerHTML = instaPosts(sel ? items.filter((i) => i.place === sel) : items);
+        loadInstagram();
+      })
+    );
   }
   let instaScript = null;
   function loadInstagram() {

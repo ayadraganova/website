@@ -416,6 +416,19 @@ kbd {
 .reader-body p { font-size: 1.125rem; line-height: 1.75; }
 .reader-body p:first-child::first-letter { font-family: var(--font-display); float: left; font-size: 3.9rem; line-height: .82; padding: .3rem .12em 0 0; color: var(--accent-text); }
 
+.insta-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+.insta-chip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .35rem .95rem;
+  font: 500 .875rem var(--font-body); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.insta-chip span { font-size: .75rem; opacity: .65; }
+.insta-chip:hover { border-color: var(--accent); }
+.insta-chip.is-on { background: var(--accent-text); border-color: var(--accent-text); color: #fff; }
+.insta-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.insta-post { margin: 0 0 1.5rem; }
+.insta-post figcaption { color: var(--muted); margin: 0 0 .5rem; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; }
 .reader-insta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .reader-insta .instagram-media {
   margin: 0 auto 1.25rem !important; min-width: 0 !important; max-width: 540px !important; width: 100% !important;

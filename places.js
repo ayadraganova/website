@@ -19,7 +19,11 @@ const places = [
     "text": "Tallinn, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DgTRtG_DYbs/"
+      {
+        "url": "https://www.instagram.com/p/DgTRtG_DYbs/",
+        "place": "Tallinn",
+        "year": 2026
+      }
     ]
   },
   {
@@ -32,7 +36,11 @@ const places = [
     "text": "Riga, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DgLHUZ_DTLe/"
+      {
+        "url": "https://www.instagram.com/p/DgLHUZ_DTLe/",
+        "place": "Riga",
+        "year": 2026
+      }
     ]
   },
   {
@@ -45,7 +53,11 @@ const places = [
     "text": "Vilnius, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DgDY6gXDXX6/"
+      {
+        "url": "https://www.instagram.com/p/DgDY6gXDXX6/",
+        "place": "Vilnius",
+        "year": 2026
+      }
     ]
   },
   {
@@ -58,11 +70,31 @@ const places = [
     "text": "Moments from Italy: Venice (2016), Pisa (2017), Florence (2017), Palermo (2024), Camogli (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BG96Zu2Jr6f/",
-      "https://www.instagram.com/p/BT1pxYeDVTk/",
-      "https://www.instagram.com/p/BTSM__Jjl40/",
-      "https://www.instagram.com/p/C63notBs62h/",
-      "https://www.instagram.com/p/DffJNl5DUJ-/"
+      {
+        "url": "https://www.instagram.com/p/BG96Zu2Jr6f/",
+        "place": "Venice",
+        "year": 2016
+      },
+      {
+        "url": "https://www.instagram.com/p/BT1pxYeDVTk/",
+        "place": "Pisa",
+        "year": 2017
+      },
+      {
+        "url": "https://www.instagram.com/p/BTSM__Jjl40/",
+        "place": "Florence",
+        "year": 2017
+      },
+      {
+        "url": "https://www.instagram.com/p/C63notBs62h/",
+        "place": "Palermo",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DffJNl5DUJ-/",
+        "place": "Camogli",
+        "year": 2026
+      }
     ]
   },
   {
@@ -75,7 +107,11 @@ const places = [
     "text": "Crete, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DfDPLB5jdGs/"
+      {
+        "url": "https://www.instagram.com/p/DfDPLB5jdGs/",
+        "place": "Crete",
+        "year": 2026
+      }
     ]
   },
   {
@@ -88,8 +124,16 @@ const places = [
     "text": "Moments from Ireland: Cliffs of Moher & Galway (2026), Dublin (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DewvAlAjYfm/",
-      "https://www.instagram.com/p/DetemBJDeBw/"
+      {
+        "url": "https://www.instagram.com/p/DewvAlAjYfm/",
+        "place": "Cliffs of Moher & Galway",
+        "year": 2026
+      },
+      {
+        "url": "https://www.instagram.com/p/DetemBJDeBw/",
+        "place": "Dublin",
+        "year": 2026
+      }
     ]
   },
   {
@@ -102,8 +146,16 @@ const places = [
     "text": "Moments from Spain: Mallorca (2023), Barcelona (2026). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/CxEYM3JtZLR/",
-      "https://www.instagram.com/p/DcjqV1VjbSx/"
+      {
+        "url": "https://www.instagram.com/p/CxEYM3JtZLR/",
+        "place": "Mallorca",
+        "year": 2023
+      },
+      {
+        "url": "https://www.instagram.com/p/DcjqV1VjbSx/",
+        "place": "Barcelona",
+        "year": 2026
+      }
     ]
   },
   {
@@ -116,7 +168,11 @@ const places = [
     "text": "Stockholm, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DYxW9JijR6M/"
+      {
+        "url": "https://www.instagram.com/p/DYxW9JijR6M/",
+        "place": "Stockholm",
+        "year": 2026
+      }
     ]
   },
   {
@@ -129,7 +185,11 @@ const places = [
     "text": "Copenhagen, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DYkWuHzDWru/"
+      {
+        "url": "https://www.instagram.com/p/DYkWuHzDWru/",
+        "place": "Copenhagen",
+        "year": 2026
+      }
     ]
   },
   {
@@ -142,8 +202,16 @@ const places = [
     "text": "Moments from Romania (2025, 2026), shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DEuZZeWMgBO/",
-      "https://www.instagram.com/p/DYC0sPEDb8-/"
+      {
+        "url": "https://www.instagram.com/p/DEuZZeWMgBO/",
+        "place": "Romania",
+        "year": 2025
+      },
+      {
+        "url": "https://www.instagram.com/p/DYC0sPEDb8-/",
+        "place": "Romania",
+        "year": 2026
+      }
     ]
   },
   {
@@ -156,10 +224,26 @@ const places = [
     "text": "Moments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/CGF1c1ZljZO/",
-      "https://www.instagram.com/p/C2aWWXDsCQt/",
-      "https://www.instagram.com/p/DFbA21lswSZ/",
-      "https://www.instagram.com/p/DX6-pTgDe7R/"
+      {
+        "url": "https://www.instagram.com/p/CGF1c1ZljZO/",
+        "place": "Other moments",
+        "year": 2020
+      },
+      {
+        "url": "https://www.instagram.com/p/C2aWWXDsCQt/",
+        "place": "Varna",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DFbA21lswSZ/",
+        "place": "Varna",
+        "year": 2025
+      },
+      {
+        "url": "https://www.instagram.com/p/DX6-pTgDe7R/",
+        "place": "Balchik",
+        "year": 2026
+      }
     ]
   },
   {
@@ -172,7 +256,11 @@ const places = [
     "text": "Dominican Republic, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DTdbdMUjXIB/"
+      {
+        "url": "https://www.instagram.com/p/DTdbdMUjXIB/",
+        "place": "Dominican Republic",
+        "year": 2026
+      }
     ]
   },
   {
@@ -185,7 +273,11 @@ const places = [
     "text": "Cartagena, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DTTHeDgDS-M/"
+      {
+        "url": "https://www.instagram.com/p/DTTHeDgDS-M/",
+        "place": "Cartagena",
+        "year": 2026
+      }
     ]
   },
   {
@@ -198,7 +290,11 @@ const places = [
     "text": "Panama City, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DTOeugaDQEv/"
+      {
+        "url": "https://www.instagram.com/p/DTOeugaDQEv/",
+        "place": "Panama City",
+        "year": 2026
+      }
     ]
   },
   {
@@ -211,7 +307,11 @@ const places = [
     "text": "Puerto Limón, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DTGtJSzCZvE/"
+      {
+        "url": "https://www.instagram.com/p/DTGtJSzCZvE/",
+        "place": "Puerto Limón",
+        "year": 2026
+      }
     ]
   },
   {
@@ -224,7 +324,11 @@ const places = [
     "text": "Roatán, 2026. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DTDsAeAiU-9/"
+      {
+        "url": "https://www.instagram.com/p/DTDsAeAiU-9/",
+        "place": "Roatán",
+        "year": 2026
+      }
     ]
   },
   {
@@ -237,7 +341,11 @@ const places = [
     "text": "Belize City, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DS3RRvpDTpM/"
+      {
+        "url": "https://www.instagram.com/p/DS3RRvpDTpM/",
+        "place": "Belize City",
+        "year": 2025
+      }
     ]
   },
   {
@@ -250,7 +358,11 @@ const places = [
     "text": "Chichén Itzá, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DSyCqs1iSSg/"
+      {
+        "url": "https://www.instagram.com/p/DSyCqs1iSSg/",
+        "place": "Chichén Itzá",
+        "year": 2025
+      }
     ]
   },
   {
@@ -263,7 +375,11 @@ const places = [
     "text": "Grand Cayman, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DSsQ270jbnQ/"
+      {
+        "url": "https://www.instagram.com/p/DSsQ270jbnQ/",
+        "place": "Grand Cayman",
+        "year": 2025
+      }
     ]
   },
   {
@@ -276,7 +392,11 @@ const places = [
     "text": "Jamaica, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DSntlAajXXR/"
+      {
+        "url": "https://www.instagram.com/p/DSntlAajXXR/",
+        "place": "Jamaica",
+        "year": 2025
+      }
     ]
   },
   {
@@ -289,7 +409,11 @@ const places = [
     "text": "London, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DSZ0OXcDZHd/"
+      {
+        "url": "https://www.instagram.com/p/DSZ0OXcDZHd/",
+        "place": "London",
+        "year": 2025
+      }
     ]
   },
   {
@@ -302,7 +426,11 @@ const places = [
     "text": "Mauritius, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DRkdGbXDUJe/"
+      {
+        "url": "https://www.instagram.com/p/DRkdGbXDUJe/",
+        "place": "Mauritius",
+        "year": 2025
+      }
     ]
   },
   {
@@ -315,9 +443,21 @@ const places = [
     "text": "Moments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BNzvwMMBJY-/",
-      "https://www.instagram.com/p/DPF5cklCe63/",
-      "https://www.instagram.com/p/DM8YKUmsSFm/"
+      {
+        "url": "https://www.instagram.com/p/BNzvwMMBJY-/",
+        "place": "Garching",
+        "year": 2016
+      },
+      {
+        "url": "https://www.instagram.com/p/DPF5cklCe63/",
+        "place": "Munich",
+        "year": 2025
+      },
+      {
+        "url": "https://www.instagram.com/p/DM8YKUmsSFm/",
+        "place": "Other moments",
+        "year": 2025
+      }
     ]
   },
   {
@@ -330,13 +470,41 @@ const places = [
     "text": "Moments from China: Qingdao (2024, 2025), Wuxi (2024), Chongqing (2024), Chengdu (2024), Xi'an (2025), Beijing (2025). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DB3woJDNsaG/",
-      "https://www.instagram.com/p/DBRfQjwtrJg/",
-      "https://www.instagram.com/p/DBD-VMgtRls/",
-      "https://www.instagram.com/p/DA5WhqqtCL5/",
-      "https://www.instagram.com/p/DMtClxmsNfm/",
-      "https://www.instagram.com/p/DK4yryQNtUm/",
-      "https://www.instagram.com/p/DK0Ccc8TNEM/"
+      {
+        "url": "https://www.instagram.com/p/DB3woJDNsaG/",
+        "place": "Qingdao",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DBRfQjwtrJg/",
+        "place": "Wuxi",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DBD-VMgtRls/",
+        "place": "Chongqing",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DA5WhqqtCL5/",
+        "place": "Chengdu",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DMtClxmsNfm/",
+        "place": "Qingdao",
+        "year": 2025
+      },
+      {
+        "url": "https://www.instagram.com/p/DK4yryQNtUm/",
+        "place": "Xi'an",
+        "year": 2025
+      },
+      {
+        "url": "https://www.instagram.com/p/DK0Ccc8TNEM/",
+        "place": "Beijing",
+        "year": 2025
+      }
     ]
   },
   {
@@ -349,14 +517,46 @@ const places = [
     "text": "Moments from France: Paris (2015, 2016, 2023, 2025), Arles (2015), Pont du Gard (2015), Lyon (2015), Provence (2015). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/7ph0S-Jr6G/",
-      "https://www.instagram.com/p/54lk_xpr2R/",
-      "https://www.instagram.com/p/5l5uztpr-H/",
-      "https://www.instagram.com/p/5EoSdNpr2C/",
-      "https://www.instagram.com/p/zupNMdpr0n/",
-      "https://www.instagram.com/p/BCIaJxQJr8o/",
-      "https://www.instagram.com/p/C1Zj98Tt1mI/",
-      "https://www.instagram.com/p/DKKdew7M8F-/"
+      {
+        "url": "https://www.instagram.com/p/7ph0S-Jr6G/",
+        "place": "Arles",
+        "year": 2015
+      },
+      {
+        "url": "https://www.instagram.com/p/54lk_xpr2R/",
+        "place": "Pont du Gard",
+        "year": 2015
+      },
+      {
+        "url": "https://www.instagram.com/p/5l5uztpr-H/",
+        "place": "Lyon",
+        "year": 2015
+      },
+      {
+        "url": "https://www.instagram.com/p/5EoSdNpr2C/",
+        "place": "Provence",
+        "year": 2015
+      },
+      {
+        "url": "https://www.instagram.com/p/zupNMdpr0n/",
+        "place": "Paris",
+        "year": 2015
+      },
+      {
+        "url": "https://www.instagram.com/p/BCIaJxQJr8o/",
+        "place": "Paris",
+        "year": 2016
+      },
+      {
+        "url": "https://www.instagram.com/p/C1Zj98Tt1mI/",
+        "place": "Paris",
+        "year": 2023
+      },
+      {
+        "url": "https://www.instagram.com/p/DKKdew7M8F-/",
+        "place": "Paris",
+        "year": 2025
+      }
     ]
   },
   {
@@ -369,7 +569,11 @@ const places = [
     "text": "Dubrovnik, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DJrub_jMyy3/"
+      {
+        "url": "https://www.instagram.com/p/DJrub_jMyy3/",
+        "place": "Dubrovnik",
+        "year": 2025
+      }
     ]
   },
   {
@@ -382,7 +586,11 @@ const places = [
     "text": "Sarajevo, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DJHqueNMnn6/"
+      {
+        "url": "https://www.instagram.com/p/DJHqueNMnn6/",
+        "place": "Sarajevo",
+        "year": 2025
+      }
     ]
   },
   {
@@ -395,7 +603,11 @@ const places = [
     "text": "Budapest, 2025. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DI9X5s6s5yK/"
+      {
+        "url": "https://www.instagram.com/p/DI9X5s6s5yK/",
+        "place": "Budapest",
+        "year": 2025
+      }
     ]
   },
   {
@@ -408,8 +620,16 @@ const places = [
     "text": "Moments from South Africa: Garden Route (2024), Cape Town (2024). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/DDmFG3AtVrf/",
-      "https://www.instagram.com/p/DDiHcPtOv_d/"
+      {
+        "url": "https://www.instagram.com/p/DDmFG3AtVrf/",
+        "place": "Garden Route",
+        "year": 2024
+      },
+      {
+        "url": "https://www.instagram.com/p/DDiHcPtOv_d/",
+        "place": "Cape Town",
+        "year": 2024
+      }
     ]
   },
   {
@@ -422,7 +642,11 @@ const places = [
     "text": "Slovakia, 2024. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/C8cekywt0Ty/"
+      {
+        "url": "https://www.instagram.com/p/C8cekywt0Ty/",
+        "place": "Slovakia",
+        "year": 2024
+      }
     ]
   },
   {
@@ -435,7 +659,11 @@ const places = [
     "text": "Prague, 2024. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/C7kJUdnMrtR/"
+      {
+        "url": "https://www.instagram.com/p/C7kJUdnMrtR/",
+        "place": "Prague",
+        "year": 2024
+      }
     ]
   },
   {
@@ -448,7 +676,11 @@ const places = [
     "text": "Tunisia, 2024. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/C2CZ-EJMlwt/"
+      {
+        "url": "https://www.instagram.com/p/C2CZ-EJMlwt/",
+        "place": "Tunisia",
+        "year": 2024
+      }
     ]
   },
   {
@@ -461,7 +693,11 @@ const places = [
     "text": "India, 2023. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/C031pruMrhb/"
+      {
+        "url": "https://www.instagram.com/p/C031pruMrhb/",
+        "place": "India",
+        "year": 2023
+      }
     ]
   },
   {
@@ -474,7 +710,11 @@ const places = [
     "text": "Egypt, 2023. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/CwDETaxs2QU/"
+      {
+        "url": "https://www.instagram.com/p/CwDETaxs2QU/",
+        "place": "Egypt",
+        "year": 2023
+      }
     ]
   },
   {
@@ -487,8 +727,16 @@ const places = [
     "text": "Moments from the United Arab Emirates: Dubai (2018), Abu Dhabi (2018). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BoJdVEnHAZO/",
-      "https://www.instagram.com/p/BiW6pEYAhyn/"
+      {
+        "url": "https://www.instagram.com/p/BoJdVEnHAZO/",
+        "place": "Dubai",
+        "year": 2018
+      },
+      {
+        "url": "https://www.instagram.com/p/BiW6pEYAhyn/",
+        "place": "Abu Dhabi",
+        "year": 2018
+      }
     ]
   },
   {
@@ -501,7 +749,11 @@ const places = [
     "text": "Lisbon, 2018. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BhZ1OUUgaj9/"
+      {
+        "url": "https://www.instagram.com/p/BhZ1OUUgaj9/",
+        "place": "Lisbon",
+        "year": 2018
+      }
     ]
   },
   {
@@ -514,7 +766,11 @@ const places = [
     "text": "Belgrade, 2018. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/Bfu3WBxg2VM/"
+      {
+        "url": "https://www.instagram.com/p/Bfu3WBxg2VM/",
+        "place": "Belgrade",
+        "year": 2018
+      }
     ]
   },
   {
@@ -527,7 +783,11 @@ const places = [
     "text": "Amsterdam, 2017. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BYP1uy8HIC3/"
+      {
+        "url": "https://www.instagram.com/p/BYP1uy8HIC3/",
+        "place": "Amsterdam",
+        "year": 2017
+      }
     ]
   },
   {
@@ -540,9 +800,21 @@ const places = [
     "text": "Moments from Switzerland: Arosa (2016), Zermatt (2017), Rhine Falls (2017). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BCkwaOiJrwr/",
-      "https://www.instagram.com/p/BVrsdODjfjb/",
-      "https://www.instagram.com/p/BSyo0WtDbFi/"
+      {
+        "url": "https://www.instagram.com/p/BCkwaOiJrwr/",
+        "place": "Arosa",
+        "year": 2016
+      },
+      {
+        "url": "https://www.instagram.com/p/BVrsdODjfjb/",
+        "place": "Zermatt",
+        "year": 2017
+      },
+      {
+        "url": "https://www.instagram.com/p/BSyo0WtDbFi/",
+        "place": "Rhine Falls",
+        "year": 2017
+      }
     ]
   },
   {
@@ -555,8 +827,16 @@ const places = [
     "text": "Moments from Turkey: Istanbul (2017), Ephesus (2017). All shared on Instagram, oldest first.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BPKeI60h5bC/",
-      "https://www.instagram.com/p/BO2Lm6KhtLI/"
+      {
+        "url": "https://www.instagram.com/p/BPKeI60h5bC/",
+        "place": "Istanbul",
+        "year": 2017
+      },
+      {
+        "url": "https://www.instagram.com/p/BO2Lm6KhtLI/",
+        "place": "Ephesus",
+        "year": 2017
+      }
     ]
   },
   {
@@ -569,7 +849,11 @@ const places = [
     "text": "Bali, 2016. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BJS9fIOhcaD/"
+      {
+        "url": "https://www.instagram.com/p/BJS9fIOhcaD/",
+        "place": "Bali",
+        "year": 2016
+      }
     ]
   },
   {
@@ -582,7 +866,11 @@ const places = [
     "text": "Hong Kong, 2016. This is the moment I shared on Instagram.",
     "image": "",
     "instagram": [
-      "https://www.instagram.com/p/BI82lFthNx_/"
+      {
+        "url": "https://www.instagram.com/p/BI82lFthNx_/",
+        "place": "Hong Kong",
+        "year": 2016
+      }
     ]
   }
 ];
