@@ -20,8 +20,11 @@
           ${p.image ? `<img class="tile-img" src="${escapeHtml(p.image)}" alt="" loading="lazy">` : ""}
           <span class="tile-top mono"><span>${escapeHtml(p.date)}</span>${p.marker ? `<span class="tile-marker" aria-hidden="true">${escapeHtml(p.marker)}</span>` : p.pinned ? '<span aria-hidden="true">\u{1F4CC}</span>' : ""}</span>
           <span class="tile-bottom">
-            <span class="tile-name">${escapeHtml(p.name)}</span>
-            <span class="tile-meta">${[p.country !== p.name ? escapeHtml(p.country) : "", n ? `${n} ${n === 1 ? "post" : "posts"}` : ""].filter(Boolean).join(" · ")}</span>
+            <span class="tile-text">
+              <span class="tile-name">${escapeHtml(p.name)}</span>
+              <span class="tile-meta">${[p.country !== p.name ? escapeHtml(p.country) : "", n ? `${n} ${n === 1 ? "post" : "posts"}` : ""].filter(Boolean).join(" · ")}</span>
+            </span>
+            ${p.thumb ? `<img class="tile-thumb" src="${escapeHtml(p.thumb)}" alt="" width="150" height="150" loading="lazy" decoding="async">` : ""}
           </span>
         </a>
       </li>`;

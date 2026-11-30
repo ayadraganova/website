@@ -4,6 +4,7 @@
 // lat / lng: Koordinaten (z.B. bei Google Maps Rechtsklick auf den Ort -> Zahlen anklicken)
 // date:      frei formulierbar, z.B. "Spring 2024"
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
+// thumb:     optional, kleines quadratisches Bild für die Journal-Liste, z.B. "images/journal/paris.jpg"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, ein Emoji, das statt des normalen Pins auf der Karte erscheint, z.B. marker: "❤️"
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
@@ -71,6 +72,7 @@ const places = [
     "title": "Postcards from Italy",
     "text": "Moments from Italy: Venice (2016), Pisa (2017), Florence (2017), Palermo (2024), Camogli (2026). All shared on Instagram, oldest first.",
     "image": "",
+    "thumb": "images/journal/italy.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BG96Zu2Jr6f/",
@@ -225,6 +227,7 @@ const places = [
     "title": "Postcards from my home country",
     "text": "Bulgaria is my home country, where I'm from.\n\nMoments from Bulgaria: Varna (2024, 2025), Balchik (2026), plus moments from other trips (2020). All shared on Instagram, oldest first.",
     "image": "",
+    "thumb": "images/journal/bulgaria.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CGF1c1ZljZO/",
@@ -446,6 +449,7 @@ const places = [
     "title": "Postcards from my home in Germany",
     "text": "Germany has been my home since 2015. This is where I live.\n\nMoments from Germany: Garching (2016), Munich (2025), plus moments from other trips (2025). All shared on Instagram, oldest first.",
     "image": "",
+    "thumb": "images/journal/germany.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BNzvwMMBJY-/",
@@ -475,6 +479,7 @@ const places = [
     "title": "Postcards from China",
     "text": "Moments from China: Qingdao (2024, 2025), Wuxi (2024), Chongqing (2024), Chengdu (2024), Xi'an (2025), Beijing (2025). All shared on Instagram, oldest first.",
     "image": "",
+    "thumb": "images/journal/china.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DB3woJDNsaG/",
@@ -625,6 +630,7 @@ const places = [
     "title": "Postcards from South Africa",
     "text": "Moments from South Africa: Garden Route (2024), Cape Town (2024). All shared on Instagram, oldest first.",
     "image": "",
+    "thumb": "images/journal/south-africa.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DDmFG3AtVrf/",
@@ -647,6 +653,7 @@ const places = [
     "title": "Postcards from Slovakia",
     "text": "Slovakia, 2024. This is the moment I shared on Instagram.",
     "image": "",
+    "thumb": "images/journal/slovakia.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C8cekywt0Ty/",
@@ -664,6 +671,7 @@ const places = [
     "title": "Postcards from Prague",
     "text": "Prague, 2024. This is the moment I shared on Instagram.",
     "image": "",
+    "thumb": "images/journal/czechia.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C7kJUdnMrtR/",
@@ -681,6 +689,7 @@ const places = [
     "title": "Postcards from Tunisia",
     "text": "Tunisia, 2024. This is the moment I shared on Instagram.",
     "image": "",
+    "thumb": "images/journal/tunisia.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C2CZ-EJMlwt/",
@@ -698,6 +707,7 @@ const places = [
     "title": "Postcards from India",
     "text": "India, 2023. This is the moment I shared on Instagram.",
     "image": "",
+    "thumb": "images/journal/india.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C031pruMrhb/",
@@ -715,6 +725,7 @@ const places = [
     "title": "Postcards from Egypt",
     "text": "Egypt, 2023. This is the moment I shared on Instagram.",
     "image": "",
+    "thumb": "images/journal/egypt.jpg",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CwDETaxs2QU/",

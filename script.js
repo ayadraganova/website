@@ -102,6 +102,7 @@
   portrait.innerHTML = profile.photo
     ? `<img src="${escapeHtml(profile.photo)}" alt="Portrait of ${escapeHtml(profile.name)}" width="800" height="1000" loading="lazy">`
     : `<div class="portrait-monogram"><img class="theme-light-only" src="images/logo.png" alt="Aya Draganova logo" width="1024" height="700" loading="lazy"><img class="theme-dark-only" src="images/logo-dark.png" alt="" width="1024" height="700" loading="lazy"></div>`;
+  portrait.classList.toggle("has-photo", Boolean(profile.photo));
   portrait.insertAdjacentHTML("beforeend", `<figcaption class="mono"><span>${escapeHtml(profile.name)}</span><span>ayadraganova.pink</span></figcaption>`);
 
   $("#about-intro").textContent = profile.intro || "";
@@ -461,6 +462,9 @@
   $("#entries").innerHTML = featured
     .map((p) => `
       <li><button type="button" class="entry" data-place="${p.index}" aria-haspopup="dialog">
+        <span class="entry-thumb" aria-hidden="true">${p.thumb
+          ? `<img src="${escapeHtml(p.thumb)}" alt="" width="150" height="150" loading="lazy" decoding="async">`
+          : `<span>${escapeHtml((p.country || p.name).charAt(0))}</span>`}</span>
         <span class="entry-title">${p.pinned ? '<span class="entry-pin" role="img" aria-label="Pinned">\u{1F4CC}</span> ' : ""}${escapeHtml(p.title)}</span>
         <span class="entry-place">${escapeHtml(p.name)}, ${escapeHtml(p.country)}</span>
         <span class="entry-date mono">${escapeHtml(p.date)}</span>

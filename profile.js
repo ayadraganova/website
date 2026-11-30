@@ -10,7 +10,7 @@ const profile = {
 
   // Porträtfoto, z.B. "images/aya.jpg" (Hochformat 4:5 sieht am besten aus).
   // Solange leer, erscheinen deine Initialen.
-  photo: "",
+  photo: "images/aya.jpg",
 
   // Kurzer Einstiegssatz, groß dargestellt
   intro: "CEO of pink things.",
