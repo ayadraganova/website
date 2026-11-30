@@ -31,7 +31,7 @@
   <link rel="preload" as="image" type="image/webp" href="images/hero-900.webp?v=2" media="(max-width: 960px)">
   <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261215">
+  <link rel="stylesheet" href="style.css?v=20261216">
   <!--i18n:alt-->
   <link rel="alternate" hreflang="en" href="https://ayadraganova.pink/">
   <link rel="alternate" hreflang="de" href="https://ayadraganova.pink/de/">
@@ -73,7 +73,12 @@
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-title" data-reveal>
         <p class="eyebrow">Travel journal from Munich</p>
-        <h1 id="intro-title">The world, <em>one&nbsp;place</em> at a time.</h1>
+        <h1 id="intro-title">The world, <em>one&nbsp;stamp</em> at a time.</h1>
+        <p class="lead">Every stamp in my passport is a place that shaped me. Open it, pick one, and read the whole story.</p>
+        <div class="intro-actions">
+          <a class="button" href="#atlas">Explore the map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="signature" aria-hidden="true"><span>with love,</span> Aya ♡</p>
+        </div>
       </div>
       <div class="intro-side" data-reveal>
         <!-- Flugzeug fliegt beim Laden seine Herz-Schleife und schwebt dann -->
@@ -95,18 +100,65 @@
             </g>
           </g>
         </svg>
-        <a class="hello" href="#about">
-          <img class="hello-face" src="images/aya-head.jpg" alt="" width="256" height="256">
-          <span class="hello-text"><strong>Hi, I'm Aya</strong><span>Collecting places since 2015</span></span>
-        </a>
-        <p class="lead">Every pin on this map is a place that shaped me. Click one, take a peek, and read the whole story.</p>
-        <div class="progress">
-          <p class="progress-head"><span class="progress-value"><span id="stat-pct">0</span>%</span><span class="progress-label">of the world explored</span></p>
-          <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Countries visited" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
-          <dl class="stats">
-            <div><dt>Countries</dt><dd><span id="stat-countries">–</span><small> / 195</small></dd></div>
-            <div><dt>Stories</dt><dd id="stat-places">–</dd></div>
-          </dl>
+        <!-- Reisepass: zu Beginn geschlossen, öffnet bei Hover (Maus) oder Tippen (script.js) -->
+        <div class="passport" id="passport">
+          <div class="passport-book">
+            <!-- Rechte Innenseite: Fortschritt -->
+            <div class="passport-page passport-inside" id="passport-inside">
+              <div class="passport-page-head">
+                <span class="passport-kicker">World progress</span>
+                <button class="passport-close" type="button" data-passport="close">Close</button>
+              </div>
+              <div class="progress">
+                <p class="progress-head"><span class="progress-value"><span id="stat-pct">0</span>%</span><span class="progress-label">of the world explored</span></p>
+                <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Countries visited" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
+                <p class="progress-foot"><span><span id="stat-countries">–</span> / 195</span><span><span id="stat-togo">–</span> to go</span></p>
+                <dl class="stats">
+                  <div><dt>Countries</dt><dd id="stat-countries-big">–</dd></div>
+                  <div><dt>Stories</dt><dd id="stat-places">–</dd></div>
+                  <div><dt>Since</dt><dd>2015</dd></div>
+                </dl>
+              </div>
+              <div class="stamps">
+                <a class="stamp stamp-round" href="#crete"><small>Arrived</small><b>Crete</b><small>2026</small></a>
+                <a class="stamp stamp-box" href="#ireland"><small>Entry</small><b>Ireland</b><small>2026</small></a>
+                <a class="stamp stamp-oval" href="#caribbean-cruise"><small>8 ports</small><b><i>First cruise</i></b></a>
+                <a class="stamps-more" href="journal.html">All stories <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <!-- Einband: vorne der Umschlag, hinten die Datenseite -->
+            <div class="passport-cover">
+              <button class="passport-front" type="button" data-passport="toggle" aria-expanded="false" aria-controls="passport-inside">
+                <span class="passport-title">Passport</span>
+                <span class="passport-emblem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 7h16M4 17h16"/></svg>
+                  <span class="passport-motto">The world,<br>one place at a time</span>
+                </span>
+                <span class="passport-holder">Aya Draganova<small>Nº <span id="passport-no">51</span> · since 2015</small></span>
+                <span class="visually-hidden">Open my passport</span>
+              </button>
+              <div class="passport-page passport-data">
+                <p class="passport-kicker">Passport · Citizen of the world</p>
+                <div class="passport-id">
+                  <img src="images/aya-head.jpg" alt="Aya" width="256" height="256" loading="lazy">
+                  <dl>
+                    <div><dt>Surname</dt><dd>Draganova</dd></div>
+                    <div><dt>Given name</dt><dd>Aya</dd></div>
+                    <div><dt>Home</dt><dd class="small">Munich, Germany</dd></div>
+                  </dl>
+                </div>
+                <dl class="passport-fields">
+                  <div><dt>Heart</dt><dd>Bulgaria</dd></div>
+                  <div><dt>Collecting since</dt><dd>2015</dd></div>
+                  <div><dt>Languages</dt><dd>BG · DE · EN · 中文</dd></div>
+                  <div><dt>Signature</dt><dd class="passport-sign">Aya ♡</dd></div>
+                </dl>
+                <a class="passport-about" href="#about">More about me <span aria-hidden="true">→</span></a>
+                <p class="passport-mrz" aria-hidden="true">P&lt;WORLD&lt;DRAGANOVA&lt;&lt;AYA&lt;&lt;&lt;&lt;&lt;<br>COLLECTING&lt;PLACES&lt;&lt;2015&lt;&lt;</p>
+              </div>
+            </div>
+          </div>
+          <p class="passport-hint" aria-hidden="true">Hover or tap to open</p>
         </div>
       </div>
     </section>
@@ -200,6 +252,6 @@
   <script src="profile.js?v=20261215" defer></script>
   <script src="places.js?v=20261215" defer></script>
   <script src="vehicles.js?v=20261215" defer></script>
-  <script src="script.js?v=20261215" defer></script>
+  <script src="script.js?v=20261216" defer></script>
 </body>
 </html>

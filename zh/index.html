@@ -31,7 +31,7 @@
   <link rel="preload" as="image" type="image/webp" href="../images/hero-900.webp?v=2" media="(max-width: 960px)">
   <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="../fonts/dmsans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=20261215">
+  <link rel="stylesheet" href="../style.css?v=20261216">
   <!--i18n:alt-->
   <link rel="alternate" hreflang="en" href="https://ayadraganova.pink/zh/">
   <link rel="alternate" hreflang="de" href="https://ayadraganova.pink/de/">
@@ -73,7 +73,12 @@
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro-title" data-reveal>
         <p class="eyebrow">来自慕尼黑的旅行日记</p>
-        <h1 id="intro-title">一次<em>一个地方</em>，走遍世界。</h1>
+        <h1 id="intro-title">一次<em>一枚印章</em>，走遍世界。</h1>
+        <p class="lead">我护照里的每一枚印章，都是塑造了我的一个地方。打开它，挑一个，读完整的故事。</p>
+        <div class="intro-actions">
+          <a class="button" href="#atlas">去看地图 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p class="signature" aria-hidden="true"><span>满怀爱意，</span> Aya ♡</p>
+        </div>
       </div>
       <div class="intro-side" data-reveal>
         <!-- Flugzeug fliegt beim Laden seine Herz-Schleife und schwebt dann -->
@@ -95,18 +100,65 @@
             </g>
           </g>
         </svg>
-        <a class="hello" href="#about">
-          <img class="hello-face" src="../images/aya-head.jpg" alt="" width="256" height="256">
-          <span class="hello-text"><strong>你好，我是 Aya</strong><span>从 2015 年开始收集地方</span></span>
-        </a>
-        <p class="lead">地图上的每一个标记，都是塑造了我的一个地方。点一个看看，再读完整的故事。</p>
-        <div class="progress">
-          <p class="progress-head"><span class="progress-value"><span id="stat-pct">0</span>%</span><span class="progress-label">的世界已探索</span></p>
-          <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="去过的国家" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
-          <dl class="stats">
-            <div><dt>国家</dt><dd><span id="stat-countries">–</span><small> / 195</small></dd></div>
-            <div><dt>游记</dt><dd id="stat-places">–</dd></div>
-          </dl>
+        <!-- Reisepass: zu Beginn geschlossen, öffnet bei Hover (Maus) oder Tippen (script.js) -->
+        <div class="passport" id="passport">
+          <div class="passport-book">
+            <!-- Rechte Innenseite: Fortschritt -->
+            <div class="passport-page passport-inside" id="passport-inside">
+              <div class="passport-page-head">
+                <span class="passport-kicker">我的进度</span>
+                <button class="passport-close" type="button" data-passport="close">关闭</button>
+              </div>
+              <div class="progress">
+                <p class="progress-head"><span class="progress-value"><span id="stat-pct">0</span>%</span><span class="progress-label">的世界已探索</span></p>
+                <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="去过的国家" aria-valuemin="0" aria-valuemax="195" aria-valuenow="0"><span class="progress-fill" id="progress-fill"></span></div>
+                <p class="progress-foot"><span><span id="stat-countries">–</span> / 195</span><span><span id="stat-togo">–</span> 个待去</span></p>
+                <dl class="stats">
+                  <div><dt>国家</dt><dd id="stat-countries-big">–</dd></div>
+                  <div><dt>游记</dt><dd id="stat-places">–</dd></div>
+                  <div><dt>始于</dt><dd>2015</dd></div>
+                </dl>
+              </div>
+              <div class="stamps">
+                <a class="stamp stamp-round" href="#crete"><small>抵达</small><b>克里特岛</b><small>2026</small></a>
+                <a class="stamp stamp-box" href="#ireland"><small>入境</small><b>爱尔兰</b><small>2026</small></a>
+                <a class="stamp stamp-oval" href="#caribbean-cruise"><small>8 个港口</small><b><i>第一次邮轮</i></b></a>
+                <a class="stamps-more" href="journal.html">全部游记 <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <!-- Einband: vorne der Umschlag, hinten die Datenseite -->
+            <div class="passport-cover">
+              <button class="passport-front" type="button" data-passport="toggle" aria-expanded="false" aria-controls="passport-inside">
+                <span class="passport-title">护照</span>
+                <span class="passport-emblem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4 7h16M4 17h16"/></svg>
+                  <span class="passport-motto">一次一个地方，<br>走遍世界</span>
+                </span>
+                <span class="passport-holder">Aya Draganova<small>Nº <span id="passport-no">51</span> · 始于 2015</small></span>
+                <span class="visually-hidden">打开我的护照</span>
+              </button>
+              <div class="passport-page passport-data">
+                <p class="passport-kicker">护照 · 世界公民</p>
+                <div class="passport-id">
+                  <img src="../images/aya-head.jpg" alt="Aya" width="256" height="256" loading="lazy">
+                  <dl>
+                    <div><dt>姓</dt><dd>Draganova</dd></div>
+                    <div><dt>名</dt><dd>Aya</dd></div>
+                    <div><dt>家</dt><dd class="small">德国慕尼黑</dd></div>
+                  </dl>
+                </div>
+                <dl class="passport-fields">
+                  <div><dt>心</dt><dd>保加利亚</dd></div>
+                  <div><dt>收集始于</dt><dd>2015</dd></div>
+                  <div><dt>语言</dt><dd>BG · DE · EN · 中文</dd></div>
+                  <div><dt>签名</dt><dd class="passport-sign">Aya ♡</dd></div>
+                </dl>
+                <a class="passport-about" href="#about">更多关于我 <span aria-hidden="true">→</span></a>
+                <p class="passport-mrz" aria-hidden="true">P&lt;WORLD&lt;DRAGANOVA&lt;&lt;AYA&lt;&lt;&lt;&lt;&lt;<br>COLLECTING&lt;PLACES&lt;&lt;2015&lt;&lt;</p>
+              </div>
+            </div>
+          </div>
+          <p class="passport-hint" aria-hidden="true">悬停或轻点即可打开</p>
         </div>
       </div>
     </section>
@@ -201,6 +253,6 @@
   <script src="../places.js?v=20261215" defer></script>
   <script src="../vehicles.js?v=20261215" defer></script>
   <script src="../i18n/zh.js?v=20261215" defer></script>
-  <script src="../script.js?v=20261215" defer></script>
+  <script src="../script.js?v=20261216" defer></script>
 </body>
 </html>

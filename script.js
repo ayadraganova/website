@@ -139,6 +139,11 @@
   $("#stat-places").textContent = places.length;
   $("#stat-countries").textContent = visitedCount;
   $("#stat-pct").textContent = pct > 0 && pct < 1 ? "<1" : Math.round(pct);
+  // Reisepass im Hero: dieselben Zahlen an weiteren Stellen
+  for (const [sel, val] of [["#stat-countries-big", visitedCount], ["#passport-no", visitedCount], ["#stat-togo", Math.max(TOTAL_COUNTRIES - visitedCount, 0)]]) {
+    const el = $(sel);
+    if (el) el.textContent = val;
+  }
   $("#progress-bar").setAttribute("aria-valuenow", visitedCount);
   $("#progress-bar").setAttribute("aria-valuetext", tr("{n} of {total} countries", { n: visitedCount, total: TOTAL_COUNTRIES }));
   // Textliste aller besuchten Länder (Barrierefreiheit: die Karte zeigt das nur über Farbe)
@@ -833,6 +838,24 @@
       }, 380);
     };
     setInterval(next, 2600);
+  }
+
+  /* ---------------- Reisepass im Hero ---------------- */
+  // Zu Beginn zu. Mit Maus: aufklappen beim Drüberfahren, zuklappen beim Verlassen.
+  // Touch und Tastatur: Klick auf den Umschlag öffnet, "Close" schließt.
+  const passport = $("#passport");
+  if (passport) {
+    const front = passport.querySelector(".passport-front");
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const setOpen = (open) => {
+      passport.classList.toggle("is-open", open);
+      front.setAttribute("aria-expanded", String(open));
+    };
+    front.addEventListener("click", () => setOpen(!passport.classList.contains("is-open")));
+    passport.querySelector("[data-passport='close']").addEventListener("click", () => { setOpen(false); front.focus(); });
+    passport.addEventListener("mouseenter", () => { if (hoverQuery.matches) setOpen(true); });
+    passport.addEventListener("mouseleave", () => { if (hoverQuery.matches && !passport.querySelector(":focus-visible")) setOpen(false); });
+    passport.addEventListener("keydown", (e) => { if (e.key === "Escape" && passport.classList.contains("is-open")) { setOpen(false); front.focus(); } });
   }
 
   /* ---------------- Scroll-Einblendung ---------------- */
