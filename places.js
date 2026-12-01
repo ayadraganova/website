@@ -507,6 +507,7 @@ const places = [
       name: "Belize City", country: "Belize",
       lat: 17.5046, lng: -88.1962, route: [17.45, -88],
       year: 2025, date: "2025-12-26", icon: "boat",
+      imageCredit: { author: "Viano Arcery", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Lounging_Crocodile.jpg" }, // Titelbild: Wikimedia Commons
       text: "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
       recommend: [
         "Do a river safari to spot crocodiles and birds",
