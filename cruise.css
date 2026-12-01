@@ -236,6 +236,10 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
 .port-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kenburns 22s ease-in-out infinite alternate; }
 @keyframes kenburns { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.14) translate(-2%, -2%); } }
 .port-visual.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .35)); }
+/* Bildnachweis für fremde Fotos (stop.imageCredit), klein oben links */
+.port-credit { position: absolute; left: .6rem; top: .5rem; z-index: 2; padding: .15rem .45rem; border-radius: .3rem; background: rgba(0, 0, 0, .45); color: #fff; font: 500 .62rem var(--font-body); text-decoration: none; opacity: .85; }
+.port-credit svg { width: .8rem; height: .8rem; margin-right: .3rem; vertical-align: -.12rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.port-credit:hover { opacity: 1; text-decoration: underline; }
 .port-num { position: absolute; left: 1.25rem; bottom: .25rem; z-index: 1; font-family: var(--font-display); font-size: clamp(4rem, 9vw, 7rem); line-height: 1; opacity: .9; text-shadow: 0 6px 24px rgba(0, 0, 0, .15); }
 .port-icon { position: absolute; left: 50%; top: 50%; width: 34%; max-width: 9rem; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; translate: -50% -58%; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .15)); }
 .port-icon circle[r="1.5"], .port-icon circle[r="1.6"] { fill: #fff; }

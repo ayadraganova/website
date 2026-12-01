@@ -50,6 +50,7 @@ const places = [
         name: "Vilnius", country: "Lithuania",
         lat: 54.6872, lng: 25.2797,
         year: 2026, icon: "tower",
+        imageCredit: { author: "Bdx", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:%C5%A0altibar%C5%A1%C4%8Diai,_Pirmas_blynas,_Vilnius,_June_2026.jpg" }, // Foto: Wikimedia Commons
         text: "First stop: Vilnius, Lithuania's capital, with a baroque old town full of church towers, courtyards and cafés.\n\nAfter Cathedral Square, Gediminas' Tower and St Anne's Church, the best part starts away from the postcards: the Halės Market, the cafés of Naujamiestis, the old factory district of Paupys that is now all food halls and galleries, and Užupis, a tiny self-declared artists' republic with its own constitution on the wall.",
         recommend: [
           "Walk through the Old Town and the Gate of Dawn",
@@ -67,6 +68,7 @@ const places = [
         name: "Riga", country: "Latvia",
         lat: 56.9496, lng: 24.1052,
         year: 2026, icon: "heart",
+        imageCredit: { author: "Dudva", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Smoked_fish_in_Riga_main_market.jpg" }, // Foto: Wikimedia Commons
         text: "In Riga the old town turned me into a fairytale character.\n\nThe House of the Blackheads on Town Hall Square looks like a gingerbread palace, but it was destroyed in the Second World War and rebuilt in the 1990s. And Riga's Central Market sits in old Zeppelin hangars, which is about as Riga as it gets.",
         recommend: [
           "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal",
@@ -83,6 +85,7 @@ const places = [
         name: "Tallinn", country: "Estonia",
         lat: 59.437, lng: 24.7536,
         year: 2026, icon: "fortress",
+        imageCredit: { author: "Jorge Franganillo", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Balti_Jaama_Turg_(49924947893).jpg" }, // Foto: Wikimedia Commons
         text: "Tallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess.\n\nUp on Toompea the viewpoints show a sea of red roofs and church spires with the Baltic Sea behind them. And when the medieval vibes get too much, Telliskivi Creative City and the wooden houses of Kalamaja are just a short walk away.",
         recommend: [
           "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints",
