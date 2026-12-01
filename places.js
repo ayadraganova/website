@@ -36,9 +36,11 @@ const places = [
     "date": "2026",
     "title": "Postcards from the Baltics",
     "seoTitle": "Baltic Road Trip: Vilnius, Riga, Tallinn & Helsinki – Aya Draganova",
-    "text": "A Baltic road trip, four capitals in a row: first Vilnius, then Riga, Tallinn and finally Helsinki, absolutely cold and absolutely pink.\n\nAutumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger.",
+    "text": "A Baltic road trip, four capitals in ten autumn days: first Vilnius, then Riga, Tallinn and finally Helsinki, absolutely cold and absolutely pink. Between the cities we went by bus, and for the last leg we took the ferry across the Gulf of Finland.\n\nAutumn is chilly up here, but the colours and the cosy cafés make up for every frozen finger. Our plan for every city: the postcard old town in the morning, and in the afternoon the neighbourhoods where the locals actually eat and drink.",
     "recommend": [
-      "Do it as a road trip: the distances between the capitals are short and the countryside is lovely",
+      "Travel by bus: the coaches between the capitals are comfortable, cheap and only take a few hours",
+      "Give every city two or three nights, then it feels like a holiday and not a marathon",
+      "Take the ferry from Tallinn to Helsinki, the crossing only takes about two hours",
       "Pack a proper warm jacket if you go in autumn"
     ],
     "image": "",
@@ -48,10 +50,13 @@ const places = [
         name: "Vilnius", country: "Lithuania",
         lat: 54.6872, lng: 25.2797,
         year: 2026, icon: "tower",
-        text: "First stop: Vilnius, Lithuania's capital, with a baroque old town full of church towers, courtyards and cafés.",
+        text: "First stop: Vilnius, Lithuania's capital, with a baroque old town full of church towers, courtyards and cafés.\n\nAfter Cathedral Square, Gediminas' Tower and St Anne's Church, the best part starts away from the postcards: the Halės Market, the cafés of Naujamiestis, the old factory district of Paupys that is now all food halls and galleries, and Užupis, a tiny self-declared artists' republic with its own constitution on the wall.",
         recommend: [
           "Walk through the Old Town and the Gate of Dawn",
-          "Climb Gediminas' Tower for the view over the roofs"
+          "Climb Gediminas' Tower for the view over the roofs",
+          "Read the Constitution of Užupis, it's written on a wall in many languages",
+          "Take a half-day trip to Trakai and its island castle on the lake",
+          "Try šaltibarščiai, a cold beetroot soup that is bright pink"
         ],
         foods: [
           { name: "Cepelinai", note: "Lithuania's potato dumplings, heavy and perfect after a cold day" }
@@ -62,9 +67,12 @@ const places = [
         name: "Riga", country: "Latvia",
         lat: 56.9496, lng: 24.1052,
         year: 2026, icon: "heart",
-        text: "In Riga the old town turned me into a fairytale character.",
+        text: "In Riga the old town turned me into a fairytale character.\n\nThe House of the Blackheads on Town Hall Square looks like a gingerbread palace, but it was destroyed in the Second World War and rebuilt in the 1990s. And Riga's Central Market sits in old Zeppelin hangars, which is about as Riga as it gets.",
         recommend: [
-          "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal"
+          "Get lost in Riga's Old Town and look up, the Art Nouveau façades are unreal",
+          "Graze your way through the Central Market instead of a touristy restaurant",
+          "Walk along the Daugava at sunset",
+          "Try grey peas with bacon and a sip of Riga Black Balsam"
         ],
         foods: [
           { name: "Rye bread", note: "Dark, sweet and served with everything in all three countries" }
@@ -75,9 +83,12 @@ const places = [
         name: "Tallinn", country: "Estonia",
         lat: 59.437, lng: 24.7536,
         year: 2026, icon: "fortress",
-        text: "Tallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess.",
+        text: "Tallinn's Old Town is one of the best-preserved medieval towns in Europe, and I walked through it in a puffer jacket like a modern-day princess.\n\nUp on Toompea the viewpoints show a sea of red roofs and church spires with the Baltic Sea behind them. And when the medieval vibes get too much, Telliskivi Creative City and the wooden houses of Kalamaja are just a short walk away.",
         recommend: [
-          "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints"
+          "Walk Tallinn's Old Town walls and climb up to the Toompea viewpoints",
+          "Spend an evening in Telliskivi Creative City",
+          "Wander through the wooden-house district of Kalamaja",
+          "Visit Kadriorg Park and the Kumu art museum"
         ],
         foods: [
           { name: "Kama dessert", note: "An Estonian grain-and-yoghurt treat I'd never heard of before" }
@@ -88,11 +99,12 @@ const places = [
         name: "Helsinki", country: "Finland",
         lat: 60.1699, lng: 24.9384,
         year: 2026, icon: "dome", by: "ferry",
-        text: "Last stop, just across the Gulf of Finland from Tallinn: Helsinki, with its white cathedral above Senate Square, Nordic design everywhere and a sauna for every occasion.",
+        text: "Last stop, just across the Gulf of Finland from Tallinn: Helsinki, with its white cathedral above Senate Square, Nordic design everywhere and a sauna for every occasion.\n\nMy tip: the Oodi central library by Töölö Bay. It has 3D printers, sewing machines and a huge balcony with a view, and entry is free.",
         recommend: [
           "Climb the steps to Helsinki Cathedral on Senate Square",
           "Take the ferry to the sea fortress of Suomenlinna",
-          "Try a public sauna, with a dip in the sea afterwards if you dare"
+          "Try a public sauna, with a dip in the sea afterwards if you dare",
+          "Have a coffee at one of the seaside cafés"
         ],
         foods: [
           { name: "Korvapuusti", note: "Finnish cinnamon bun, flattened and full of cardamom" },
