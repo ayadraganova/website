@@ -436,9 +436,10 @@ const places = [
       name: "Jamaica", country: "Jamaica",
       lat: 18.1096, lng: -77.2975, route: [18.62, -77.15],
       year: 2025, date: "2025-12-21/2025-12-22", icon: "palm",
-      text: "Two days, two ports: Ocho Rios and Montego Bay. Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
+      text: "Two days, two ports: Ocho Rios and Montego Bay. Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.\n\nThe highlight: we climbed a waterfall with no safety gear at all, and it flows straight into the ocean. You don't see that very often in the world. Then we jumped into the waterfalls from 5-metre bridges. And yes, Bob Marley vibes were everywhere.",
       recommend: [
-        "Climb Dunn's River Falls",
+        "Climb Dunn's River Falls, the waterfall that runs straight into the sea",
+        "Jump from the bridges into the falls, if you dare (about 5 m)",
         "Listen to live reggae",
         "Take it easy, Jamaica runs on island time"
       ],
@@ -453,7 +454,7 @@ const places = [
       name: "Grand Cayman", country: "Cayman Islands",
       lat: 19.3133, lng: -81.2546,
       year: 2025, date: "2025-12-23", icon: "stingray",
-      text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.",
+      text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.\n\nFun fact: there are more companies registered here than people living here, so this is where all the money hides. Good to know, in case we ever need it. My favourite thing though: chickens roam free everywhere. On the beach there were little huts with big \"Grilled Chicken\" signs, and right next to them the chickens were strolling around like nothing was going on.",
       recommend: [
         "Spend a day on Seven Mile Beach",
         "Visit Stingray City to swim with the stingrays",
@@ -470,7 +471,7 @@ const places = [
       name: "Chichén Itzá", country: "Mexico",
       lat: 20.6843, lng: -88.5678, route: [21.75, -87.6],
       year: 2025, date: "2025-12-25", icon: "pyramid",
-      text: "Christmas Day, Mexico edition. From Cozumel we took a boat to the mainland, and the waves were so huge I honestly thought I was going to die. The upside: I saw flying fish for the very first time.\n\nChichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me. The pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.\n\nOn the way back a thunderstorm caught us and it poured. We were soaked to the bone, but there was a mariachi band on board, so nobody cared about the rain anymore.",
+      text: "Christmas Day, Mexico edition. From Cozumel we took a boat to the mainland, and the waves were so huge I honestly thought I was going to die. The upside: I saw flying fish for the very first time.\n\nChichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me. The pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.\n\nOn the way back a thunderstorm caught us and it poured. We were soaked to the bone, but there was a mariachi band on board, so nobody cared about the rain anymore.\n\nMexico, I love you. I love tacos and I would die for a margarita. In tacos we trust!",
       recommend: [
         "Take a seasickness tablet before the boat from Cozumel to the mainland, the crossing can be rough",
         "Get to Chichén Itzá early to beat the heat and the crowds",
@@ -480,7 +481,7 @@ const places = [
       foods: [
         { name: "Tacos", note: "10/10, every single time" },
         { name: "Cochinita pibil", note: "Slow-roasted pork, the Yucatán speciality" },
-        { name: "Fresh guacamole", note: "Simple and perfect" }
+        { name: "Margarita", note: "Not food, but I would die for one" }
       ],
       instagram: ["https://www.instagram.com/p/DSyCqs1iSSg/"]
     },
