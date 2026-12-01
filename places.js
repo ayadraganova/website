@@ -5,7 +5,7 @@
 // lat / lng: Koordinaten (z.B. bei Google Maps Rechtsklick auf den Ort -> Zahlen anklicken)
 // date:      frei formulierbar, z.B. "Spring 2024"
 // image:     optional, Pfad zu einem Foto, z.B. "images/paris.jpg"
-// thumb:     optional, kleines quadratisches Bild für die Journal-Liste, z.B. "images/journal/paris.jpg"
+// thumb:     optional, kleines quadratisches Bild für die Journal-Liste, z.B. "images/journal/paris.webp"
 // text:      dein Reisebericht (Absätze mit \n\n trennen)
 // marker:    optional, besonderer Pin auf der Karte: "heart" (Heimatland) oder "home" (Zuhause)
 // pinned:    optional, true = bleibt auf der Startseite oben angeheftet (Rest: neueste 5 + Seite journal.html)
@@ -44,7 +44,7 @@ const places = [
       "Pack a proper warm jacket if you go in autumn"
     ],
     "image": "",
-    "thumb": "images/journal/baltics.jpg",
+    "thumb": "images/journal/baltics.webp",
     "stops": [
       {
         name: "Vilnius", country: "Lithuania",
@@ -136,7 +136,7 @@ const places = [
       { "name": "Cannoli", "note": "Crispy shell, sweet ricotta, pure Sicily" }
     ],
     "image": "",
-    "thumb": "images/journal/italy.jpg",
+    "thumb": "images/journal/italy.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BG96Zu2Jr6f/",
@@ -179,7 +179,7 @@ const places = [
       { "name": "Bougatsa", "note": "Sweet custard pastry for breakfast" }
     ],
     "image": "",
-    "thumb": "images/journal/crete.jpg",
+    "thumb": "images/journal/crete.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DfDPLB5jdGs/",
@@ -213,7 +213,7 @@ const places = [
       { "name": "A full Irish breakfast", "note": "The best way to start a long driving day" }
     ],
     "image": "",
-    "thumb": "images/journal/ireland.jpg",
+    "thumb": "images/journal/ireland.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DewvAlAjYfm/",
@@ -246,7 +246,7 @@ const places = [
       { "name": "Ensaïmada", "note": "Mallorca's fluffy spiral pastry" }
     ],
     "image": "",
-    "thumb": "images/journal/spain.jpg",
+    "thumb": "images/journal/spain.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CxEYM3JtZLR/",
@@ -279,7 +279,7 @@ const places = [
       { "name": "Smörgås", "note": "Open sandwiches, often with shrimp" }
     ],
     "image": "",
-    "thumb": "images/journal/stockholm.jpg",
+    "thumb": "images/journal/stockholm.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DYxW9JijR6M/",
@@ -307,7 +307,7 @@ const places = [
       { "name": "Hot dog from a pølsevogn", "note": "A classic street snack" }
     ],
     "image": "",
-    "thumb": "images/journal/copenhagen.jpg",
+    "thumb": "images/journal/copenhagen.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DYkWuHzDWru/",
@@ -368,7 +368,7 @@ const places = [
       { "name": "Fresh fish by the sea", "note": "Fried tsatsa or mussels in Varna" }
     ],
     "image": "",
-    "thumb": "images/journal/bulgaria.jpg",
+    "thumb": "images/journal/bulgaria.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CGF1c1ZljZO/",
@@ -641,7 +641,7 @@ const places = [
       { "name": "Fresh tropical fruit", "note": "With chilli and salt" }
     ],
     "image": "",
-    "thumb": "images/journal/mauritius.jpg",
+    "thumb": "images/journal/mauritius.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DRkdGbXDUJe/",
@@ -669,7 +669,7 @@ const places = [
       { "name": "Kaiserschmarrn", "note": "Fluffy shredded pancake with apple sauce" }
     ],
     "image": "",
-    "thumb": "images/journal/germany.jpg",
+    "thumb": "images/journal/germany.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BNzvwMMBJY-/",
@@ -710,7 +710,7 @@ const places = [
       { "name": "Dumplings", "note": "Everywhere, always, without flying them off the chopsticks" }
     ],
     "image": "",
-    "thumb": "images/journal/china.jpg",
+    "thumb": "images/journal/china.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DB3woJDNsaG/",
@@ -978,7 +978,7 @@ const places = [
       { "name": "Biltong", "note": "Dried meat, perfect for road trips" }
     ],
     "image": "",
-    "thumb": "images/journal/south-africa.jpg",
+    "thumb": "images/journal/south-africa.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/DDmFG3AtVrf/",
@@ -1011,7 +1011,7 @@ const places = [
       { "name": "Trdelník", "note": "Sweet rolled pastry" }
     ],
     "image": "",
-    "thumb": "images/journal/slovakia.jpg",
+    "thumb": "images/journal/slovakia.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C8cekywt0Ty/",
@@ -1039,7 +1039,7 @@ const places = [
       { "name": "Trdelník", "note": "Sweet pastry, ideally with ice cream" }
     ],
     "image": "",
-    "thumb": "images/journal/czechia.jpg",
+    "thumb": "images/journal/czechia.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C7kJUdnMrtR/",
@@ -1067,7 +1067,7 @@ const places = [
       { "name": "Mint tea with pine nuts", "note": "Sweet, in a café overlooking the sea" }
     ],
     "image": "",
-    "thumb": "images/journal/tunisia.jpg",
+    "thumb": "images/journal/tunisia.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C2CZ-EJMlwt/",
@@ -1095,7 +1095,7 @@ const places = [
       { "name": "Naan", "note": "Fresh from the tandoor" }
     ],
     "image": "",
-    "thumb": "images/journal/india.jpg",
+    "thumb": "images/journal/india.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/C031pruMrhb/",
@@ -1123,7 +1123,7 @@ const places = [
       { "name": "Fresh mango juice", "note": "So sweet and so good" }
     ],
     "image": "",
-    "thumb": "images/journal/egypt.jpg",
+    "thumb": "images/journal/egypt.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/CwDETaxs2QU/",
@@ -1237,7 +1237,7 @@ const places = [
       { "name": "Bitterballen", "note": "Fried snacks, best with a drink" }
     ],
     "image": "",
-    "thumb": "images/journal/amsterdam.jpg",
+    "thumb": "images/journal/amsterdam.webp",
     "instagram": [
       {
         "url": "https://www.instagram.com/p/BYP1uy8HIC3/",
