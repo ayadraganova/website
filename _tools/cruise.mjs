@@ -184,12 +184,24 @@ export function cruisePageFactory(h) {
         </figure>`;
   }
 
+  // Tag(e) im Hafen: "2025-12-21" oder "2025-12-21/2025-12-22" → "21 Dec 2025" / "21–22 Dec 2025" (je Sprache)
+  function portDate(s, L) {
+    if (!s.date) return s.year ? String(s.year) : "";
+    const [a, b] = String(s.date).split("/").map((d) => new Date(`${d}T12:00:00Z`));
+    const fmt = new Intl.DateTimeFormat(L.lang === "en" ? "en-GB" : L.lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    if (!b) return fmt.format(a);
+    // Zwei Tage im selben Monat: nur den Tag als Spanne schreiben ("21–22 Dec 2025", "2025年12月21–22日")
+    if (a.getUTCMonth() === b.getUTCMonth()) return fmt.formatToParts(b).map((x) => (x.type === "day" ? `${a.getUTCDate()}–${x.value}` : x.value)).join("");
+    return fmt.formatRange(a, b);
+  }
+
   function portCard(p, s, i, L, places) {
     const { t } = L, T = THEMES[p.type] || THEMES.cruise;
     const n = String(i + 1).padStart(2, "0");
     const [c1, c2] = s.colors || PALETTE[i % PALETTE.length];
     const recs = (s.recommend || []).filter(Boolean);
     const foods = (s.foods || []).map((x) => (typeof x === "string" ? { name: x } : x)).filter((x) => x && x.name).slice(0, 3);
+    const when = portDate(s, L);
     const ring = `${t(T.stamp)} · ${s.name.toUpperCase()} · ${s.year || ""} · `;
     const own = s.story && places.find((q) => q.slug === s.story);
     return `
@@ -204,7 +216,7 @@ export function cruisePageFactory(h) {
             </div>
             <div class="port-body">
               ${s.by === "ferry" && i > 0 ? `<p class="port-by mono">⛴ ${esc(t("Ferry from {place}", { place: p.stops[i - 1].name }))}</p>` : ""}
-              <p class="port-kicker mono">${esc(t(T.unit, { n, total: String(p.stops.length).padStart(2, "0") }))} · ${esc(s.country)}${s.year ? ` · ${s.year}` : ""}</p>
+              <p class="port-kicker mono">${esc(t(T.unit, { n, total: String(p.stops.length).padStart(2, "0") }))} · ${esc(s.country)}${when ? ` · ${esc(when)}` : ""}</p>
               <h2 id="port-${i}-title">${esc(s.name)}</h2>
               ${s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("")}
               ${recs.length || foods.length ? `
@@ -302,7 +314,7 @@ ${road ? `
         <nav class="breadcrumbs mono" aria-label="${esc(t("Breadcrumb"))}">
           <a href="${L.base}">${esc(t("Home"))}</a><span aria-hidden="true">/</span><a href="${L.base}journal.html">${esc(t("Journal"))}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span>
         </nav>
-        <p class="eyebrow">${esc(p.name)} · ${years.join(" → ")}</p>
+        <p class="eyebrow">${esc(p.name)} · ${esc(stops.some((s) => s.date) && p.date ? p.date : years.join(" → "))}</p>
         <h1 id="voyage-title">${titleHtml}</h1>
         ${lead ? `<p class="voyage-lead">${esc(lead)}</p>` : ""}
         <dl class="voyage-stats">
