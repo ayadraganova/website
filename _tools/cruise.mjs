@@ -1,7 +1,7 @@
 // Vorlage für Reisen mit mehreren Stopps (places.js: type: "cruise" oder "roadtrip", stops: [...]).
 // Wird von build.mjs benutzt. Animationen und Scroll-Logik: /cruise.css und /cruise.js
 
-const V = "20261215"; // Versionsstempel für cruise.css / cruise.js
+const V = "20261216"; // Versionsstempel für cruise.css / cruise.js
 
 // Linien-Icons für die Hafen-Karten (64er Raster)
 const PORT_ICONS = {
@@ -208,7 +208,7 @@ export function cruisePageFactory(h) {
         <li class="port" id="${esc(s.slug)}" data-port="${i}">
           <article class="port-card" aria-labelledby="port-${i}-title">
             <div class="port-visual${s.image ? " has-photo" : ""}" style="--c1:${c1};--c2:${c2}">
-              ${s.image ? `<img class="port-photo" src="/${esc(s.image)}" alt="${esc(s.imageAlt || s.name)}" loading="lazy" width="1200" height="750">` : ""}
+              ${s.image ? `<img class="port-photo" src="/${esc(s.image)}" alt="${esc(s.imageAlt || s.name)}" loading="lazy" decoding="async" width="1200" height="750">` : ""}
               <span class="port-num" aria-hidden="true">${n}</span>
               ${s.image ? "" : `<svg class="port-icon" viewBox="0 0 64 64" aria-hidden="true">${PORT_ICONS[s.icon] || PORT_ICONS.sun}</svg>`}
               <svg class="port-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring-${i}" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="32"/><g class="port-stamp-ring"><text><textPath href="#ring-${i}" textLength="270">${esc(ring)}</textPath></text></g><text class="port-stamp-n" x="60" y="68" text-anchor="middle">${n}</text></svg>
