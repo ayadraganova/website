@@ -108,20 +108,6 @@ const places = [
           "Spend an afternoon at the Oodi library",
           "Pack a warm hat, ideally a pink one"
         ],
-        gallery: [
-          { src: "images/stops/the-baltics/helsinki/market-hall.jpg", alt: "The iron roof of the Old Market Hall" },
-          { src: "images/stops/the-baltics/helsinki/salmon-soup.jpg", alt: "Salmon soup ladled from the pot" },
-          { src: "images/stops/the-baltics/helsinki/reindeer-sandwich.jpg", alt: "Reindeer sandwiches at the market" },
-          { src: "images/stops/the-baltics/helsinki/bear-salami.jpg", alt: "Bear salami from Lapland" },
-          { src: "images/stops/the-baltics/helsinki/caviar-prices.jpg", alt: "Caviar tins with price tags up to 1,525 euros" },
-          { src: "images/stops/the-baltics/helsinki/reindeer-steak.jpg", alt: "Reindeer steak with lingonberries" },
-          { src: "images/stops/the-baltics/helsinki/viking-souvenirs.jpg", alt: "Viking souvenirs with fur beards at the Market Square" },
-          { src: "images/stops/the-baltics/helsinki/helsinki-cathedral.jpg", alt: "Helsinki Cathedral above Senate Square" },
-          { src: "images/stops/the-baltics/helsinki/uspenski-cathedral.jpg", alt: "The red-brick Uspenski Cathedral on its rock" },
-          { src: "images/stops/the-baltics/helsinki/allas-skywheel.jpg", alt: "The harbour with the Ferris wheel and the sea pool" },
-          { src: "images/stops/the-baltics/helsinki/oodi-library.jpg", alt: "Trees and the wavy ceiling inside the Oodi library" },
-          { src: "images/stops/the-baltics/helsinki/barista-chalkboard.jpg", alt: "A pink chalkboard about baristas and bartenders" }
-        ],
         foods: [
           { name: "Salmon soup", note: "Creamy lohikeitto from the Old Market Hall, our daily ritual" },
           { name: "Reindeer", note: "As a steak or sautéed, always with lingonberries" },
