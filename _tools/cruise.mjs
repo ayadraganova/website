@@ -219,7 +219,6 @@ export function cruisePageFactory(h) {
               <p class="port-kicker mono">${esc(t(T.unit, { n, total: String(p.stops.length).padStart(2, "0") }))} · ${esc(s.country)}${when ? ` · ${esc(when)}` : ""}</p>
               <h2 id="port-${i}-title">${esc(s.name)}</h2>
               ${s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("")}
-              ${(s.gallery || []).length ? `<ul class="port-gallery">${s.gallery.map((g) => `<li><a href="/${esc(g.src)}" target="_blank" rel="noopener"><img src="/${esc(g.src)}" alt="${esc(g.alt || s.name)}" loading="lazy" width="400" height="400"></a></li>`).join("")}</ul>` : ""}
               ${recs.length || foods.length ? `
               <div class="port-extras">
                 ${recs.length ? `<div><h3 class="port-sub mono">${esc(t("Tips"))}</h3><ul class="port-recs">${recs.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
