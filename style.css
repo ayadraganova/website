@@ -365,7 +365,8 @@ kbd {
   box-shadow: inset .4rem 0 .7rem rgba(0, 0, 0, .28), 0 30px 60px -20px rgba(90, 20, 50, .55);
   transition: transform .35s var(--ease);
 }
-.passport:not(.is-open) .passport-front:hover { transform: translateX(3px) rotate(1deg); }
+/* Kein Hover-Effekt auf dem Umschlag: Ein transform ließe den Rand unter der Maus wegrutschen (Zittern),
+   und ein filter griff beim Zuklappen mitten in der 3D-Drehung an und wieder aus (Flackern). */
 .passport-front:focus-visible { outline: 3px solid #1a1015; outline-offset: 4px; }
 .passport-title { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .36em; text-transform: uppercase; }
 .passport-emblem { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
@@ -559,7 +560,10 @@ kbd {
   background: var(--ink); color: var(--paper);
   font: 500 .75rem var(--font-body); white-space: nowrap;
   pointer-events: none; opacity: 0; transition: opacity .15s;
+  display: flex; align-items: center; gap: .45rem;
 }
+.map-tooltip img { width: 1.5rem; height: 1.125rem; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); }
+.map-tooltip img[hidden] { display: none; }
 .map-tooltip.is-visible { opacity: 1; }
 
 /* ---------- Vorschau-Popup ---------- */
