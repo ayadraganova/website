@@ -240,28 +240,32 @@
   const tipImg = tip.querySelector("img"), tipName = tip.querySelector("span");
   let tipFor = null;
   const hideTip = () => { tip.classList.remove("is-visible"); tipFor = null; };
+  // f = Land (Feature). Länder, in denen ich nicht war, bekommen kein Schild.
+  const showTip = (e, f) => {
+    if (e.pointerType !== "mouse" || e.buttons) return; // nicht beim Ziehen der Karte
+    if (!f || !visitedIds.has(f.id)) return;
+    if (tipFor === f) return;
+    tipFor = f;
+    const { code, name } = countryLabel(f);
+    tipImg.hidden = !code;
+    if (code) tipImg.src = new URL(`${code}.svg`, flagBase).href;
+    tipName.textContent = name;
+    tip.classList.add("is-visible");
+    moveTip(e);
+  };
+  const moveTip = (e) => {
+    if (e.pointerType !== "mouse" || !tipFor) return;
+    const box = mapEl.parentNode.getBoundingClientRect();
+    const x = e.clientX - box.left, y = e.clientY - box.top;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    // rechts unter der Maus, am Kartenrand nach links bzw. oben ausweichen
+    const left = x + 14 + w > box.width - 8 ? x - 14 - w : x + 14;
+    const top = y + 18 + h > box.height - 8 ? y - 12 - h : y + 18;
+    tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  };
   countries
-    .on("pointerenter", (e, d) => {
-      if (e.pointerType !== "mouse" || e.buttons) return; // nicht beim Ziehen der Karte
-      if (!visitedIds.has(d.id)) return; // nur Länder, in denen ich war
-      if (tipFor === d) return;
-      tipFor = d;
-      const { code, name } = countryLabel(d);
-      tipImg.hidden = !code;
-      if (code) tipImg.src = new URL(`${code}.svg`, flagBase).href;
-      tipName.textContent = name;
-      tip.classList.add("is-visible");
-    })
-    .on("pointermove", (e) => {
-      if (e.pointerType !== "mouse" || !tipFor) return;
-      const box = mapEl.parentNode.getBoundingClientRect();
-      const x = e.clientX - box.left, y = e.clientY - box.top;
-      const w = tip.offsetWidth, h = tip.offsetHeight;
-      // rechts unter der Maus, am Kartenrand nach links bzw. oben ausweichen
-      const left = x + 14 + w > box.width - 8 ? x - 14 - w : x + 14;
-      const top = y + 18 + h > box.height - 8 ? y - 12 - h : y + 18;
-      tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
-    })
+    .on("pointerenter", (e, d) => showTip(e, d))
+    .on("pointermove", moveTip)
     .on("pointerleave", (e, d) => { if (tipFor === d) hideTip(); });
   mapEl.addEventListener("pointerdown", hideTip);
   mapEl.addEventListener("pointerleave", hideTip);
@@ -282,6 +286,12 @@
     .attr("aria-haspopup", "dialog")
     .attr("aria-label", (d) => `${d.name}, ${d.country}: ${d.title}`);
 
+  // Über dem Pin: Flagge vom Land des Orts. Beim Wechsel vom Land auf den Pin
+  // feuert erst pointerleave am Land, darum hier neu setzen.
+  pins
+    .on("pointerenter.tip", (e, d) => { tipFor = null; showTip(e, d.feature); })
+    .on("pointermove.tip", moveTip)
+    .on("pointerleave.tip", hideTip);
   pins.append("circle").attr("class", "pin-hit").attr("r", 22);
   pins.append("circle").attr("class", "pin-halo").attr("r", 7);
   pins.append("circle").attr("class", "pin-dot").attr("r", 5.5);
