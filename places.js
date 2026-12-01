@@ -99,17 +99,35 @@ const places = [
         name: "Helsinki", country: "Finland",
         lat: 60.1699, lng: 24.9384,
         year: 2026, icon: "dome", by: "ferry",
-        text: "Last stop, just across the Gulf of Finland from Tallinn: Helsinki, with its white cathedral above Senate Square, Nordic design everywhere and a sauna for every occasion.\n\nMy tip: the Oodi central library by Töölö Bay. It has 3D printers, sewing machines and a huge balcony with a view, and entry is free.",
+        text: "Last stop, just across the Gulf of Finland from Tallinn: Helsinki, with its white cathedral above Senate Square, Nordic design everywhere and a sauna for every occasion.\n\nMost of our time here we spent eating salmon soup at the Old Market Hall by the harbour. Bowl after bowl, and I regret nothing. Then I went a little wild and spent 120 euros on reindeer, moose and bear salami. All of it went straight into my suitcase. I also wanted to do a caviar tasting, but in the end I didn't make it. Just looking at the price tags was an experience: a 250 g tin of beluga for 1,525 euros.\n\nBetween soup breaks we walked a lot: up the steps to the white Helsinki Cathedral on Senate Square, over to the red-brick Uspenski Cathedral with its golden domes on a rock, and along the harbour past the Ferris wheel and the sea pool. At the Market Square there were viking souvenirs with fur beards everywhere.\n\nHelsinki was absolutely worth it, but it's expensive and it was freezing. And since there was no pink beanie anywhere, I made a decision: I would rather freeze than buy a hat that isn't pink.\n\nAnd then Oodi, the central library: real trees inside, a wavy white ceiling, a view over Töölö Bay and even rooms where you can play PlayStation and Nintendo. In a library! Munich, please take notes.",
         recommend: [
+          "Eat salmon soup at the Old Market Hall (Vanha Kauppahalli) by the harbour",
+          "Treat yourself to a caviar tasting: one spoon costs 10 euros",
           "Climb the steps to Helsinki Cathedral on Senate Square",
-          "Take the ferry to the sea fortress of Suomenlinna",
-          "Try a public sauna, with a dip in the sea afterwards if you dare",
-          "Have a coffee at one of the seaside cafés"
+          "Visit the Uspenski Cathedral, the red-brick church with golden domes",
+          "Spend an afternoon at the Oodi library",
+          "Pack a warm hat, ideally a pink one"
+        ],
+        gallery: [
+          { src: "images/stops/the-baltics/helsinki/market-hall.jpg", alt: "The iron roof of the Old Market Hall" },
+          { src: "images/stops/the-baltics/helsinki/salmon-soup.jpg", alt: "Salmon soup ladled from the pot" },
+          { src: "images/stops/the-baltics/helsinki/reindeer-sandwich.jpg", alt: "Reindeer sandwiches at the market" },
+          { src: "images/stops/the-baltics/helsinki/bear-salami.jpg", alt: "Bear salami from Lapland" },
+          { src: "images/stops/the-baltics/helsinki/caviar-prices.jpg", alt: "Caviar tins with price tags up to 1,525 euros" },
+          { src: "images/stops/the-baltics/helsinki/reindeer-steak.jpg", alt: "Reindeer steak with lingonberries" },
+          { src: "images/stops/the-baltics/helsinki/viking-souvenirs.jpg", alt: "Viking souvenirs with fur beards at the Market Square" },
+          { src: "images/stops/the-baltics/helsinki/helsinki-cathedral.jpg", alt: "Helsinki Cathedral above Senate Square" },
+          { src: "images/stops/the-baltics/helsinki/uspenski-cathedral.jpg", alt: "The red-brick Uspenski Cathedral on its rock" },
+          { src: "images/stops/the-baltics/helsinki/allas-skywheel.jpg", alt: "The harbour with the Ferris wheel and the sea pool" },
+          { src: "images/stops/the-baltics/helsinki/oodi-library.jpg", alt: "Trees and the wavy ceiling inside the Oodi library" },
+          { src: "images/stops/the-baltics/helsinki/barista-chalkboard.jpg", alt: "A pink chalkboard about baristas and bartenders" }
         ],
         foods: [
-          { name: "Korvapuusti", note: "Finnish cinnamon bun, flattened and full of cardamom" },
-          { name: "Salmon soup", note: "Creamy lohikeitto, perfect on a cold day" }
-        ]
+          { name: "Salmon soup", note: "Creamy lohikeitto from the Old Market Hall, our daily ritual" },
+          { name: "Reindeer", note: "As a steak or sautéed, always with lingonberries" },
+          { name: "Bear salami", note: "Yes, bear. Straight from Lapland" }
+        ],
+        instagram: ["https://www.instagram.com/p/Dgamvx9jS5t/"]
       }
     ]
   },

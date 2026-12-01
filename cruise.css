@@ -257,6 +257,12 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
 .port-kicker { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; margin-bottom: .6rem; }
 .port-body h2 { font-size: clamp(2.25rem, 4.5vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 1rem; }
 .port-body > p { font-size: 1.0625rem; line-height: 1.7; }
+/* Kleine Fotogalerie im Hafen (stop.gallery); Klick öffnet das Foto groß */
+.port-gallery { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.port-gallery a { display: block; border-radius: .75rem; overflow: hidden; }
+.port-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform .4s ease; }
+.port-gallery a:hover img { transform: scale(1.04); }
+.port-gallery a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .port-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 2rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .port-sub { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-text); margin-bottom: .6rem; }
 .port-recs, .port-foods { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; font-size: .95rem; line-height: 1.45; }
