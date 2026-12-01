@@ -306,19 +306,143 @@ kbd {
 .hero-banner h1 em { color: inherit; }
 .hero-banner .lead { font-weight: 500; }
 
-/* Kleines Porträt im Banner, verlinkt auf "About" */
-.hello { display: inline-flex; align-items: center; gap: .85rem; margin-bottom: 1.5rem; color: #1a1015; text-decoration: none; }
-.hello-face {
-  width: 3.75rem; height: 3.75rem; border-radius: 50%; object-fit: cover;
-  border: 3px solid #fff; box-shadow: 0 8px 20px -8px rgba(26, 16, 21, .45);
+/* Hero: Text links, Reisepass rechts */
+.hero-banner .intro { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.hero-banner .intro h1 { font-size: clamp(3.2rem, 6.4vw, 6.5rem); margin-bottom: 1.5rem; }
+.hero-banner .button { background: #1a1015; color: #fbf8f9; }
+.hero-banner .button:hover { background: #a3124f; color: #fff; }
+.hero-banner .button:focus-visible { outline-color: #1a1015; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.signature {
+  margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1.05;
+  color: #1a1015; transform: rotate(-4deg);
+}
+.signature span { display: block; font-size: .8em; }
+
+/* ---------- Reisepass ----------
+   Zu: nur der Umschlag (rechte Hälfte), mittig verschoben. Offen (.is-open): der Umschlag
+   klappt nach links und zeigt hinten die Datenseite, rechts liegt die Fortschrittsseite.
+   Feste Farben, weil das Banner in beiden Modi pink bleibt. Seiten-Tinte #1a1015 auf #fdf3f7: 16:1. */
+.passport {
+  --pw: clamp(15.5rem, 23vw, 19.5rem);
+  --ph: max(calc(var(--pw) * 1.42), 26.5rem);
+  --cover: #5b1636; --gold: #e9c46a; --page: #fdf3f7; --page-ink: #1a1015; --page-muted: #6b4a59; --stamp: #a3124f;
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: .9rem;
+  color: var(--page-ink);
+}
+.passport-book {
+  position: relative; width: calc(var(--pw) * 2); height: var(--ph);
+  perspective: 2200px;
+  transform: translateX(calc(var(--pw) / -2)) rotate(-2deg);
+  transition: transform .9s var(--ease), height .9s var(--ease);
+}
+.passport.is-open .passport-book { transform: translateX(0) rotate(-2deg); }
+
+.passport-page {
+  box-sizing: border-box; background-color: var(--page);
+  border: .55rem solid var(--cover);
+  background-image: repeating-linear-gradient(45deg, rgba(209, 25, 106, .05) 0 2px, transparent 2px 10px);
+}
+.passport-inside {
+  position: absolute; left: var(--pw); top: 0; width: var(--pw); height: 100%;
+  border-left-width: 0; border-radius: .25rem 1rem 1rem .25rem;
+  padding: 1.1rem 1.15rem 1rem; display: flex; flex-direction: column; gap: .8rem; overflow: hidden;
+}
+.passport-cover {
+  position: absolute; left: var(--pw); top: 0; width: var(--pw); height: 100%;
+  transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .9s var(--ease);
+}
+.passport.is-open .passport-cover { transform: rotateY(-180deg); }
+.passport-front, .passport-data { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* Die verdeckte Seite darf keine Klicks abfangen (backface-visibility blendet nur aus) */
+.passport.is-open .passport-front, .passport:not(.is-open) .passport-data { pointer-events: none; }
+
+.passport-front {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 2.4rem 1.25rem 2rem; border: 0; border-radius: .25rem 1rem 1rem .25rem;
+  background: var(--cover); color: var(--gold); font: inherit; cursor: pointer; text-align: center;
+  box-shadow: inset .4rem 0 .7rem rgba(0, 0, 0, .28), 0 30px 60px -20px rgba(90, 20, 50, .55);
   transition: transform .35s var(--ease);
 }
-.hello:hover .hello-face { transform: rotate(-6deg) scale(1.06); }
-.hello-text { display: flex; flex-direction: column; gap: .1rem; line-height: 1.2; }
-.hello-text strong { font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; }
-.hello-text span { font-size: .875rem; opacity: .75; }
-.hello:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.hello:focus-visible { outline: 2px solid #1a1015; outline-offset: 4px; border-radius: 999px; }
+.passport:not(.is-open) .passport-front:hover { transform: translateX(3px) rotate(1deg); }
+.passport-front:focus-visible { outline: 3px solid #1a1015; outline-offset: 4px; }
+.passport-title { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .36em; text-transform: uppercase; }
+.passport-emblem { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.passport-emblem svg { width: 5.5rem; height: 5.5rem; fill: none; stroke: currentColor; stroke-width: .8; }
+.passport-motto { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; line-height: 1.2; }
+.passport-holder { display: flex; flex-direction: column; gap: .35rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; }
+.passport-holder small { font-size: .58rem; opacity: .75; }
+
+.passport-data {
+  transform: rotateY(180deg);
+  border-right-width: 0; border-radius: 1rem .25rem .25rem 1rem;
+  padding: 1.1rem 1.15rem 1rem; display: flex; flex-direction: column; gap: .8rem; overflow: hidden;
+  background-image: repeating-linear-gradient(135deg, rgba(209, 25, 106, .06) 0 2px, transparent 2px 10px);
+  box-shadow: inset -.5rem 0 .75rem rgba(91, 22, 54, .12);
+}
+.passport-kicker { margin: 0; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--stamp); }
+.passport-page-head { display: flex; justify-content: space-between; align-items: center; }
+/* Kopfzeile mit Foto und Name, nur in der Handy-Karte sichtbar */
+.passport-card-id { display: none; gap: .6rem; align-items: center; }
+.passport-card-id img { width: 2.75rem; height: 3.4rem; flex-shrink: 0; object-fit: cover; border-radius: .35rem; }
+.passport-card-id span { display: flex; flex-direction: column; gap: .1rem; }
+.passport-card-name { font-family: var(--font-display); font-size: 1.05rem; }
+.passport-card-meta { font-family: var(--font-mono); font-size: .52rem; letter-spacing: .14em; text-transform: uppercase; color: var(--page-muted); }
+.passport-card-sign { margin-left: auto; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--cover); transform: rotate(-6deg); }
+.passport-close {
+  min-height: 2rem; padding: 0 .5rem; margin-right: -.5rem; border: 0; background: none; cursor: pointer;
+  font: 500 .75rem var(--font-body); color: var(--page-muted);
+}
+.passport-close:hover { color: var(--page-ink); text-decoration: underline; }
+.passport-id { display: flex; gap: .85rem; }
+.passport-id img { width: 4.6rem; height: 5.9rem; flex-shrink: 0; object-fit: cover; border-radius: .35rem; filter: saturate(.92); }
+.passport dl { margin: 0; }
+.passport-id dl, .passport-fields { display: grid; gap: .45rem .8rem; }
+.passport-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.passport-id dt, .passport-fields dt { font-family: var(--font-mono); font-size: .55rem; letter-spacing: .14em; text-transform: uppercase; color: var(--page-muted); }
+.passport-id dd, .passport-fields dd { margin: 0; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.15; }
+.passport-id dd.small, .passport-fields dd { font-size: .9rem; }
+.passport-fields dd { overflow-wrap: anywhere; }
+.passport-fields div:nth-child(3) dd { white-space: nowrap; font-size: .8rem; }
+.passport-fields .passport-sign { font-style: italic; font-size: 1.25rem; color: var(--cover); }
+.passport-about { font-size: .8rem; font-weight: 500; color: var(--stamp); text-decoration: none; }
+.passport-about:hover { text-decoration: underline; }
+.passport-mrz { margin: auto 0 0; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .06em; line-height: 1.5; color: #3d2a33; word-break: break-all; }
+
+/* Fortschritt im Pass */
+.passport .progress { max-width: none; }
+.passport .progress-head { gap: .6rem; margin-bottom: .6rem; }
+.passport .progress-value { font-size: 3.4rem; }
+.passport .progress-label { font-size: .6rem; line-height: 1.5; }
+.passport .progress-bar { height: .45rem; margin-bottom: .45rem; background: rgba(91, 22, 54, .15); }
+.passport .progress-fill { background: var(--cover); }
+.progress-foot { display: flex; justify-content: space-between; margin: 0 0 .8rem; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--page-muted); }
+.passport .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding-top: .7rem; border-top: 1px dashed #d9b3c4; }
+.passport .stats dt { font-size: .55rem; color: var(--page-muted); }
+.passport .stats dd { font-size: 1.6rem; }
+
+/* Stempel = Links zu den Geschichten */
+.stamps { position: relative; flex: 1; min-height: 9.75rem; border-top: 1px dashed #d9b3c4; }
+.stamp {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; text-align: center;
+  text-decoration: none; border: 3px solid currentColor; transition: transform .3s var(--ease);
+}
+.stamp b { font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+.stamp-round { left: 0; top: .7rem; width: 4.9rem; height: 4.9rem; border-radius: 50%; color: var(--stamp); transform: rotate(-14deg); }
+.stamp-box { right: .4rem; top: 1rem; padding: .35rem .6rem; border-radius: .35rem; color: #24607a; transform: rotate(8deg); }
+.stamp-oval { left: .3rem; top: 5rem; padding: .35rem .8rem; border-radius: 3rem; border-style: double; border-width: 4px; color: var(--cover); transform: rotate(-6deg); }
+.stamp:hover { transform: rotate(0deg) scale(1.06); }
+.stamps-more { position: absolute; right: 0; bottom: 0; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stamp); text-decoration: none; }
+.stamps-more:hover { text-decoration: underline; }
+
+.passport-hint {
+  margin: 0; padding: .35rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .6);
+  font-family: var(--font-mono); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: #1a1015;
+  transition: opacity .4s;
+}
+.passport.is-open .passport-hint { opacity: 0; }
 
 /* ---------- Intro ---------- */
 .intro {
@@ -748,7 +872,8 @@ kbd {
   .hero-banner .intro-side { position: static; }
   .js .hero-banner .intro-side[data-reveal] { transform: none; } /* sonst springt das Flugzeug am Ende der Einblendung */
   .hero-plane { top: .9rem; bottom: auto; right: 1rem; width: min(58%, 26rem); }
-  .intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .intro, .hero-banner .intro { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hero-banner .intro-side { justify-self: center; }
   .hero-banner {
     background-image: url("images/hero-900.jpg");
     background-image: image-set(url("images/hero-900.webp?v=2") type("image/webp"), url("images/hero-900.jpg") type("image/jpeg"));
@@ -798,6 +923,53 @@ kbd {
   .socials { grid-template-columns: minmax(0, 1fr); }
   .reader-nav span:last-child { font-size: 1.4rem; }
   .stats { gap: 2.5rem; }
+  /* Handy: kleiner Pass, aus dem eine Visa-Karte herauswächst (statt Aufklappen) */
+  .passport {
+    --mw: 10rem; --mh: 13.9rem;                                   /* Mini-Pass */
+    --cw: min(calc(100vw - 2 * var(--gutter) - 2rem), 18.5rem);   /* Karte */
+    --ch: 20.5rem;                                                /* Kartenhöhe */
+    width: 100%;
+  }
+  .passport-book, .passport.is-open .passport-book { width: 100%; height: calc(var(--mh) + 2.5rem); transform: none; perspective: none; }
+  .passport.is-open .passport-book { height: calc(var(--ch) + var(--mh) - .5rem); }
+
+  .passport-inside, .passport.is-open .passport-inside {
+    left: 50%; top: .5rem; width: var(--cw); height: var(--ch); z-index: 1;
+    border: 0; border-radius: .9rem; padding: .9rem .9rem 1.6rem;
+    gap: .55rem; transform-origin: top center;
+    box-shadow: 0 18px 40px -14px rgba(90, 20, 50, .45);
+    transition: transform .75s cubic-bezier(.2, .9, .25, 1.1);
+  }
+  .passport-inside { transform: translateX(-50%) scale(.48) rotate(-2deg); pointer-events: none; }
+  .passport.is-open .passport-inside { transform: translateX(-50%) translateY(-.5rem) rotate(-1.5deg); pointer-events: auto; }
+  .passport-page-head { margin: -.9rem -.9rem 0; padding: .55rem .9rem; background: #d1196a; }
+  .passport-page-head .passport-kicker, .passport-close, .passport-close:hover { color: #fff; }
+  .passport-card-id { display: flex; }
+  .passport .stats, .stamps-more { display: none; }
+  .passport .progress-head { margin-bottom: .45rem; }
+  .passport .progress-value { font-size: 2.9rem; }
+  .passport .progress-foot { margin-bottom: 0; }
+  .stamps { display: flex; align-items: center; justify-content: space-between; gap: .4rem; flex: none; min-height: 0; padding-top: .6rem; }
+  .stamp { position: static; }
+  .stamp b { white-space: nowrap; font-size: .92rem; }
+  .stamp-round { width: 3.9rem; height: 3.9rem; flex-shrink: 0; }
+  .stamp-box, .stamp-oval { padding: .3rem .55rem; }
+  .passport-card-meta { font-size: .5rem; }
+
+  .passport-cover, .passport.is-open .passport-cover {
+    left: 50%; top: 1.5rem; width: var(--mw); height: var(--mh); z-index: 2;
+    transform-style: flat; transition: transform .75s cubic-bezier(.2, .9, .25, 1.1);
+  }
+  .passport-cover { transform: translateX(-50%); }
+  .passport.is-open .passport-cover { transform: translateX(-50%) translateY(calc(var(--ch) - 2.5rem)) rotate(4deg); }
+  .passport-data { display: none; }
+  .passport-front, .passport.is-open .passport-front { pointer-events: auto; border-radius: .3rem .75rem .75rem .3rem; padding: 1.25rem .75rem 1rem; }
+  .passport-title { font-size: .55rem; }
+  .passport-emblem { gap: .5rem; }
+  .passport-emblem svg { width: 2.6rem; height: 2.6rem; }
+  .passport-motto { font-size: .78rem; }
+  .passport-holder { font-size: .48rem; letter-spacing: .24em; }
+  .passport-holder small { font-size: .42rem; }
   .footer-base { flex-direction: column; align-items: flex-start; }
 }
 
