@@ -1,7 +1,7 @@
 // Vorlage für Reisen mit mehreren Stopps (places.js: type: "cruise" oder "roadtrip", stops: [...]).
 // Wird von build.mjs benutzt. Animationen und Scroll-Logik: /cruise.css und /cruise.js
 
-const V = "20261214"; // Versionsstempel für cruise.css / cruise.js
+const V = "20261215"; // Versionsstempel für cruise.css / cruise.js
 
 // Linien-Icons für die Hafen-Karten (64er Raster)
 const PORT_ICONS = {
@@ -238,6 +238,8 @@ export function cruisePageFactory(h) {
     const pathPart = `stories/${p.slug}/`;
     const url = `${SITE}${L.base}${pathPart}`;
     const stops = p.stops;
+    // Bildnachweise für fremde Titelbilder (stop.imageCredit), klein am Seitenende statt auf dem Bild
+    const credits = stops.filter((s) => s.image && s.imageCredit);
     const prev = places[(p.index - 1 + places.length) % places.length];
     const next = places[(p.index + 1) % places.length];
     const nearby = places.filter((q) => q !== p).sort((a, b) => distance(p, a) - distance(p, b)).slice(0, 3);
@@ -364,6 +366,7 @@ ${road ? `
           <a href="${L.base}stories/${prev.slug}/"><span class="mono">${esc(t("← Previous"))}</span><span>${esc(prev.name)}</span></a>
           <a href="${L.base}stories/${next.slug}/"><span class="mono">${esc(t("Next →"))}</span><span>${esc(next.name)}</span></a>
         </nav>
+        ${credits.length ? `<p class="photo-credits">${esc(t("Photos"))}: ${credits.map((s) => `${esc(s.name)}: <a href="${esc(s.imageCredit.url)}" target="_blank" rel="noopener">${esc(s.imageCredit.author)}</a>, ${esc(s.imageCredit.license)}`).join(" · ")}</p>` : ""}
       </div>
     </div>
   </main>

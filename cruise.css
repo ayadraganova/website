@@ -269,6 +269,9 @@ body.cruise { padding-bottom: 2.75rem; overflow-x: clip; }
 .port-insta:hover { text-decoration: underline; }
 
 .voyage-end { max-width: 48rem; margin: 0 auto; }
+/* Bildnachweise der Titelbilder (fremde Fotos), klein am Seitenende */
+.photo-credits { margin: 2rem 0 0; font-size: .72rem; line-height: 1.6; color: var(--muted); }
+.photo-credits a { color: inherit; }
 .voyage-home { text-align: center; color: var(--muted); font-size: .9rem; padding: 1rem 0 0; }
 
 /* ---------- Fortschritt: kleines Schiff fährt unten mit ---------- */

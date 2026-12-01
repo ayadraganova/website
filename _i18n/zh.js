@@ -77,6 +77,7 @@
     "Stop {n} of {total}": "第 {n} 站，共 {total} 站",
     "Ferry from {place}": "从{place}乘渡轮",
     "Tips": "建议",
+    "Photos": "照片",
     "What I ate": "我吃了什么",
     "{place} on Instagram ↗": "Instagram 上的{place} ↗",
     "→ My {date} story from {place}": "→ 我 {date} 年的{place}游记",
