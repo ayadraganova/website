@@ -218,6 +218,53 @@
     .attr("class", (d) => "country" + (visitedIds.has(d.id) ? " is-visited" : ""));
   countries.filter((d) => visitedIds.has(d.id)).raise(); // Rand besuchter Länder liegt oben
 
+  // Mit der Maus über einem Land: kleines Schild mit Flagge und Name.
+  // Flaggen liegen lokal in images/flags (kein Emoji: Windows zeigt dort nur zwei Buchstaben).
+  // Der Pfad geht von script.js aus, damit er auch unter /de/, /bg/ und /zh/ stimmt.
+  const flagCodes = window.FLAG_CODES || {};
+  const flagBase = new URL("images/flags/", (document.querySelector("script[src*='script.js']") || {}).src || location.href);
+  const lang = document.documentElement.lang || "en";
+  let regionNames = null;
+  try { regionNames = new Intl.DisplayNames([lang], { type: "region" }); } catch (_) { /* alter Browser: englischer Name */ }
+  const countryLabel = (d) => {
+    const code = flagCodes[d.id || d.properties.name];
+    let name = null;
+    if (code && regionNames) { try { name = regionNames.of(code.toUpperCase()); } catch (_) { /* unbekannter Code */ } }
+    return { code, name: name || PRETTY[norm(d.properties.name)] || d.properties.name };
+  };
+  const tip = document.createElement("div");
+  tip.className = "map-tooltip";
+  tip.setAttribute("aria-hidden", "true"); // die Liste der besuchten Länder liefert das als Text
+  tip.innerHTML = `<img alt="" width="24" height="18" decoding="async"><span></span>`;
+  mapEl.parentNode.appendChild(tip);
+  const tipImg = tip.querySelector("img"), tipName = tip.querySelector("span");
+  let tipFor = null;
+  const hideTip = () => { tip.classList.remove("is-visible"); tipFor = null; };
+  countries
+    .on("pointerenter", (e, d) => {
+      if (e.pointerType !== "mouse" || e.buttons) return; // nicht beim Ziehen der Karte
+      if (tipFor === d) return;
+      tipFor = d;
+      const { code, name } = countryLabel(d);
+      tipImg.hidden = !code;
+      if (code) tipImg.src = new URL(`${code}.svg`, flagBase).href;
+      tipName.textContent = name;
+      tip.classList.add("is-visible");
+    })
+    .on("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !tipFor) return;
+      const box = mapEl.parentNode.getBoundingClientRect();
+      const x = e.clientX - box.left, y = e.clientY - box.top;
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      // rechts unter der Maus, am Kartenrand nach links bzw. oben ausweichen
+      const left = x + 14 + w > box.width - 8 ? x - 14 - w : x + 14;
+      const top = y + 18 + h > box.height - 8 ? y - 12 - h : y + 18;
+      tip.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+    })
+    .on("pointerleave", (e, d) => { if (tipFor === d) hideTip(); });
+  mapEl.addEventListener("pointerdown", hideTip);
+  mapEl.addEventListener("pointerleave", hideTip);
+
   // Reisen mit mehreren Häfen (Kreuzfahrt): gestrichelte Route mit kleinen Punkten für die Häfen
   const cruises = places.filter((p) => p.stops.length > 1);
   const routeLayer = layer.append("g").attr("class", "cruise-routes").attr("aria-hidden", "true");
@@ -851,11 +898,58 @@
       passport.classList.toggle("is-open", open);
       front.setAttribute("aria-expanded", String(open));
     };
+    // Nach "Close" oder Escape bleibt die Maus oft im Pass stehen. Ohne Sperre würde die
+    // nächste Mausbewegung ihn sofort wieder öffnen. Die Sperre endet, wenn die Maus den Pass verlässt.
+    let hoverLocked = false;
+    const closeByHand = () => { setOpen(false); hoverLocked = true; front.focus(); };
     front.addEventListener("click", () => setOpen(!passport.classList.contains("is-open")));
-    passport.querySelector("[data-passport='close']").addEventListener("click", () => { setOpen(false); front.focus(); });
-    passport.addEventListener("mouseenter", () => { if (hoverQuery.matches) setOpen(true); });
-    passport.addEventListener("mouseleave", () => { if (hoverQuery.matches && !passport.querySelector(":focus-visible")) setOpen(false); });
-    passport.addEventListener("keydown", (e) => { if (e.key === "Escape" && passport.classList.contains("is-open")) { setOpen(false); front.focus(); } });
+    passport.querySelector("[data-passport='close']").addEventListener("click", closeByHand);
+    // Hover wird nur über feste Zonen aus dem Layout bestimmt, nie über die bewegten Teile
+    // (mouseenter/mouseleave). Der Umschlag dreht und das Buch verschiebt sich beim Auf- und
+    // Zuklappen. Was unter der Maus liegt, wechselte dabei hin und her, und der Pass klappte
+    // knapp neben dem Rand in einer Schleife auf und zu (Flackern).
+    // offsetLeft/-Width ignorieren transforms, die Zonen bewegen sich also nicht mit.
+    // Öffnen: nur über dem geschlossenen Umschlag. Schließen: erst außerhalb des offenen Buchs
+    // (plus etwas Rand). Die Öffnen-Zone liegt ganz in der Schließen-Zone, so kann nichts pendeln.
+    const book = passport.querySelector(".passport-book");
+    const stacked = window.matchMedia("(max-width: 720px)"); // gleiche Grenze wie in style.css
+    const SLACK = 12;
+    const zones = () => {
+      const r = passport.getBoundingClientRect();
+      const bx = r.left + book.offsetLeft, by = r.top + book.offsetTop, bw = book.offsetWidth, bh = book.offsetHeight;
+      // Geschlossen liegt der Umschlag am Desktop in der mittleren Hälfte des Buchs,
+      // in der schmalen Ansicht füllt er die Breite und die obere Hälfte des offenen Buchs.
+      const isOpen = passport.classList.contains("is-open");
+      const cover = stacked.matches
+        ? { l: bx, r: bx + bw, t: by, b: by + (isOpen ? bh / 2 : bh) }
+        : { l: bx + bw / 4, r: bx + bw * 3 / 4, t: by, b: by + bh };
+      const all = { l: Math.min(r.left, bx) - SLACK, r: Math.max(r.right, bx + bw) + SLACK, t: r.top - SLACK, b: r.bottom + SLACK };
+      return { cover, all };
+    };
+    const within = (z, x, y) => x >= z.l && x <= z.r && y >= z.t && y <= z.b;
+    let pending = null;
+    const update = () => {
+      const { x, y } = pending; pending = null;
+      const { cover, all } = zones();
+      const isOpen = passport.classList.contains("is-open");
+      if (!within(all, x, y)) {
+        hoverLocked = false;
+        if (isOpen && !passport.querySelector(":focus-visible")) setOpen(false);
+      } else if (!isOpen && !hoverLocked && within(cover, x, y)) {
+        setOpen(true);
+      }
+    };
+    document.addEventListener("mousemove", (e) => {
+      if (!hoverQuery.matches) return;
+      if (!pending) requestAnimationFrame(update);
+      pending = { x: e.clientX, y: e.clientY };
+    }, { passive: true });
+    // Maus verlässt das Fenster: zuklappen
+    document.documentElement.addEventListener("mouseleave", () => {
+      hoverLocked = false;
+      if (hoverQuery.matches && !passport.querySelector(":focus-visible")) setOpen(false);
+    });
+    passport.addEventListener("keydown", (e) => { if (e.key === "Escape" && passport.classList.contains("is-open")) closeByHand(); });
   }
 
   /* ---------------- Scroll-Einblendung ---------------- */
