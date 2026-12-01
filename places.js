@@ -126,7 +126,8 @@ const places = [
           { name: "Salmon soup", note: "Creamy lohikeitto from the Old Market Hall, our daily ritual" },
           { name: "Reindeer", note: "As a steak or sautéed, always with lingonberries" },
           { name: "Bear salami", note: "Yes, bear. Straight from Lapland" }
-        ]
+        ],
+        instagram: ["https://www.instagram.com/p/Dgamvx9jS5t/"]
       }
     ]
   },
