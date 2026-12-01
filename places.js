@@ -451,7 +451,7 @@ const places = [
     {
       name: "Jamaica", country: "Jamaica",
       lat: 18.1096, lng: -77.2975, route: [18.62, -77.15],
-      year: 2025, date: "2025-12-21/2025-12-22", icon: "palm",
+      year: 2025, icon: "palm",
       imageCredit: {author: "Dr. Thomas Liptak", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Jamaica_Ocho_Rios_Dunn%27s_River_Falls_1.jpg"}, // Titelbild: Wikimedia Commons
       text: "Two days, two ports: Ocho Rios and Montego Bay. Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.\n\nThe highlight: we climbed a waterfall with no safety gear at all, and it flows straight into the ocean. You don't see that very often in the world. Then we jumped into the waterfalls from 5-metre bridges. And yes, Bob Marley vibes were everywhere.",
       recommend: [
@@ -470,7 +470,7 @@ const places = [
     {
       name: "Grand Cayman", country: "Cayman Islands",
       lat: 19.3133, lng: -81.2546,
-      year: 2025, date: "2025-12-23", icon: "stingray",
+      year: 2025, icon: "stingray",
       imageCredit: { author: "Jcparsaligan", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Stingray_passing_-_Grand_Cayman.jpg" }, // Titelbild: Wikimedia Commons
       text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.\n\nFun fact: there are more companies registered here than people living here, so this is where all the money hides. Good to know, in case we ever need it. My favourite thing though: chickens roam free everywhere. On the beach there were little huts with big \"Grilled Chicken\" signs, and right next to them the chickens were strolling around like nothing was going on.",
       recommend: [
@@ -488,7 +488,7 @@ const places = [
     {
       name: "Chichén Itzá", country: "Mexico",
       lat: 20.6843, lng: -88.5678, route: [21.75, -87.6],
-      year: 2025, date: "2025-12-25", icon: "pyramid",
+      year: 2025, icon: "pyramid",
       text: "Christmas Day, Mexico edition. From Cozumel we took a boat to the mainland, and the waves were so huge I honestly thought I was going to die. The upside: I saw flying fish for the very first time.\n\nChichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me. The pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.\n\nOn the way back a thunderstorm caught us and it poured. We were soaked to the bone, but there was a mariachi band on board, so nobody cared about the rain anymore.\n\nMexico, I love you. I love tacos and I would die for a margarita. In tacos we trust!",
       recommend: [
         "Take a seasickness tablet before the boat from Cozumel to the mainland, the crossing can be rough",
@@ -506,7 +506,7 @@ const places = [
     {
       name: "Belize City", country: "Belize",
       lat: 17.5046, lng: -88.1962, route: [17.45, -88],
-      year: 2025, date: "2025-12-26", icon: "boat",
+      year: 2025, icon: "boat",
       imageCredit: { author: "Viano Arcery", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Lounging_Crocodile.jpg" }, // Titelbild: Wikimedia Commons
       text: "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
       recommend: [
@@ -524,7 +524,7 @@ const places = [
     {
       name: "Roatán", country: "Honduras",
       lat: 16.3239, lng: -86.53,
-      year: 2025, date: "2025-12-27", icon: "sloth",
+      year: 2025, icon: "sloth",
       imageCredit: {author: "Adalberto Hernandez Vega", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:West_Bay_Beach_-Roatan_-Honduras-23May2009-g.jpg"}, // Titelbild: Wikimedia Commons
       text: "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
       recommend: [
@@ -542,7 +542,7 @@ const places = [
     {
       name: "Puerto Limón", country: "Costa Rica",
       lat: 9.9907, lng: -83.036,
-      year: 2025, date: "2025-12-29", icon: "cocoa",
+      year: 2025, icon: "cocoa",
       imageCredit: {author: "ImagePerson", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Costa_Rica,_Puerto_Limon,_Cruise_Pier_6161.jpg"}, // Titelbild: Wikimedia Commons
       text: "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
       recommend: [
@@ -560,7 +560,7 @@ const places = [
     {
       name: "Panama City", country: "Panama",
       lat: 8.9824, lng: -79.5199, route: [9.45, -79.9],
-      year: 2025, date: "2025-12-30", icon: "canal",
+      year: 2025, icon: "canal",
       imageCredit: {author: "Mario Roberto Durán Ortiz", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Agua_Clara_Locks_09_2019_0962.jpg"}, // Titelbild: Wikimedia Commons
       text: "The ship docked in Colón, on the Caribbean side of the canal. From the Atlantic to the Pacific: I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
       recommend: [
@@ -578,7 +578,7 @@ const places = [
     {
       name: "Cartagena", country: "Colombia",
       lat: 10.391, lng: -75.4794,
-      year: 2025, date: "2025-12-31", icon: "coffee",
+      year: 2025, icon: "coffee",
       imageCredit: {author: "Detlef Langer", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Getseman%C3%AD,_Stadtteil_von_Cartagena_de_Indias.jpg"}, // Titelbild: Wikimedia Commons
       text: "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
       recommend: [
