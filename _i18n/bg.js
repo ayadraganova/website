@@ -77,6 +77,7 @@
     "Stop {n} of {total}": "Спирка {n} от {total}",
     "Ferry from {place}": "С ферибот от {place}",
     "Tips": "Съвети",
+    "Photos": "Снимки",
     "What I ate": "Какво ядох",
     "{place} on Instagram ↗": "{place} в Instagram ↗",
     "→ My {date} story from {place}": "→ Моята история от {place} ({date})",

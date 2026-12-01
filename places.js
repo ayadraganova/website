@@ -108,20 +108,6 @@ const places = [
           "Spend an afternoon at the Oodi library",
           "Pack a warm hat, ideally a pink one"
         ],
-        gallery: [
-          { src: "images/stops/the-baltics/helsinki/market-hall.jpg", alt: "The iron roof of the Old Market Hall" },
-          { src: "images/stops/the-baltics/helsinki/salmon-soup.jpg", alt: "Salmon soup ladled from the pot" },
-          { src: "images/stops/the-baltics/helsinki/reindeer-sandwich.jpg", alt: "Reindeer sandwiches at the market" },
-          { src: "images/stops/the-baltics/helsinki/bear-salami.jpg", alt: "Bear salami from Lapland" },
-          { src: "images/stops/the-baltics/helsinki/caviar-prices.jpg", alt: "Caviar tins with price tags up to 1,525 euros" },
-          { src: "images/stops/the-baltics/helsinki/reindeer-steak.jpg", alt: "Reindeer steak with lingonberries" },
-          { src: "images/stops/the-baltics/helsinki/viking-souvenirs.jpg", alt: "Viking souvenirs with fur beards at the Market Square" },
-          { src: "images/stops/the-baltics/helsinki/helsinki-cathedral.jpg", alt: "Helsinki Cathedral above Senate Square" },
-          { src: "images/stops/the-baltics/helsinki/uspenski-cathedral.jpg", alt: "The red-brick Uspenski Cathedral on its rock" },
-          { src: "images/stops/the-baltics/helsinki/allas-skywheel.jpg", alt: "The harbour with the Ferris wheel and the sea pool" },
-          { src: "images/stops/the-baltics/helsinki/oodi-library.jpg", alt: "Trees and the wavy ceiling inside the Oodi library" },
-          { src: "images/stops/the-baltics/helsinki/barista-chalkboard.jpg", alt: "A pink chalkboard about baristas and bartenders" }
-        ],
         foods: [
           { name: "Salmon soup", note: "Creamy lohikeitto from the Old Market Hall, our daily ritual" },
           { name: "Reindeer", note: "As a steak or sautéed, always with lingonberries" },
@@ -466,6 +452,7 @@ const places = [
       name: "Jamaica", country: "Jamaica",
       lat: 18.1096, lng: -77.2975, route: [18.62, -77.15],
       year: 2025, date: "2025-12-21/2025-12-22", icon: "palm",
+      imageCredit: {author: "Dr. Thomas Liptak", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Jamaica_Ocho_Rios_Dunn%27s_River_Falls_1.jpg"}, // Titelbild: Wikimedia Commons
       text: "Two days, two ports: Ocho Rios and Montego Bay. Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.\n\nThe highlight: we climbed a waterfall with no safety gear at all, and it flows straight into the ocean. You don't see that very often in the world. Then we jumped into the waterfalls from 5-metre bridges. And yes, Bob Marley vibes were everywhere.",
       recommend: [
         "Climb Dunn's River Falls, the waterfall that runs straight into the sea",
@@ -484,6 +471,7 @@ const places = [
       name: "Grand Cayman", country: "Cayman Islands",
       lat: 19.3133, lng: -81.2546,
       year: 2025, date: "2025-12-23", icon: "stingray",
+      imageCredit: { author: "Jcparsaligan", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Stingray_passing_-_Grand_Cayman.jpg" }, // Titelbild: Wikimedia Commons
       text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.\n\nFun fact: there are more companies registered here than people living here, so this is where all the money hides. Good to know, in case we ever need it. My favourite thing though: chickens roam free everywhere. On the beach there were little huts with big \"Grilled Chicken\" signs, and right next to them the chickens were strolling around like nothing was going on.",
       recommend: [
         "Spend a day on Seven Mile Beach",
@@ -519,6 +507,7 @@ const places = [
       name: "Belize City", country: "Belize",
       lat: 17.5046, lng: -88.1962, route: [17.45, -88],
       year: 2025, date: "2025-12-26", icon: "boat",
+      imageCredit: { author: "Viano Arcery", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Lounging_Crocodile.jpg" }, // Titelbild: Wikimedia Commons
       text: "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
       recommend: [
         "Do a river safari to spot crocodiles and birds",
@@ -536,6 +525,7 @@ const places = [
       name: "Roatán", country: "Honduras",
       lat: 16.3239, lng: -86.53,
       year: 2025, date: "2025-12-27", icon: "sloth",
+      imageCredit: {author: "Adalberto Hernandez Vega", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:West_Bay_Beach_-Roatan_-Honduras-23May2009-g.jpg"}, // Titelbild: Wikimedia Commons
       text: "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
       recommend: [
         "Visit an animal sanctuary to meet sloths, monkeys and parrots",
@@ -553,6 +543,7 @@ const places = [
       name: "Puerto Limón", country: "Costa Rica",
       lat: 9.9907, lng: -83.036,
       year: 2025, date: "2025-12-29", icon: "cocoa",
+      imageCredit: {author: "ImagePerson", license: "CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:Costa_Rica,_Puerto_Limon,_Cruise_Pier_6161.jpg"}, // Titelbild: Wikimedia Commons
       text: "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
       recommend: [
         "Do a rainforest tour and look for sloths",
@@ -570,6 +561,7 @@ const places = [
       name: "Panama City", country: "Panama",
       lat: 8.9824, lng: -79.5199, route: [9.45, -79.9],
       year: 2025, date: "2025-12-30", icon: "canal",
+      imageCredit: {author: "Mario Roberto Durán Ortiz", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Agua_Clara_Locks_09_2019_0962.jpg"}, // Titelbild: Wikimedia Commons
       text: "The ship docked in Colón, on the Caribbean side of the canal. From the Atlantic to the Pacific: I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
       recommend: [
         "Watch the ships at the Miraflores Locks of the Panama Canal",
@@ -587,6 +579,7 @@ const places = [
       name: "Cartagena", country: "Colombia",
       lat: 10.391, lng: -75.4794,
       year: 2025, date: "2025-12-31", icon: "coffee",
+      imageCredit: {author: "Detlef Langer", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Getseman%C3%AD,_Stadtteil_von_Cartagena_de_Indias.jpg"}, // Titelbild: Wikimedia Commons
       text: "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
       recommend: [
         "Walk the old city walls at sunset",

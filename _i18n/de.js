@@ -80,6 +80,7 @@
     "Stop {n} of {total}": "Stopp {n} von {total}",
     "Ferry from {place}": "Fähre ab {place}",
     "Tips": "Tipps",
+    "Photos": "Fotos",
     "What I ate": "Was ich gegessen habe",
     "{place} on Instagram ↗": "{place} auf Instagram ↗",
     "→ My {date} story from {place}": "→ Meine Story aus {place} von {date}",
