@@ -209,7 +209,6 @@ export function cruisePageFactory(h) {
           <article class="port-card" aria-labelledby="port-${i}-title">
             <div class="port-visual${s.image ? " has-photo" : ""}" style="--c1:${c1};--c2:${c2}">
               ${s.image ? `<img class="port-photo" src="/${esc(s.image)}" alt="${esc(s.imageAlt || s.name)}" loading="lazy" width="1200" height="750">` : ""}
-              ${s.image && s.imageCredit ? `<a class="port-credit" href="${esc(s.imageCredit.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${esc(s.imageCredit.author)} · ${esc(s.imageCredit.license)}</a>` : ""}
               <span class="port-num" aria-hidden="true">${n}</span>
               ${s.image ? "" : `<svg class="port-icon" viewBox="0 0 64 64" aria-hidden="true">${PORT_ICONS[s.icon] || PORT_ICONS.sun}</svg>`}
               <svg class="port-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring-${i}" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="32"/><g class="port-stamp-ring"><text><textPath href="#ring-${i}" textLength="270">${esc(ring)}</textPath></text></g><text class="port-stamp-n" x="60" y="68" text-anchor="middle">${n}</text></svg>
