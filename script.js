@@ -218,7 +218,7 @@
     .attr("class", (d) => "country" + (visitedIds.has(d.id) ? " is-visited" : ""));
   countries.filter((d) => visitedIds.has(d.id)).raise(); // Rand besuchter Länder liegt oben
 
-  // Mit der Maus über einem Land: kleines Schild mit Flagge und Name.
+  // Mit der Maus über einem besuchten Land: kleines Schild mit Flagge und Name.
   // Flaggen liegen lokal in images/flags (kein Emoji: Windows zeigt dort nur zwei Buchstaben).
   // Der Pfad geht von script.js aus, damit er auch unter /de/, /bg/ und /zh/ stimmt.
   const flagCodes = window.FLAG_CODES || {};
@@ -243,6 +243,7 @@
   countries
     .on("pointerenter", (e, d) => {
       if (e.pointerType !== "mouse" || e.buttons) return; // nicht beim Ziehen der Karte
+      if (!visitedIds.has(d.id)) return; // nur Länder, in denen ich war
       if (tipFor === d) return;
       tipFor = d;
       const { code, name } = countryLabel(d);
