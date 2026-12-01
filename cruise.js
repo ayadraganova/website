@@ -5,6 +5,13 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  /* Fotos der Hafen-Karten: erst zeigen, wenn sie geladen sind (weiches Einblenden in cruise.css) */
+  $$(".port-photo").forEach((img) => {
+    const show = () => img.classList.add("is-loaded");
+    if (img.complete && img.naturalWidth) show();
+    else { img.addEventListener("load", show, { once: true }); img.addEventListener("error", show, { once: true }); }
+  });
+
   /* Einblenden */
   const reveal = $$(".port, [data-reveal]");
   if ("IntersectionObserver" in window && !reduce.matches) {
