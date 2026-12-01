@@ -471,6 +471,7 @@ const places = [
       name: "Grand Cayman", country: "Cayman Islands",
       lat: 19.3133, lng: -81.2546,
       year: 2025, date: "2025-12-23", icon: "stingray",
+      imageCredit: { author: "Jcparsaligan", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Stingray_passing_-_Grand_Cayman.jpg" }, // Titelbild: Wikimedia Commons
       text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.\n\nFun fact: there are more companies registered here than people living here, so this is where all the money hides. Good to know, in case we ever need it. My favourite thing though: chickens roam free everywhere. On the beach there were little huts with big \"Grilled Chicken\" signs, and right next to them the chickens were strolling around like nothing was going on.",
       recommend: [
         "Spend a day on Seven Mile Beach",
