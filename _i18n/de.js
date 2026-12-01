@@ -145,6 +145,7 @@
     [" · since 2015</small>", " · seit 2015</small>"],
     ["<span class=\"visually-hidden\">Open my passport</span>", "<span class=\"visually-hidden\">Meinen Reisepass öffnen</span>"],
     [">Passport · Citizen of the world</p>", ">Reisepass · Weltbürgerin</p>"],
+    ["<span class=\"passport-card-meta\">Munich \u00b7 Heart: Bulgaria</span>", "<span class=\"passport-card-meta\">München · Herz: Bulgarien</span>"],
     ["<dt>Surname</dt>", "<dt>Nachname</dt>"],
     ["<dt>Given name</dt>", "<dt>Vorname</dt>"],
     ["<dt>Home</dt>", "<dt>Zuhause</dt>"],

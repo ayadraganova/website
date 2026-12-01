@@ -143,6 +143,7 @@
     [" · since 2015</small>", " · от 2015</small>"],
     ["<span class=\"visually-hidden\">Open my passport</span>", "<span class=\"visually-hidden\">Отвори паспорта ми</span>"],
     [">Passport · Citizen of the world</p>", ">Паспорт · Гражданка на света</p>"],
+    ["<span class=\"passport-card-meta\">Munich \u00b7 Heart: Bulgaria</span>", "<span class=\"passport-card-meta\">Мюнхен · Сърце: България</span>"],
     ["<dt>Surname</dt>", "<dt>Фамилия</dt>"],
     ["<dt>Given name</dt>", "<dt>Име</dt>"],
     ["<dt>Home</dt>", "<dt>Дом</dt>"],

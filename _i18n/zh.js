@@ -143,6 +143,7 @@
     [" · since 2015</small>", " · 始于 2015</small>"],
     ["<span class=\"visually-hidden\">Open my passport</span>", "<span class=\"visually-hidden\">打开我的护照</span>"],
     [">Passport · Citizen of the world</p>", ">护照 · 世界公民</p>"],
+    ["<span class=\"passport-card-meta\">Munich \u00b7 Heart: Bulgaria</span>", "<span class=\"passport-card-meta\">慕尼黑 · 心：保加利亚</span>"],
     ["<dt>Surname</dt>", "<dt>姓</dt>"],
     ["<dt>Given name</dt>", "<dt>名</dt>"],
     ["<dt>Home</dt>", "<dt>家</dt>"],
