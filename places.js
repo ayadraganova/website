@@ -417,24 +417,26 @@ const places = [
     "date": "2025 · 2026",
     "title": "My first cruise",
     "seoTitle": "My First Caribbean Cruise: 8 Ports, Tips & Food – Aya Draganova",
-    "text": "My very first cruise: eight ports, eight countries and one floating hotel that kept moving while I slept. We set sail in 2025 and came home in 2026, so somewhere between Belize and Honduras the year simply changed under our feet.\n\nEvery morning there was a new country outside the window: reggae in Jamaica, stingrays in Grand Cayman, a pyramid in Mexico, crocodiles in Belize, a sloth called Flash in Honduras, Pura Vida in Costa Rica, the Panama Canal and, last but not least, sugar in my coffee in Cartagena.",
+    "text": "My very first cruise: 14 nights on Mein Schiff 1, from La Romana in the Dominican Republic and back, eight countries and one floating hotel that kept moving while I slept. We set sail a week before Christmas and came home in 2026: Christmas Day in Mexico, New Year's Eve at sea after a day in Cartagena, and the first morning of the year somewhere out on the Caribbean Sea.\n\nEvery morning there was a new country outside the window: reggae in Jamaica, stingrays in Grand Cayman, a pyramid in Mexico, crocodiles in Belize, a sloth called Flash in Honduras, Pura Vida in Costa Rica, the Panama Canal and, last but not least, sugar in my coffee in Cartagena.",
     "recommend": [
       "Plan every port day around the all-aboard time, not the arrival time: the ship won't wait",
       "Book the big excursions like Chichén Itzá and the Panama Canal early, they sell out",
       "Sea days are for doing nothing, so do exactly that",
-      "Pack reef-safe sunscreen, water shoes and a light rain jacket"
+      "Pack reef-safe sunscreen, water shoes and a light rain jacket",
+      "Bring seasickness tablets: the boat rides on some excursions get rough"
     ],
     "image": "",
     // Häfen in der Reihenfolge der Reise. route: optionaler Punkt auf dem Wasser, über den
     // die Route auf der Karte läuft (wenn der Ort im Landesinneren oder an der anderen Küste liegt).
     // icon: palm, stingray, pyramid, boat, sloth, cocoa, canal, coffee, sun
+    // date: optional, Tag(e) im Hafen als ISO-Datum, zwei Tage mit "/" (z.B. "2025-12-21/2025-12-22"); wird statt year angezeigt
     // image: optional, Foto für die Hafen-Karte (bewegt sich langsam), z.B. "images/cruise/jamaica.jpg"
     "stops": [
     {
       name: "Jamaica", country: "Jamaica",
       lat: 18.1096, lng: -77.2975, route: [18.62, -77.15],
-      year: 2025, icon: "palm",
-      text: "Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
+      year: 2025, date: "2025-12-21/2025-12-22", icon: "palm",
+      text: "Two days, two ports: Ocho Rios and Montego Bay. Jamaica did my soul a favour. Reggae, green mountains, turquoise water and people who make you feel welcome right away.",
       recommend: [
         "Climb Dunn's River Falls",
         "Listen to live reggae",
@@ -450,7 +452,7 @@ const places = [
     {
       name: "Grand Cayman", country: "Cayman Islands",
       lat: 19.3133, lng: -81.2546,
-      year: 2025, icon: "stingray",
+      year: 2025, date: "2025-12-23", icon: "stingray",
       text: "Out of office, Cayman edition. The water was so blue it didn't look real. Sandy toes, Christmas glow and ice cream on the beach.",
       recommend: [
         "Spend a day on Seven Mile Beach",
@@ -467,12 +469,13 @@ const places = [
     {
       name: "Chichén Itzá", country: "Mexico",
       lat: 20.6843, lng: -88.5678, route: [21.75, -87.6],
-      year: 2025, icon: "pyramid",
-      text: "Chichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me.\n\nThe pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.",
+      year: 2025, date: "2025-12-25", icon: "pyramid",
+      text: "Christmas Day, Mexico edition. From Cozumel we took a boat to the mainland, and the waves were so huge I honestly thought I was going to die. The upside: I saw flying fish for the very first time.\n\nChichén Itzá is proof that people in the past had more energy, more skills and definitely fewer naps than me. The pyramid of El Castillo is even more impressive in person. And the tacos? Explosive.\n\nOn the way back a thunderstorm caught us and it poured. We were soaked to the bone, but there was a mariachi band on board, so nobody cared about the rain anymore.",
       recommend: [
+        "Take a seasickness tablet before the boat from Cozumel to the mainland, the crossing can be rough",
         "Get to Chichén Itzá early to beat the heat and the crowds",
         "Swim in a cenote nearby",
-        "Bring water, a hat and sunscreen"
+        "Bring water, a hat, sunscreen and a rain jacket"
       ],
       foods: [
         { name: "Tacos", note: "10/10, every single time" },
@@ -484,7 +487,7 @@ const places = [
     {
       name: "Belize City", country: "Belize",
       lat: 17.5046, lng: -88.1962, route: [17.45, -88],
-      year: 2025, icon: "boat",
+      year: 2025, date: "2025-12-26", icon: "boat",
       text: "Belize River safari vibes: crocodiles yes, birds yes, dolphins yes, iguanas yes, manatees no (they were on vacation).\n\nBelize is all about nature, and the boat ride along the river felt like a real-life documentary.",
       recommend: [
         "Do a river safari to spot crocodiles and birds",
@@ -501,7 +504,7 @@ const places = [
     {
       name: "Roatán", country: "Honduras",
       lat: 16.3239, lng: -86.53,
-      year: 2026, icon: "sloth",
+      year: 2025, date: "2025-12-27", icon: "sloth",
       text: "Wildlife mode: on. Real-life Zootopia unlocked in Honduras. I met Flash the sloth, who serves slow drama and is so chill he only poops once a week.\n\nNature is wild: monkeys are like criminals and parrots are definitely the fashion icons. 10/10, would survive the chaos again.",
       recommend: [
         "Visit an animal sanctuary to meet sloths, monkeys and parrots",
@@ -518,7 +521,7 @@ const places = [
     {
       name: "Puerto Limón", country: "Costa Rica",
       lat: 9.9907, lng: -83.036,
-      year: 2026, icon: "cocoa",
+      year: 2025, date: "2025-12-29", icon: "cocoa",
       text: "I've got 99 problems, but Costa Rica said \"Pura Vida, forget about them\". From Afro-Caribbean vibes to Bribri traditions: history, culture and rainforest, all in one day.\n\nAnd yes, I saw a sloth.",
       recommend: [
         "Do a rainforest tour and look for sloths",
@@ -535,8 +538,8 @@ const places = [
     {
       name: "Panama City", country: "Panama",
       lat: 8.9824, lng: -79.5199, route: [9.45, -79.9],
-      year: 2026, icon: "canal",
-      text: "From the Atlantic to the Pacific. I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
+      year: 2025, date: "2025-12-30", icon: "canal",
+      text: "The ship docked in Colón, on the Caribbean side of the canal. From the Atlantic to the Pacific: I stood at one of the Seven Wonders of Engineering and pretended I understood how it works.\n\nThe Panama Canal is impressive in person, and Panama City is a funny mix of skyscrapers and the colourful old town, Casco Viejo.",
       recommend: [
         "Watch the ships at the Miraflores Locks of the Panama Canal",
         "Walk around Casco Viejo",
@@ -552,7 +555,7 @@ const places = [
     {
       name: "Cartagena", country: "Colombia",
       lat: 10.391, lng: -75.4794,
-      year: 2026, icon: "coffee",
+      year: 2025, date: "2025-12-31", icon: "coffee",
       text: "Everyone jokes about white powder in Colombia, and yes, they really sell it on the street: sugar for your coffee. Sorry Pablo, wrong business.\n\nI enjoyed Cartagena insanely much: colourful colonial streets, flowers on every balcony and a warmth that's more than just the weather.",
       recommend: [
         "Walk the old city walls at sunset",
